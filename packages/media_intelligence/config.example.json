@@ -1,1 +1,68 @@
-{"_comment":"Copy to config.json and edit. All sections optional; CLI flags override config. No credentials belong in this file.","asr":{"beam_size":1,"compute_type":"int8","device":"cpu","initial_prompt":"الدارجة المغربية، ويكيبيديا بالدارجة، المغرب، الكتابة بالدارجة.","language":"ar","preset":"darija","threads":2},"captions":{"font":"Noto Sans Arabic","font_size":44,"height":720,"hook_font":"Noto Kufi Arabic","hook_font_size":54,"margin_l":90,"margin_r":90,"margin_v":42,"width":1280},"design":{"direction":"rtl","font_body":"/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf","font_bold":"/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf","font_ltr":"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf","font_title":"/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf","footer":"","footer_l":"","height":720,"language":"ar","width":1280}}
+{
+ "_comment": "Copy to config.json and edit. All sections optional; CLI flags override config. No credentials belong in this file.",
+ "asr": {
+  "beam_size": 1,
+  "compute_type": "int8",
+  "device": "cpu",
+  "initial_prompt": "الدارجة المغربية، ويكيبيديا بالدارجة، المغرب، الكتابة بالدارجة.",
+  "language": "ar",
+  "preset": "darija",
+  "threads": 2
+ },
+ "captions": {
+  "font": "Noto Sans Arabic",
+  "font_size": 44,
+  "height": 720,
+  "hook_font": "Noto Kufi Arabic",
+  "hook_font_size": 54,
+  "margin_l": 90,
+  "margin_r": 90,
+  "margin_v": 42,
+  "width": 1280
+ },
+ "design": {
+  "direction": "rtl",
+  "font_body": "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
+  "font_bold": "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf",
+  "font_ltr": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+  "font_title": "/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf",
+  "footer": "",
+  "footer_l": "",
+  "height": 720,
+  "language": "ar",
+  "width": 1280
+ },
+ "darija_asr": {
+  "_comment": "Pinned identities only (language_bridge.ENGINE_PINS). Weights/runtimes are never bundled; downloading them needs owner approval. Verify sha256 before use. fihrIA is provisional: understanding text at phrase timing, never word-karaoke captions; external language gate required.",
+  "engine": "fihria-darija",
+  "repo": "fihriaLab/fihrIA-ASR-0.6B-GGUF",
+  "revision": "9214202587e33a5d26772567df96ab529b5e5343",
+  "licence": "Apache-2.0",
+  "model_dir": "/path/to/fihria-asr-0.6b",
+  "files_sha256": {
+   "fihria-asr-0.6b-Q4_K_M.gguf": "1d73087f5eb6089dd232dcd4e5678871ea1344529b462e76b9d206c1f38b2e8d",
+   "mmproj-fihria-asr-0.6b-BF16.gguf": "2391de296c0ae41d578a3eb9f946e81c245ea52043d9edbb0cb1075e5095ef35"
+  },
+  "runtime": "llama.cpp >= build 9199 (validated b13687), localhost only, --jinja -c 8192 --temp 0 -n 512, f16 KV, BF16 mmproj",
+  "vad": {
+   "engine": "silero-vad",
+   "revision": "v6.2.3",
+   "commit": "5cd7945676eb32225748052e2e6a0580e4686a08",
+   "licence": "MIT",
+   "onnx_sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+   "onnxruntime_pin": "1.28.0",
+   "env": {
+    "ORT_DISABLE_TELEMETRY": "1"
+   }
+  },
+  "routing": {
+   "darija_threshold": 0.5,
+   "switch_margin": 0.2,
+   "switch_floor": 0.25,
+   "min_confidence": 0.35
+  },
+  "bridge": {
+   "min_alignment_ratio": 0.45
+  }
+ }
+}

@@ -47,6 +47,18 @@ is vendored into this repository unless explicitly stated.
   **PyAV** (BSD), **numpy** (BSD), **opencv-python-headless** (Apache-2.0)
   — optional ASR/vision dependencies, pinned in package
   `requirements.lock.txt` files. Model weights are never committed.
+- **fihrIA-ASR 0.6B** (Apache-2.0, fihriaLab; finetune of
+  Qwen/Qwen3-ASR-0.6B, Apache-2.0) — provisional Darija ASR engine
+  referenced by pinned identity only in
+  `packages/media_intelligence/language_bridge.py` (`ENGINE_PINS`) and
+  `config.example.json`: GGUF repo rev
+  `9214202587e33a5d26772567df96ab529b5e5343`, Q4_K_M + BF16 mmproj
+  SHA-256 pinned. Weights never committed; retain licence/attribution
+  with any copy. Training-data provenance needs a rights opinion before
+  commercial dependence on the model itself.
+- **Silero VAD** (MIT, snakers4) — v6.2.3 ONNX referenced by pinned
+  identity/hash only; **llama.cpp** (MIT, ggml-org) — runtime ≥ build
+  9199, localhost-only. Neither is vendored.
 - **Pillow** (HPND) with libraqm — optional caption/graphics rendering.
 - **Blender** (GPL) and **Bob** (MIT) — external production engines,
   referenced by the creative-studio registries only.

@@ -1,6 +1,6 @@
 # Capability inventory — media-studio-software
 
-Honest status as of 2026-12-24, from actual code in this repo.
+Honest status as of 2026-12-24 (sync audit Lane B update: language_bridge integrated, full suite 173 tests), from actual code in this repo.
 Classes: **implemented+tested** (code + passing tests + real invocation),
 **implemented-unverified** (code exists, not proven operationally),
 **partial**, **external dependency** (capability lives outside this repo),
@@ -21,11 +21,11 @@ before any commercial distribution.
 
 | Class | Count |
 |---|---|
-| implemented+tested | 12 |
-| implemented-unverified | 4 |
+| implemented+tested | 13 |
+| implemented-unverified | 5 |
 | partial | 5 |
 | external dependency | 9 |
-| missing | 8 |
+| missing | 7 |
 
 ## media_intelligence
 
@@ -40,7 +40,9 @@ before any commercial distribution.
 | `design.py` slide/thumbnail rendering (Pillow) | implemented-unverified | unit-tested paths; full rendering beyond validate-only untested in clean env; RTL needs libraqm Pillow | proprietary; Pillow HPND |
 | `extract-scenes.sh` yt-dlp download → scene frames → contact sheets | implemented-unverified | arg-guarded script; yt-dlp binary excluded (pinned 2026.12.12 documented); network pull not run in proof; download rights are caller's gate | proprietary script; yt-dlp Unlicense |
 | `merge_score.py` channel merge/scoring | partial | de-hardcoded and tested, but OVERRIDE tables encode a dated 2026-12-23 round; review before reuse | proprietary |
-| Long-form media understanding / narrative extraction | missing | no connected-event or story-structure code; agent interpretation only | — |
+| `language_bridge.py` language routing + Darija adapter interface + phrase timestamp bridge | implemented+tested | 23 tests (fixture/mocked inference); fihrIA-ASR 0.6B + Silero VAD pinned identities only (`ENGINE_PINS`, config `darija_asr`), no weights/runtime bundled, real runner external; synthetic-gold WER 17.6% vs turbo 31.4% (51 words), real-Darija WER/caption readiness NOT established, external language gate required | proprietary wrapper; fihrIA Apache-2.0, Silero/llama.cpp MIT (external) |
+| Story-state ledger validator + selective overlap-rescue triggers (`language_bridge.py`) | implemented-unverified | structure/evidence/budget rules unit-tested; thresholds heuristic, no real long-form material run yet; extraction/causal judgement stays agent layer | proprietary |
+| Long-form media understanding / narrative extraction | partial | ledger contract + rescue triggers ship (above); no connected-event extraction code; agent interpretation only | proprietary |
 | Speaker diarization / visual speaker analysis runners | missing | association helpers exist in clipping; no diarization/face-track runner ships | — |
 | Permitted VOD acquisition | missing | no rights-checked acquisition pipeline; metadata access ≠ download authorization | — |
 
@@ -75,7 +77,7 @@ before any commercial distribution.
 
 | Capability | Class | Evidence / limits | Licence |
 |---|---|---|---|
-| Channel profile contract `channel-profile/1` + validator CLI | implemented+tested | 10 tests; both examples validate; stdlib only | proprietary |
+| Channel profile contract `channel-profile/1` + validator CLI | implemented+tested | 13 tests; both examples validate; stdlib only | proprietary |
 | Example profiles (Youssef real, SAMPLE clipping) | implemented+tested | validated in tests; sample is not a brand commitment | proprietary |
 | Channel recommendation / portfolio planning | missing | agent + GIE evidence responsibility; deliberately not software here | — |
 

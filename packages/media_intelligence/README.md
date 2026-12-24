@@ -137,6 +137,39 @@ Measured caveat from production use: Darija WER ≈ 33% and slower-than-realtime
 on a small VM — transcribe selectively (candidate windows), captions-first
 where platform captions exist.
 
+### `language_bridge.py` — language routing + Darija adapter + timing bridge
+
+Stdlib-only decision/record layer (no ASR run, no download): per-segment
+routing (`ary` Darija kept distinct from `ar` MSA; code-switch and
+low-confidence go to dual-compare, never a guess), a replaceable
+`DarijaAdapter` interface with provenance-stamping output validation
+(unclaimed word timestamps/confidence are stripped and flagged), a
+phrase-level timestamp bridge (fihrIA text + VAD interval + Whisper word
+timing; weak alignment falls back to the whole VAD interval with
+`uncertainty=high` — word times are never invented), a story-state
+ledger validator (events need timestamped evidence; causation needs its
+own evidence), and budgeted selective overlap-rescue triggers.
+
+Pinned engine identities live in `language_bridge.ENGINE_PINS` and the
+`darija_asr` section of `config.example.json`: fihrIA-ASR 0.6B GGUF
+(`fihriaLab/fihrIA-ASR-0.6B-GGUF` rev `92142025…`, Apache-2.0, Q4_K_M +
+BF16 mmproj, SHA-256 pinned) on llama.cpp ≥ build 9199 (MIT,
+localhost-only, zero-network), Silero VAD v6.2.3 ONNX (MIT) as the
+segmentation/hallucination gate, Whisper Turbo via `asr.py` for
+EN/FR/MSA + word timing/uncertainty. Weights/runtimes are never bundled;
+acquiring them needs owner approval and hash verification.
+
+Evidence scope (2026-12-24 validation, independent review PARTIAL):
+synthetic EP-001 gold only (51 words) fihrIA WER 17.6% vs forced-`ar`
+turbo 31.4%; better keyword retention on silver ep6; empty output on
+noise/silence probes; Latin-script code-switch. Not established:
+real-Darija WER, caption readiness (no word timestamps/confidence —
+caption pipeline unchanged), livestream/gaming/overlap readiness, or
+superiority over glossary-prompt turbo. Unknown-language audio can be
+labelled "Darija" with fluent nonsense, so an external language gate
+(routing above) is mandatory. Thresholds are starting points to tune on
+held-out authorised material.
+
 ### `captions.py` — caption JSON → ASS (RTL via libass)
 
 ```bash
