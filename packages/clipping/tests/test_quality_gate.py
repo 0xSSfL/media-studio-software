@@ -26,3 +26,13 @@ class TestQualityGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestAcquisition(unittest.TestCase):
+    def test_acquired_below_native_fails(self):
+        src={"height":480,"native_height":1080,"fps":30,"crop_width":854}
+        out={"width":854,"height":480,"fps":30,"bitrate":1500000}
+        self.assertTrue(check(src,out))
+    def test_no_crop_width_ok(self):
+        src={"height":1080,"fps":30}
+        out={"width":1920,"height":1080,"fps":30,"bitrate":3311425}
+        self.assertEqual(check(src,out),[])

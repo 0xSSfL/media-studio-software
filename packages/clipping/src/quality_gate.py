@@ -8,7 +8,9 @@ CRF20-22) exports. Nominal fps != smooth motion; upscaling/duplicated frames
 restore no detail. This gate fails exports that destroy gaming quality.
 
 Usage: quality_gate.py '<source json>' '<output json>'
-source: {"height":1080,"fps":30,"crop_width":1334}
+source: {"height":1080,"native_height":1080,"fps":30,"crop_width":1334}
+height=acquired file, native_height=highest authorized variant ceiling.
+Acquiring below native ceiling FAILS (the JarlSpunk root cause).
 output: {"width":1920,"height":1080,"fps":30,"bitrate":3311425}
 Exit 0 PASS, 1 FAIL with issues printed.
 """
@@ -18,6 +20,11 @@ import sys
 
 def check(source, output, review=False):
     issues = []
+    native = source.get("native_height", source["height"])
+    if source["height"] < native:
+        issues.append(f"acquired {source['height']}p below native ceiling {native}p")
+    if native >= 720 and output["height"] < 720:
+        issues.append("output below 720p despite >=720p native source")
     if source["height"] >= 720 and output["height"] < 720:
         issues.append("output below 720p despite >=720p source")
     if output["fps"] < source["fps"] - 0.5:
@@ -25,7 +32,7 @@ def check(source, output, review=False):
     bppf = output["bitrate"] / (output["width"] * output["height"] * output["fps"])
     if bppf < 0.04:
         issues.append(f"bitrate too low: {bppf:.3f} bits/pixel/frame")
-    if output["width"] > source["crop_width"] * 1.5:
+    if output["width"] > source.get("crop_width", source.get("width", output["width"])) * 1.5:
         issues.append("excessive upscale of cropped source")
     return issues
 
