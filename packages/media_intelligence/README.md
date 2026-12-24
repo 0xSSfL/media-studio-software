@@ -90,6 +90,16 @@ pass citing the envelope; heuristic scores are never confidence; sample size
 and blocked pulls are data fields; views/day is lifetime÷age, not velocity;
 flat-playlist view counts may be rounded; commenters are not the audience.
 
+YouTube guard: catalogue records that are YouTube API-sourced (a
+`source`/`platform` field naming YouTube, or `yt:`-prefixed ids) get raw
+passthrough only — no median/total/x-median/views-per-day, input order
+preserved, each row carrying `retention_expires_at` (30-day
+non-authorized-data cap) — unless a `--config` JSON sets
+`derived_metrics_amendment_accepted: true` (owner accepts the YouTube
+derived-metrics amendment first; then derived output is labelled
+`ours-not-youtube` and retention expiry still applies). Metadata access
+does not authorize download or republication.
+
 ### `qa_runner.py` — technical QA (diagnostics, not quality scores)
 
 ```bash

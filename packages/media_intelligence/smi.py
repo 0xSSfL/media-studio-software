@@ -12,8 +12,8 @@ Every command prints one JSON envelope:
   {schema, capability, deterministic, provenance{tool,inputs[{path,sha256}],
    observed_at, parameters}, confidence, limitations[], data, interpretation}
 """
-import argparse, hashlib, json, os, re, shutil, statistics, subprocess, sys
-from datetime import datetime, timezone
+import argparse, hashlib, json, os, re, shutil, statistics, subprocess, sys, unicodedata
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA = "smi/1"
@@ -92,16 +92,162 @@ def cmd_video(args):
                      "freezedetect under-reports a freeze running to EOF (verified in test)"],
                     data)
 
+def _is_youtube_sourced(raw, entries):
+    """True when records are YouTube API-sourced: a source/platform field
+    naming YouTube (top-level or per-entry) or a `yt:`-prefixed id.
+    YouTube Developer Policies III.E.4.h: no derived metrics from API data
+    unless the derived-metrics amendment has been accepted; non-authorized
+    data retention is capped at 30 days."""
+    def names_youtube(v):
+        # Recurse dict/list values; match after stripping separators so
+        # "You Tube", "you-tube", "youtube_data_api" all hit. Bare "yt" /
+        # "youtu.be" platform values count too (fail closed).
+        if isinstance(v, dict):
+            return any(names_youtube(k) or names_youtube(x)
+                       for k, x in v.items())
+        if isinstance(v, (list, tuple)):
+            return any(names_youtube(x) for x in v)
+        if not isinstance(v, str):
+            return False
+        norm = re.sub(r"[\u200b-\u200d\ufeff]", "", unicodedata.normalize("NFKC", v)).strip().lower()
+        squashed = re.sub(r"[^a-z0-9]", "", norm)
+        return "youtube" in squashed or squashed in ("yt", "ytapi") \
+            or re.match(r"(yt|youtube)\s*[:/]", norm) \
+            or "youtu.be" in norm or "youtube.com" in norm
+    def record_is_youtube(rec, depth=0):
+        if depth > 8:
+            return False
+        if isinstance(rec, (list, tuple)):
+            return any(record_is_youtube(x, depth + 1) for x in rec)
+        if not isinstance(rec, dict):
+            return False
+        for k, v in rec.items():
+            if not isinstance(k, str):
+                continue
+            key = re.sub(r"[\u200b-\u200d\ufeff]", "", unicodedata.normalize("NFKC", k)).strip().lower()
+            if key in ("source", "platform") and names_youtube(v):
+                return True
+            if key == "id" and isinstance(v, str):
+                vid = re.sub(r"[\u200b-\u200d\ufeff]", "", unicodedata.normalize("NFKC", v)).strip().lower()
+                if re.match(r"(yt|youtube)\s*[:/]", vid) \
+                        or "youtu.be/" in vid or "youtube.com/" in vid:
+                    return True
+            if isinstance(v, (dict, list, tuple)) and record_is_youtube(v, depth + 1):
+                return True
+        return False
+    if record_is_youtube(raw):
+        return True
+    return any(record_is_youtube(e) for e in entries)
+
+def _derived_amendment_accepted(config_path):
+    """Read derived_metrics_amendment_accepted from a JSON config file
+    (top-level or under a "youtube" section). Default False; a non-boolean
+    value is an error, never truthy-coerced."""
+    if not config_path:
+        return False
+    def no_dupes(pairs):
+        obj = {}
+        for k, v in pairs:
+            if k in obj:
+                raise ValueError(f"duplicate config key: {k}")
+            obj[k] = v
+        return obj
+    try:
+        cfg = json.loads(Path(config_path).read_text(),
+                         object_pairs_hook=no_dupes)
+    except (OSError, ValueError) as exc:
+        raise SystemExit(json.dumps({"error": f"config unreadable: {exc}"}))
+    if not isinstance(cfg, dict):
+        raise SystemExit(json.dumps({"error": "config must be a JSON object"}))
+    top = cfg.get("derived_metrics_amendment_accepted")
+    if "youtube" in cfg and not isinstance(cfg["youtube"], dict):
+        raise SystemExit(json.dumps(
+            {"error": "youtube config section must be an object"}))
+    nested = cfg["youtube"].get("derived_metrics_amendment_accepted") \
+        if isinstance(cfg.get("youtube"), dict) else None
+    for val in (top, nested):
+        if val is not None and not isinstance(val, bool):
+            raise SystemExit(json.dumps(
+                {"error": "derived_metrics_amendment_accepted must be boolean"}))
+    if top is not None and nested is not None and top != nested:
+        raise SystemExit(json.dumps(
+            {"error": "conflicting derived_metrics_amendment_accepted values"}))
+    return bool(top if top is not None else nested)
+
+def _parse_dt(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
+
+def _retention_expiry(raw, entry):
+    """30-day non-authorized-data expiry, never trusted blindly: the
+    earliest of (valid retention_expires_at, fetched_at/observed_at + 30d)
+    across entry then raw; invalid/non-string values ignored; fallback
+    now + 30d. Returns ISO string."""
+    now = datetime.now(timezone.utc)
+    cap = now + timedelta(days=30)  # unconditional: never retain >30d
+    candidates = [cap]
+    for src in (entry, raw if isinstance(raw, dict) else {}):
+        if not isinstance(src, dict):
+            continue
+        exp = _parse_dt(src.get("retention_expires_at"))
+        if exp:
+            candidates.append(exp)
+        for key in ("fetched_at", "observed_at"):
+            base = _parse_dt(src.get(key))
+            if base:
+                try:
+                    candidates.append(min(base, now) + timedelta(days=30))
+                except OverflowError:
+                    candidates.append(cap)
+    try:
+        return min(candidates).astimezone(timezone.utc).isoformat()
+    except (OverflowError, ValueError):
+        return cap.isoformat()
+
+def _earliest_expiry(rows):
+    parsed = [d for d in (_parse_dt(r.get("retention_expires_at"))
+                           for r in rows) if d]
+    return min(parsed).astimezone(timezone.utc).isoformat() if parsed else None
+
 def cmd_catalogue(args):
     raw = json.loads(Path(args.file).read_text())
     entries = raw.get("entries", raw) if isinstance(raw, dict) else raw
+    youtube = _is_youtube_sourced(raw, entries)
+    amendment = _derived_amendment_accepted(getattr(args, "config", None))
+    derived_allowed = (not youtube) or amendment
     rows = []
     for e in entries:
         if not isinstance(e, dict) or e.get("view_count") is None:
             continue
-        rows.append({"id": e.get("id"), "title": e.get("title"),
-                     "views": e["view_count"], "duration_s": e.get("duration"),
-                     "upload_date": e.get("upload_date")})
+        row = {"id": e.get("id"), "title": e.get("title"),
+               "views": e["view_count"], "duration_s": e.get("duration"),
+               "upload_date": e.get("upload_date")}
+        if youtube:
+            row["retention_expires_at"] = _retention_expiry(raw, e)
+        rows.append(row)
+    params = {"reference": args.reference, "youtube_api_sourced": youtube,
+              "derived_metrics_amendment_accepted": amendment}
+    if not derived_allowed:
+        # Raw passthrough only: no median/total/x_median/views_per_day and
+        # no derived ordering. Delete or refresh by retention_expires_at.
+        return envelope("channel-catalogue", [args.file], params,
+                        "measured",
+                        ["YouTube API-sourced records: derived metrics "
+                         "disabled (Developer Policies III.E.4.h) until "
+                         "derived_metrics_amendment_accepted is true in "
+                         "--config; raw values only, input order preserved",
+                         "non-authorized YouTube data: delete or refresh "
+                         "by retention_expires_at (30-day cap)",
+                         "metadata access does not authorize download or "
+                         "republication"],
+                        {"n": len(rows), "derived_metrics": "disabled",
+                         "retention_expires_at": _earliest_expiry(rows),
+                         "videos": rows})
     views = [r["views"] for r in rows]
     med = statistics.median(views) if views else None
     ref = datetime.fromisoformat(args.reference).replace(tzinfo=timezone.utc) if args.reference else None
@@ -113,12 +259,19 @@ def cmd_catalogue(args):
             age = max((ref - up).total_seconds() / 86400, 0.04)
             r["views_per_day"] = round(r["views"] / age, 1)
     rows.sort(key=lambda r: -r["views"])
-    return envelope("channel-catalogue", [args.file], {"reference": args.reference},
-                    "derived",
-                    ["views/day = lifetime views / age, NOT current velocity",
-                     "flat-playlist view counts may be rounded; subscriber count often absent"],
-                    {"n": len(rows), "median_views": med,
-                     "total_views": sum(views), "videos": rows})
+    limitations = ["views/day = lifetime views / age, NOT current velocity",
+                   "flat-playlist view counts may be rounded; subscriber count often absent"]
+    data = {"n": len(rows), "median_views": med,
+            "total_views": sum(views), "videos": rows}
+    if youtube:
+        limitations.append(
+            "derived metrics are ours, not YouTube's (amendment accepted "
+            "per config); titles/statistics still delete-or-refresh by "
+            "retention_expires_at")
+        data["derived_metrics"] = "ours-not-youtube"
+        data["retention_expires_at"] = _earliest_expiry(rows)
+    return envelope("channel-catalogue", [args.file], params,
+                    "derived", limitations, data)
 
 def cmd_comments(args):
     raw = json.loads(Path(args.file).read_text())
@@ -139,6 +292,8 @@ def main(argv=None):
     v.add_argument("--scene-threshold", type=float, default=0.35); v.set_defaults(fn=cmd_video)
     c = sub.add_parser("catalogue"); c.add_argument("file")
     c.add_argument("--reference", help="ISO instant for views/day, e.g. 2026-12-24T08:00:00")
+    c.add_argument("--config", help="JSON config; derived_metrics_amendment_accepted "
+                   "(bool, default false) gates derived metrics on YouTube API-sourced records")
     c.set_defaults(fn=cmd_catalogue)
     m = sub.add_parser("comments"); m.add_argument("file"); m.set_defaults(fn=cmd_comments)
     args = ap.parse_args(argv)

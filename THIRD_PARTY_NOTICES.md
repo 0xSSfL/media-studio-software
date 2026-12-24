@@ -6,10 +6,35 @@ is vendored into this repository unless explicitly stated.
 
 ## Adapted concepts (clean-room reimplementation)
 
-- **Clipmint** (MIT, © Bennett Church) — moment-selection/QA concepts in
+- **Clipmint** (MIT) — moment-selection/QA concepts in
   `packages/clipping/` were reimplemented clean-room from studying the
-  upstream design; no upstream source code is included. Upstream:
-  github.com/bennettc1213/clipmint-app.
+  upstream design (commit `84dc0c0`); no upstream source code is included.
+  Upstream: github.com/bennettc1213/clipmint-app. Licence text verified
+  verbatim against the upstream `LICENSE` file at that commit
+  (2026-12-24); reproduced in full below so the notice travels with any
+  copy or substantial portion, as the licence requires:
+
+  > MIT License
+  >
+  > Copyright (c) 2026 Bennett Church (BencStudio)
+  >
+  > Permission is hereby granted, free of charge, to any person obtaining a copy
+  > of this software and associated documentation files (the "Software"), to deal
+  > in the Software without restriction, including without limitation the rights
+  > to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  > copies of the Software, and to permit persons to whom the Software is
+  > furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all
+  > copies or substantial portions of the Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  > IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  > FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  > AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  > SOFTWARE.
 
 ## External tools (documented pinned dependencies, not vendored)
 

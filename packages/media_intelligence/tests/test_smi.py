@@ -42,6 +42,167 @@ class TestCatalogue(unittest.TestCase):
             self.assertEqual(d["videos"][0]["views_per_day"], 100.0)
 
 
+class TestCatalogueYouTubeGuard(unittest.TestCase):
+    ENTRIES = [
+        {"id": "yt:video:aaa", "title": "A", "view_count": 1000,
+         "duration": 60, "upload_date": "20261214",
+         "fetched_at": "2026-12-24T08:00:00+00:00"},
+        {"id": "yt:video:bbb", "title": "B", "view_count": 100,
+         "duration": 60, "upload_date": "20261214",
+         "retention_expires_at": "2027-01-20T00:00:00+00:00"}]
+
+    def _run(self, payload, config=None):
+        with tempfile.TemporaryDirectory() as td:
+            cat = Path(td) / "cat.json"
+            cat.write_text(json.dumps(payload))
+            argv = ["catalogue", str(cat), "--reference", "2026-12-24T00:00:00"]
+            if config is not None:
+                cfg = Path(td) / "config.json"
+                cfg.write_text(json.dumps(config))
+                argv += ["--config", str(cfg)]
+            return smi(*argv)
+
+    def test_yt_ids_raw_passthrough_no_derived(self):
+        env = self._run({"entries": self.ENTRIES})
+        d = env["data"]
+        self.assertEqual(env["confidence"], "measured")
+        self.assertEqual(d["derived_metrics"], "disabled")
+        self.assertNotIn("median_views", d)
+        self.assertNotIn("total_views", d)
+        # input order preserved (no derived sorting), raw values intact
+        self.assertEqual([v["id"] for v in d["videos"]],
+                         ["yt:video:aaa", "yt:video:bbb"])
+        for v in d["videos"]:
+            self.assertNotIn("x_median", v)
+            self.assertNotIn("views_per_day", v)
+            self.assertTrue(v["retention_expires_at"])
+        # fetched_at + 30d; explicit expiry passed through; earliest wins
+        self.assertEqual(d["videos"][0]["retention_expires_at"],
+                         "2027-01-23T08:00:00+00:00")
+        self.assertEqual(d["videos"][1]["retention_expires_at"],
+                         "2027-01-20T00:00:00+00:00")
+        self.assertEqual(d["retention_expires_at"], "2027-01-20T00:00:00+00:00")
+
+    def test_source_platform_fields_trigger_guard(self):
+        for payload in (
+                {"source": "youtube-data-api-v3", "entries": [
+                    {"id": "x", "view_count": 5, "upload_date": "20261214"}]},
+                {"entries": [{"id": "x", "platform": "YouTube",
+                              "view_count": 5, "upload_date": "20261214"}]}):
+            d = self._run(payload)["data"]
+            self.assertEqual(d["derived_metrics"], "disabled")
+            self.assertNotIn("median_views", d)
+            self.assertTrue(d["videos"][0]["retention_expires_at"])
+
+    def test_amendment_accepted_enables_labelled_derived(self):
+        env = self._run({"entries": self.ENTRIES},
+                        {"derived_metrics_amendment_accepted": True})
+        d = env["data"]
+        self.assertEqual(d["derived_metrics"], "ours-not-youtube")
+        self.assertEqual(d["median_views"], 550)
+        self.assertEqual(d["videos"][0]["x_median"], 1.82)
+        self.assertTrue(d["retention_expires_at"])
+        self.assertTrue(any("ours, not YouTube" in lim
+                            for lim in env["limitations"]))
+
+    def test_amendment_false_and_non_bool(self):
+        d = self._run({"entries": self.ENTRIES},
+                      {"youtube": {"derived_metrics_amendment_accepted": False}})["data"]
+        self.assertEqual(d["derived_metrics"], "disabled")
+        with tempfile.TemporaryDirectory() as td:
+            cat = Path(td) / "cat.json"
+            cat.write_text(json.dumps({"entries": self.ENTRIES}))
+            cfg = Path(td) / "config.json"
+            cfg.write_text(json.dumps(
+                {"derived_metrics_amendment_accepted": "true"}))
+            r = subprocess.run([sys.executable, str(SMI), "catalogue",
+                                str(cat), "--config", str(cfg)],
+                               capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("must be boolean", r.stdout + r.stderr)
+
+    def test_guard_bypass_variants(self):
+        variants = [
+            {"entries": [{"id": "YT:video:x", "view_count": 5}]},
+            {"entries": [{"id": " youtube:video:x ", "view_count": 5}]},
+            {"source": "You Tube API", "entries": [{"id": "x", "view_count": 5}]},
+            {"source": {"platform": "youtube"},
+             "entries": [{"id": "x", "view_count": 5}]},
+            {"entries": [{"id": "x", "Source": ["youtube-data-api"],
+                          "view_count": 5}]},
+            {"entries": [{"id": "x", "platform": "yt", "view_count": 5}]},
+            [{"id": "yt:video:x", "view_count": 5}],  # top-level list
+            {"entries": [{"id": "plain", "view_count": 5},
+                         {"id": "yt:video:x", "view_count": 6}]},  # mixed
+        ]
+        for payload in variants:
+            d = self._run(payload)["data"]
+            self.assertEqual(d["derived_metrics"], "disabled", payload)
+            self.assertNotIn("median_views", d)
+
+    def test_retention_passthrough_validated_and_clamped(self):
+        d = self._run({"entries": [
+            {"id": "yt:video:a", "view_count": 5,
+             "retention_expires_at": "2099-01-01T00:00:00+00:00",
+             "fetched_at": "2026-12-24T08:00:00+00:00"},
+            {"id": "yt:video:b", "view_count": 5,
+             "retention_expires_at": "never"},
+            {"id": "yt:video:c", "view_count": 5,
+             "retention_expires_at": 123,
+             "fetched_at": "2026-12-24T08:00:00+05:00"}]})["data"]
+        # far-future passthrough clamped to fetched_at + 30d
+        self.assertEqual(d["videos"][0]["retention_expires_at"],
+                         "2027-01-23T08:00:00+00:00")
+        # garbage expiry ignored -> now+30d fallback (parseable, future)
+        self.assertTrue(d["videos"][1]["retention_expires_at"] > "2026-12-24")
+        # earliest compared as datetimes across tz offsets (03:00Z < 08:00Z)
+        self.assertEqual(d["retention_expires_at"],
+                         "2027-01-23T03:00:00+00:00")
+
+    def test_config_conflict_errors(self):
+        with tempfile.TemporaryDirectory() as td:
+            cat = Path(td) / "cat.json"
+            cat.write_text(json.dumps({"entries": self.ENTRIES}))
+            cfg = Path(td) / "config.json"
+            cfg.write_text(json.dumps({
+                "derived_metrics_amendment_accepted": True,
+                "youtube": {"derived_metrics_amendment_accepted": False}}))
+            r = subprocess.run([sys.executable, str(SMI), "catalogue",
+                                str(cat), "--config", str(cfg)],
+                               capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("conflicting", r.stdout + r.stderr)
+
+    def test_retention_cap_unconditional_and_overflow_safe(self):
+        for entry in (
+                {"id": "yt:video:a", "view_count": 5,
+                 "retention_expires_at": "2099-01-01T00:00:00+00:00"},
+                {"id": "yt:video:a", "view_count": 5,
+                 "fetched_at": "2099-01-01T00:00:00+00:00"},
+                {"id": "yt:video:a", "view_count": 5,
+                 "fetched_at": "9999-12-31T00:00:00+00:00"},
+                {"id": "yt:video:a", "view_count": 5,
+                 "retention_expires_at": "9999-12-31T23:00:00-05:00"}):
+            d = self._run({"entries": [entry]})["data"]
+            self.assertLess(d["retention_expires_at"], "2027-02-01", entry)
+        for payload in (
+                {"entries": [{"id": "yt :video:x", "view_count": 5}]},
+                {"entries": [{"id": "https://youtu.be/x", "view_count": 5}]},
+                {"metadata": {"source": "youtube"},
+                 "entries": [{"id": "x", "view_count": 5}]},
+                {"entries": [{"id": "x", " source ": "youtube",
+                              "view_count": 5}]}):
+            self.assertEqual(self._run(payload)["data"]["derived_metrics"],
+                             "disabled", payload)
+
+    def test_non_youtube_unchanged(self):
+        d = self._run({"source": "own-export", "entries": [
+            {"id": "a", "view_count": 1000, "upload_date": "20261214"},
+            {"id": "b", "view_count": 100, "upload_date": "20261214"}]})["data"]
+        self.assertEqual(d["median_views"], 550)
+        self.assertNotIn("retention_expires_at", d["videos"][0])
+
+
 class TestComments(unittest.TestCase):
     def test_coverage(self):
         with tempfile.TemporaryDirectory() as td:
