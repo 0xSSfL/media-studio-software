@@ -1,0 +1,37 @@
+# Agent tool index
+
+Every tool is callable from a plain terminal and prints structured JSON.
+Exact flags live in each package README; this index is the routing map.
+
+## Channel / video / audience intelligence — packages/media_intelligence
+
+- Catalogue statistics and outlier scoring over exported video metadata.
+- Video forensics: cuts, silence, freeze, loudness with `smi/1` evidence
+  envelope (provenance, confidence, limitations, rights status).
+- Public comment coverage analysis over exported comment data.
+- Scene extraction for reverse engineering (yt-dlp + ffmpeg).
+- ASR transcription (optional faster-whisper) and RTL caption generation.
+- Shared media QA (loudness/freeze/black detection).
+
+YouTube Data API retrieval itself is owned by the companion
+`global-intelligence-engine` adapter; feed its JSON output into these
+tools instead of re-fetching.
+
+## Moment selection / clipping — packages/clipping
+
+- Highlight candidate scoring and clip QA primitives.
+- Hybrid long-form prefilter combining audio/visual signals before any
+  transcription.
+- Editorial prompts for moment selection and clip review.
+
+## Production — packages/creative_studio
+
+- Studio kernel: capability registries, contracts, drift verification.
+- Documentary-graphics production template with scene schema validation.
+- Reusable production prompts and character specifications.
+
+## Interpretation layer
+
+Deterministic output carries `interpretation: null`. Agents fill that
+layer from versioned prompts in `prompts/` and package prompt folders,
+labelling conclusions as interpretation with evidence links.
