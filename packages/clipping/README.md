@@ -1,0 +1,141 @@
+# clipping
+
+Reusable clipping primitives extracted from the viral-clipping project
+(owner-approved consolidation, 2026-12-24; see `PROVENANCE.md`).
+Deterministic tools only: they return measurements/candidates with
+provenance. Editorial judgement — which moment is actually worth clipping —
+is the agent/human layer, governed by `prompts/moment-selection-rubric.md`
+and `prompts/editing-playbook.md`. A heuristic score is never confidence
+and never audience performance.
+
+Rights default: `unknown-no-use`. Run this only on original, licensed or
+authorised material; record source + rights status with every output.
+
+## Contents
+
+| Path | What |
+|---|---|
+| `src/clipmint_components.py` | Selection/QA primitives: highlight scoring with in-boundary signals, signal provenance (autonomous/manual/unknown), silence classification (uncertain by default), diarization↔face association, active-speaker selection, caption grouping (width/CPS/non-overlap), cut normalisation + timestamp remapping, loudness parse/validate. Clean-room reimplementation of separable Clipmint (MIT) concepts — attribution in file header and `PROVENANCE.md`; the Clipmint app is not vendored. |
+| `src/hybrid.py` | Multimodal prefilter: 2 Hz audio/visual signals → candidate windows → arms A (transcript-first) / B (multimodal-first) / C (hybrid rerank) comparison, JSON in/out. |
+| `prompts/moment-selection-rubric.md` | Operational editorial rubric: hard gates, scored dimensions, format decision, title/hook rules. |
+| `prompts/editing-playbook.md` | Operational selection/editing/QA rules per format (podcast, interview, streamer, Darija livestream, reaction, Arabic podcast). |
+| `config.example.json` | Placeholder config for `hybrid.py` (no episode config). |
+| `requirements.lock.txt` | Pinned *optional* ASR stack (faster-whisper). Core is stdlib-only. |
+| `tests/` | unittest suite, stdlib-only. |
+
+Known gaps (not in this package): signal *generation* for faces/speakers/
+scenes is caller-supplied; no chat-velocity, OCR/HUD, diarization runner,
+VOD ingest, production face-tracking/reframing, or automated AV QA suite.
+Selective ASR itself lives outside this package for now — transcribe hybrid
+candidate windows with faster-whisper (pinned in `requirements.lock.txt`)
+or any ASR that emits the segments JSON below.
+
+## Install
+
+Core: Python 3.12+, nothing to install. `hybrid.py --source` additionally
+needs `ffmpeg`/`ffprobe` on PATH (or set `ffmpeg`/`ffprobe` in config).
+Optional: Pillow for measured rendered caption width in
+`clipmint_components.measure_text_width` (falls back to a labelled
+char-width estimate without it); the pinned ASR stack for transcription:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements.lock.txt
+```
+
+## Test
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+## Usage — hybrid prefilter (CLI / JSON)
+
+From a media file (extracts signals with ffmpeg):
+
+```sh
+python3 src/hybrid.py --source SOURCE.mp4 \
+    --segments segments.json --config config.json --out result.json
+```
+
+From precomputed signals (no ffmpeg; e.g. signals cached by an earlier run):
+
+```sh
+python3 src/hybrid.py --signals signals.json --segments segments.json
+```
+
+Inputs:
+
+- `signals.json`: `{"duration": 888.0, "db": [...], "motion": [...], "cuts": [...]}`
+  — 2 Hz series: per-0.5 s audio RMS dB, per-frame gray frame-diff mean,
+  0/1 cut flags.
+- `segments.json`: `[{"start": 12.0, "end": 18.5, "text": "..."}]`
+  (`s`/`e` keys also accepted; a `{"segments": [...]}` wrapper works too).
+  Optional — without it arm A is skipped and arm C is labelled as
+  prefilter-order only.
+- `config.json`: any subset of `config.example.json` keys (window/step,
+  picks, gaps, candidate count, hybrid weight, per-language `keywords`,
+  ffmpeg paths). Unknown keys are rejected; `_`-prefixed keys are comments.
+
+Output JSON:
+
+```json
+{
+  "duration": 888.0,
+  "config": { "...effective config..." },
+  "arms": {
+    "A_transcript": {"picks": [{"score": 0.91, "start": 120.0, "end": 134.0}],
+                     "sel_t": 0.01, "transcribed_min": 14.8},
+    "B_multimodal": {"picks": ["..."], "sel_t": 0.02, "transcribed_min": 0},
+    "C_hybrid":     {"picks": ["..."], "candidates": ["..."],
+                     "transcribed_min": 1.87}
+  },
+  "agreement_iou": {"A_transcript~B_multimodal": 0.12}
+}
+```
+
+`transcribed_min` is the selective-ASR saving: arm C only needs candidate
+windows transcribed, arm A needs the whole source.
+
+## Usage — components (library)
+
+```python
+import sys; sys.path.insert(0, "src")
+from clipmint_components import local_clips, caption_groups, validate_loudness
+
+segments = [{"s": 0, "e": 9, "text": "Why does this work? The secret is timing."},
+            {"s": 10, "e": 19, "text": "We tested 100 videos and it doubled."}]
+clips = local_clips(segments, lo=15, hi=40, count=2, language="en")
+# Non-English: pass language= and hook_words=/filler_words= for that
+# language; English keyword rules never apply silently to other languages.
+
+groups = caption_groups([{"w": "hello", "s": 0.0, "e": 0.4},
+                         {"w": "world", "s": 0.4, "e": 0.8}], per=2)
+qa = validate_loudness({"integrated_lufs": -16.2, "true_peak_db": -1.8})
+# Missing measurement = FAIL (unverified), never a pass.
+```
+
+## Moment-selection workflow (agent)
+
+1. **Rights gate first.** Source must be original/licensed/authorised with
+   evidence recorded; otherwise stop (`unknown-no-use`).
+2. **Prefilter.** Run `hybrid.py --source` (arm B/C candidates). For
+   podcast/interview, semantic-first is also valid; for gaming/livestream,
+   audio/visual-first. Transcription is selective, never mandatory upfront.
+3. **Transcribe candidates only** (faster-whisper or equivalent), correct
+   captions editorially (names/numbers exact; Darija RTL human-corrected,
+   uncertain words flagged, never fabricated).
+4. **Editorial selection.** Apply `prompts/moment-selection-rubric.md` hard
+   gates + scored dimensions with cited evidence per candidate; choose
+   boundaries (hook line → payoff), format (vertical/horizontal/dual),
+   title/hook. Use `local_clips`/`score_assessment` as weak ordering input
+   only; keep heuristic score, confidence and audience performance separate.
+5. **Edit** per `prompts/editing-playbook.md` (subtraction + emphasis;
+   preserve original speakers/voices/reactions/context; meaningful silence
+   protected — `classify_silences` uncertain ≠ removable).
+6. **Independent QA.** Critic pass: standalone test, contextual integrity,
+   title accuracy, caption accuracy, loudness measured on the rendered
+   file (`measure_audio_loudness` + `validate_loudness`), provenance
+   disclosed (`provenance_report`: autonomous vs manual decisions).
+7. **Evidence per clip:** source + rights, timestamps, selection signals,
+   why this moment, autonomous vs manual, processing time/cost, QA
+   PASS/FAIL per dimension. No virality claims.
