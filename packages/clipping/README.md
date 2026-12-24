@@ -16,6 +16,7 @@ authorised material; record source + rights status with every output.
 | Path | What |
 |---|---|
 | `src/clipmint_components.py` | Selection/QA primitives: highlight scoring with in-boundary signals, signal provenance (autonomous/manual/unknown), silence classification (uncertain by default), diarization↔face association, active-speaker selection, caption grouping (width/CPS/non-overlap), cut normalisation + timestamp remapping, loudness parse/validate. Clean-room reimplementation of separable Clipmint (MIT) concepts — attribution in file header and `PROVENANCE.md`; the Clipmint app is not vendored. |
+| `src/quality_gate.py` | Mandatory source/output quality gate (JarlSpunk lesson, owner-approved corrected excerpt 2026-12-24): highest authorized native quality, native fps, effective cadence check, no crop-upscale/re-encode waste, CRF18 master / >=720p CRF20-22 review. Run before delivery; exit 1 blocks. |
 | `src/hybrid.py` | Multimodal prefilter: 2 Hz audio/visual signals → candidate windows → arms A (transcript-first) / B (multimodal-first) / C (hybrid rerank) comparison, JSON in/out. |
 | `prompts/moment-selection-rubric.md` | Operational editorial rubric: hard gates, scored dimensions, format decision, title/hook rules. |
 | `prompts/editing-playbook.md` | Operational selection/editing/QA rules per format (podcast, interview, streamer, Darija livestream, reaction, Arabic podcast). |
