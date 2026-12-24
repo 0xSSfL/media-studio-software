@@ -26,7 +26,8 @@ assets/backups in Dropbox; this repo is software only.
 
 ## Quick start
 
-Requirements: Python 3.12 (stdlib core), ffmpeg/ffprobe for media analysis.
+Requirements: Python 3.12 (stdlib core), ffmpeg/ffprobe for media analysis
+(scene extraction also needs yt-dlp, node and zip).
 Optional pinned dependencies per package (`requirements.lock.txt`) enable
 ASR/caption rendering; nothing is installed automatically.
 
@@ -40,8 +41,10 @@ invocation examples.
 
 ## Boundaries
 
-- No credentials, operational databases, private research, third-party
-  media, model weights, binaries or PII in this repo — ever.
+- No credentials, operational databases, third-party media, model
+  weights, binaries or PII in this repo — ever. Sanitised example
+  registries/benchmarks and dated editorial scoring tables ship as
+  production configuration; private research and strategy stay in Obsidian.
 - External tools (yt-dlp, ffmpeg, faster-whisper, Blender) are documented
   pinned dependencies, never vendored. See `THIRD_PARTY_NOTICES.md`.
 - YouTube Data API access lives in the companion

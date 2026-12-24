@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generated": "2026-12-23",
-  "note": "Strongest proven assets only; tier is evidence tier, not publishability. exists verified 2026-12-23. status_dimensions scopes each asset; a failed asset does not block its engine.",
+  "note": "Strongest proven assets only; tier is evidence tier, not publishability. exists was verified in the source workspace 2026-12-23; shipped registry is a sanitised example (exists=null for external paths). status_dimensions scopes each asset; a failed asset does not block its engine.",
   "assets": [
     {
       "id": "fog-water-b-v2",

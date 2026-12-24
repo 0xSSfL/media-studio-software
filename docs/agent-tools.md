@@ -1,6 +1,7 @@
 # Agent tool index
 
-Every tool is callable from a plain terminal and prints structured JSON.
+Every tool is callable from a plain terminal; analysis tools print
+structured JSON (the production-template validator prints a text verdict).
 Exact flags live in each package README; this index is the routing map.
 
 ## Channel / video / audience intelligence — packages/media_intelligence

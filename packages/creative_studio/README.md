@@ -6,7 +6,7 @@ production template, and reusable Yusuf character specs. Extracted
 consolidation; see `PROVENANCE.md` for sources and exclusions.
 
 Stdlib-first: the kernel, contracts validation and
-`render.py --validate-only` need only Python 3.10+. Rendering needs
+`render.py --validate-only` need only Python 3.12 (3.10+ untested). Rendering needs
 optional Pillow + ffmpeg (see `requirements.txt`).
 
 ## Layout

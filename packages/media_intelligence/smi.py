@@ -41,6 +41,7 @@ def envelope(capability, inputs, parameters, confidence, limitations, data):
         "confidence": confidence,  # measured | derived | sample-limited
         "limitations": limitations,
         "data": data,
+        "rights": {"status": "unknown-no-use"},
         "interpretation": None,  # LLM/agent layer fills this, never this tool
     }
 

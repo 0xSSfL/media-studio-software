@@ -12,7 +12,7 @@ licensed or authorised material, with owner approval gates respected.
 
 ## Install
 
-Core needs only **Python 3.10+ (stdlib)** and **ffmpeg/ffprobe** on `PATH`:
+Core needs only **Python 3.12 (stdlib; 3.10+ untested)** and **ffmpeg/ffprobe** on `PATH`:
 
 ```bash
 cd packages/media_intelligence

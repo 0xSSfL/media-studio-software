@@ -169,7 +169,7 @@ def compare_arms(duration, db, motion, cuts, segments=None, config=None):
         arms["A_transcript"] = {
             "picks": _rounded(pick(scored, cfg["picks"], cfg["min_gap_s"])),
             "sel_t": round(time.time() - t, 3),
-            "transcribed_min": round(duration / 60, 2)}
+            "asr_minutes_needed": round(duration / 60, 2)}
     else:
         arms["A_transcript"] = {"picks": [], "skipped": "no segments supplied"}
 
@@ -177,7 +177,7 @@ def compare_arms(duration, db, motion, cuts, segments=None, config=None):
     mm = [(mm_score(db, motion, cuts, s, e), s, e) for s, e in wins]
     arms["B_multimodal"] = {
         "picks": _rounded(pick(mm, cfg["picks"], cfg["min_gap_s"])),
-        "sel_t": round(time.time() - t, 3), "transcribed_min": 0}
+        "sel_t": round(time.time() - t, 3), "asr_minutes_needed": 0}
 
     t = time.time()
     cand = pick(mm, cfg["candidates"], cfg["candidate_gap_s"])
@@ -192,7 +192,7 @@ def compare_arms(duration, db, motion, cuts, segments=None, config=None):
     arms["C_hybrid"] = {
         "picks": _rounded(pick(scored, cfg["picks"], cfg["min_gap_s"])),
         "sel_t": round(time.time() - t, 3),
-        "transcribed_min": round(sum(e - s for _, s, e in cand) / 60, 2),
+        "asr_minutes_needed": round(sum(e - s for _, s, e in cand) / 60, 2),
         "candidates": _rounded(cand)}
     if note:
         arms["C_hybrid"]["note"] = note
@@ -201,7 +201,7 @@ def compare_arms(duration, db, motion, cuts, segments=None, config=None):
            for k, v in arms.items()}
     agreement = {f"{a}~{b}": iou(raw[a], raw[b])
                  for a in raw for b in raw if a < b and raw[a] and raw[b]}
-    return {"duration": round(float(duration), 1), "config": cfg,
+    return {"duration": round(float(duration), 1), "rights": {"status": "unknown-no-use"}, "config": cfg,
             "arms": arms, "agreement_iou": agreement}
 
 

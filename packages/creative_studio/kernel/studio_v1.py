@@ -113,6 +113,12 @@ def resolve_path(raw: str) -> Path:
     m = _PLACEHOLDER.match(raw)
     if m:
         name, rest = m.group(1), m.group(2) or ""
+        # expand any nested ${NAME} segments in rest (e.g.
+        # ${STUDIO_ROOT}/${YOUSSEF_ROOT}/x) so configured roots resolve
+        def _expand(mm):
+            r = root_value(mm.group(1))
+            return str(Path(r).expanduser()) if r else str(PACKAGE_ROOT / ".external" / mm.group(1))
+        rest = re.sub(r"\$\{([A-Z_]+)\}", _expand, rest)
         root = root_value(name)
         base = Path(root).expanduser() if root else PACKAGE_ROOT / ".external" / name
         return base / rest if rest else base

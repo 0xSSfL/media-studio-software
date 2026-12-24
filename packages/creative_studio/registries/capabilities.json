@@ -8,7 +8,7 @@
     "blocked": "scoped route/action cannot proceed without owner/rights/route change; whole-capability blocked only when no usable engineering/preview dimension exists (see status_model)",
     "proposal": "not adopted/untested"
   },
-  "note": "Paths are media-studio-relative unless ~/...; exists verified on disk 2026-12-23; exists=false is honestly labelled missing, not a claim. Owner correction 2026-12-23: status is a rollup; status_dimensions scopes engineering/preview/asset/rendering/rights/production separately.",
+  "note": "Paths are package-relative or ${ROOT} placeholders; exists verified on disk 2026-12-23; exists=false is honestly labelled missing, not a claim. Owner correction 2026-12-23: status is a rollup; status_dimensions scopes engineering/preview/asset/rendering/rights/production separately.",
   "capabilities": [
     {
       "id": "geometry-assets",

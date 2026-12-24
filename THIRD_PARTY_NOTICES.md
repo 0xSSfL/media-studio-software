@@ -26,6 +26,11 @@ is vendored into this repository unless explicitly stated.
 - **Blender** (GPL) and **Bob** (MIT) — external production engines,
   referenced by the creative-studio registries only.
 
+- **ricksclips style kit** (MIT) — origin of the Yusuf cast rig concepts;
+  only our `cast.js` configuration ships, no upstream rig code. The notice
+  must travel if rig code is ever extracted. Build-Up / Viral Shorts kits
+  are referenced in the production-template README only, not vendored.
+
 ## Explicitly excluded
 
 AutoClip (MIT, pinned upstream reference only), Sculta (GPL-3.0, subprocess

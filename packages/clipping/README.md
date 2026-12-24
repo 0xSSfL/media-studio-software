@@ -84,16 +84,16 @@ Output JSON:
   "config": { "...effective config..." },
   "arms": {
     "A_transcript": {"picks": [{"score": 0.91, "start": 120.0, "end": 134.0}],
-                     "sel_t": 0.01, "transcribed_min": 14.8},
-    "B_multimodal": {"picks": ["..."], "sel_t": 0.02, "transcribed_min": 0},
+                     "sel_t": 0.01, "asr_minutes_needed": 14.8},
+    "B_multimodal": {"picks": ["..."], "sel_t": 0.02, "asr_minutes_needed": 0},
     "C_hybrid":     {"picks": ["..."], "candidates": ["..."],
-                     "transcribed_min": 1.87}
+                     "asr_minutes_needed": 1.87}
   },
   "agreement_iou": {"A_transcript~B_multimodal": 0.12}
 }
 ```
 
-`transcribed_min` is the selective-ASR saving: arm C only needs candidate
+`asr_minutes_needed` is ASR minutes still needed (selective-ASR saving): arm C only needs candidate
 windows transcribed, arm A needs the whole source.
 
 ## Usage — components (library)

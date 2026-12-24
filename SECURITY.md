@@ -8,7 +8,9 @@
   file + pattern only, never values.
 - Operational data (databases, live configs, reports, downloaded media,
   transcripts of third-party content, PII) stays outside Git: Obsidian for
-  knowledge, Dropbox for private assets/backups.
+  knowledge, Dropbox for private assets/backups. Sanitised example
+  registries and dated editorial tables are production configuration and
+  must be reviewed before each push.
 - Platform data follows the owning adapter's retention policy (YouTube:
   non-authorized data at most 30 days, derived metrics restricted). Do not
   copy platform payloads into this repo as fixtures without a provenance

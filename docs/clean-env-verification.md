@@ -36,7 +36,8 @@ them).
 
 ```text
 python3 tools/scan_secrets.py
-scanned 76 tracked files, 10 patterns, hits=0
+scanned 77 tracked files, 10 patterns, hits=0 (scanner since hardened:
+worktree scan, 11 patterns; rerun before push)
 ```
 
 Not verified live (documented gaps): faster-whisper ASR end-to-end and
