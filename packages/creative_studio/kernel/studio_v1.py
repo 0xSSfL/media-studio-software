@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -216,6 +217,11 @@ OUTCOME_DECISIONS = {"pending", "scale", "iterate", "park", "reject"}
 
 def _nonneg_number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) \
+        and math.isfinite(value) and value >= 0
+
+
+def _nonneg_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) \
         and value >= 0
 
 
@@ -226,7 +232,7 @@ def _validate_money(value, where: str) -> list[str]:
     if not _nonneg_number(value.get("amount")):
         errors.append(f"{where}.amount must be a number >= 0")
     cur = value.get("currency")
-    if not (isinstance(cur, str) and len(cur) == 3):
+    if not (isinstance(cur, str) and len(cur) == 3 and cur.isupper()):
         errors.append(f"{where}.currency must be a 3-letter code")
     return errors
 
@@ -237,8 +243,9 @@ def validate_originality_cost_outcome(manifest: dict) -> list[str]:
     Owner-approved 2026-12-24, inside the existing production manifest
     (no separate subsystem). Absent blocks are OK for back-compat.
     Estimated revenue is never income; only revenue_withdrawn counts.
-    A publishable/published manifest may not rest on unknown-kind or
-    unverified/blocked sources.
+    A publishable/published manifest may not rest on declared unknown-kind
+    or unverified/blocked sources (absent/empty originality stays valid
+    for back-compat; declaring sources is a production discipline).
     """
     errors = []
     publishable = manifest.get("status") in ("publishable", "published")
@@ -278,10 +285,13 @@ def validate_originality_cost_outcome(manifest: dict) -> list[str]:
         if not isinstance(cost, dict):
             errors.append("production_cost must be an object")
         else:
-            for field in ("owner_minutes", "agent_minutes",
-                          "agent_tokens", "cpu_minutes"):
+            for field in ("owner_minutes", "agent_minutes", "cpu_minutes"):
                 if field in cost and not _nonneg_number(cost[field]):
                     errors.append(f"production_cost.{field} must be >= 0")
+            if "agent_tokens" in cost and \
+                    not _nonneg_int(cost["agent_tokens"]):
+                errors.append("production_cost.agent_tokens must be an "
+                              "integer >= 0")
             cash = cost.get("cash") or []
             if not isinstance(cash, list):
                 errors.append("production_cost.cash must be a list")
@@ -298,8 +308,11 @@ def validate_originality_cost_outcome(manifest: dict) -> list[str]:
             errors.append("outcome must be an object")
         else:
             for field in ("views_public", "views_engaged"):
-                if field in outcome and not _nonneg_number(outcome[field]):
-                    errors.append(f"outcome.{field} must be >= 0")
+                if field in outcome and not _nonneg_int(outcome[field]):
+                    errors.append(f"outcome.{field} must be an integer >= 0")
+            if "measured_at" in outcome and \
+                    not isinstance(outcome["measured_at"], str):
+                errors.append("outcome.measured_at must be a date string")
             for field in ("revenue_estimated", "revenue_withdrawn"):
                 if field in outcome:
                     errors += _validate_money(outcome[field],
