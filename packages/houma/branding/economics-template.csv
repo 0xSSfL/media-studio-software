@@ -1,0 +1,7 @@
+episode,phase,item,owner_min,agent_min,agent_tokens,cpu_min,cash_amount,cash_currency,one_time_or_marginal,reused_asset_ref,evidence_ref,notes
+EP2,story,script 204 words / 47 lines,,,,,0,USD,marginal,,story/SCRIPT-EP2.md,agent/owner time GAP - not metered
+EP2,assets,"cast parts reuse (217 parts, one-time build earlier)",,,,,0,USD,one_time,assets-v2/manifest.json,assets-v2/README.md,amortise over episodes produced
+EP2,assets,environment plates 4x3 (one-time),,,,,0,USD,one_time,environments/manifest.json,environments/README.md,cash $0 G0
+EP2,voice,ElevenLabs final voices,,,,,,,marginal,,BIBLE.md s8,not yet generated/costed - GAP
+EP2,thumbnail-title,3 concepts + identity pack,,,,,0,USD,marginal,assets-v2 heads; environments plates,branding/,agent time/tokens GAP
+EP2,QA,independent QA + rework,,,,,,,marginal,,DEFECT-REGISTER.md,log loops separately

@@ -19,6 +19,11 @@ exclusions are recorded in each package `PROVENANCE.md`:
   character spec. Excluded: episode assets/media, experiment trees,
   third-party clones and binaries.
 
+- `packages/houma/PROVENANCE.md` — Houma renderer/assets/environments/
+  production/experiment code (2026-12-24). Excluded: restricted external
+  2.5D skill code, reference media, all artwork/renders/voice stems
+  (Dropbox D18 bundles).
+
 Root files (README, AGENTS, SECURITY, Makefile, scanner, docs, prompts)
 were authored for this repo; `tools/scan_secrets.py` is adapted from the
 companion `global-intelligence-engine` scanner with added Google-key,

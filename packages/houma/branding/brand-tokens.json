@@ -1,0 +1,73 @@
+{
+  "schema": "houma-brand-tokens/1",
+  "status": "proposed",
+  "date": "2026-12-24",
+  "name": {
+    "primary_ar": "الحومة",
+    "latin": "HOUMA",
+    "descriptor_ar": "حكايات من الحومة",
+    "slug_candidates": [
+      "houma",
+      "l-houma"
+    ],
+    "slug_verified": false
+  },
+  "palette": {
+    "ink": "#3A2418",
+    "cream": "#FFF3DC",
+    "amin-red": "#C72634",
+    "amin-teal": "#00968F",
+    "souad-magenta": "#BE1858",
+    "souad-mustard": "#F0A900",
+    "hassan-orange": "#F27412",
+    "hassan-navy": "#263446",
+    "taher-green": "#23A546",
+    "door-teal": "#1F6975"
+  },
+  "cast_order_rtl": [
+    "amin",
+    "souad",
+    "hassan",
+    "taher"
+  ],
+  "typography": {
+    "wordmark": "Noto Kufi Arabic Black (no ! glyph - verified)",
+    "thumbnail": "Noto Sans Arabic Black",
+    "captions": "Noto Sans Arabic Bold",
+    "latin": "geometric sans bold, letterspaced 18-25%",
+    "licence_audit": "GAP - verify before embedding"
+  },
+  "thumbnail": {
+    "size": [
+      1280,
+      720
+    ],
+    "vertical": [
+      1080,
+      1920
+    ],
+    "mobile_proof": [
+      320,
+      180
+    ],
+    "max_words": 3,
+    "max_faces": 3,
+    "lead_face_min_height_frac": 0.4,
+    "pill_position": "top-centre",
+    "keep_clear": "bottom-right duration badge",
+    "text_source": "spoken line from episode, not repeated in title",
+    "honesty": [
+      "expression matches beat",
+      "no exact numbers unless locked on screen",
+      "no spoiler payoff",
+      "no fake costume/prop assets"
+    ]
+  },
+  "locked_spellings": [
+    "تسد عليا!",
+    "عاوتاني؟!",
+    "المفاتح كاملين!",
+    "الدفتر ما كيكدبش",
+    "بالضبط"
+  ]
+}

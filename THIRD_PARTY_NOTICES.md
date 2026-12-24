@@ -59,7 +59,17 @@ is vendored into this repository unless explicitly stated.
 - **Silero VAD** (MIT, snakers4) — v6.2.3 ONNX referenced by pinned
   identity/hash only; **llama.cpp** (MIT, ggml-org) — runtime ≥ build
   9199, localhost-only. Neither is vendored.
-- **Pillow** (HPND) with libraqm — optional caption/graphics rendering.
+- **Pillow** (HPND) with libraqm — caption/graphics rendering;
+  **numpy** (BSD-3-Clause) and **scipy** (BSD-3-Clause, assets rebuild
+  only) — Houma renderer/production (`packages/houma/DEPENDENCIES.md`).
+  Noto Arabic fonts (SIL OFL 1.1) and DejaVu Sans (permissive) are system
+  fonts, never committed; licence audit before publishing is a recorded GAP.
+- **historias-em-codigo / paullabs 2.5D skill** (custom licence: monetized/
+  client use + credit github.com/paullabs, selling whole/part forbidden) —
+  analysis only in `packages/houma/experiments/`; no code copied, vendored
+  or executed. **ElevenLabs** is the selected Houma voice provider (service,
+  no keys/code in repo); temporary built-in-TTS stems are placeholders with
+  rights not cleared, preserved privately in D18 only.
 - **Blender** (GPL) and **Bob** (MIT) — external production engines,
   referenced by the creative-studio registries only.
 

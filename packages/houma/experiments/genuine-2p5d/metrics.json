@@ -1,0 +1,15 @@
+{
+  "mode": "genuine-2p5d-own-renderer",
+  "frames": 240,
+  "duration_s": 8.0,
+  "resolution": "720x1280",
+  "fps": 30,
+  "wall_s": 47.85,
+  "cpu_s": 45.24,
+  "ms_per_frame_mean": 199.4,
+  "ms_per_frame_p95": 276.6,
+  "peak_rss_mb": 196.8,
+  "mp4_bytes": 1400047,
+  "frames_bytes": 23678629,
+  "quads": 370
+}

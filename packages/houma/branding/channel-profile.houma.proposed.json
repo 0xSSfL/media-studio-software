@@ -1,0 +1,84 @@
+{
+  "schema_version": "channel-profile/1",
+  "channel_id": "houma",
+  "kind": "original",
+  "status": "proposed",
+  "display_name": "الحومة | HOUMA",
+  "audience": {
+    "description": "Moroccan Darija-speaking viewers who enjoy short character comedy about neighbours",
+    "editorial_promise": "Four neighbours turn a small everyday problem into a whole-houma event; warm, quick, never cruel; one complete story per episode"
+  },
+  "language": {
+    "primary": "ar-MA-darija",
+    "caption_languages": [
+      "ar-MA-darija"
+    ],
+    "target_market": "Morocco / Darija diaspora"
+  },
+  "content_pillars": [
+    "neighbourhood comedy (Amin, Souad, Hassan, Taher)",
+    "small problem, whole-houma escalation",
+    "public embarrassment, private kindness"
+  ],
+  "branding": {
+    "asset_refs": [
+      "houma-excellence/branding/brand-tokens.json",
+      "houma-excellence/branding/IDENTITY.md"
+    ],
+    "identity_notes": "Arabic-first wordmark الحومة + four cast-colour dots; avatar four heads 2x2; palette sampled from owner-approved assets-v2 cast; no folklore motifs",
+    "packaging_notes": "Thumbnail: one problem, one focal face, max 3 Darija words from a spoken line, honest expression, proofed at 320x180; title never repeats thumbnail text",
+    "thumbnail_style": "1280x720 + 1080x1920 recomposition; text pill top-centre in problem colour; max 3 faces + 1 prop",
+    "title_style": "Spoken Darija, <=~55 chars, recognisable problem or catchphrase, no emoji"
+  },
+  "source_policy": {
+    "allowed_sources": [
+      "original"
+    ],
+    "authorization_required": false,
+    "authorization_notes": "Original scripts/characters/environments; full AI voice only, owner never records; voice IDs and private assets stay outside Git",
+    "prohibited": [
+      "copying competitor characters/scripts/voices/artwork",
+      "slideshow/pose-swap presented as animation",
+      "spoiler or dishonest thumbnail packaging"
+    ]
+  },
+  "production": {
+    "workflow": "creative_studio",
+    "format_notes": "90-150s default, content determines length; scratch voice first, ElevenLabs final per-line stems; short proof -> independent QA -> owner eye/ear -> scale",
+    "typical_duration_s": {
+      "min": 90,
+      "max": 150
+    },
+    "qa_gates": [
+      "independent QA on actual render",
+      "thumbnail mobile proof 320x180",
+      "owner eye/ear before publish"
+    ]
+  },
+  "publishing": {
+    "approval_required": true,
+    "cadence": "not yet publishing; cadence set by production evidence",
+    "feedback": {
+      "metrics": [
+        "views",
+        "watch time",
+        "retention",
+        "comments",
+        "subscribers",
+        "title-thumbnail pair performance"
+      ],
+      "outcome_tracking": "GIE outcome rows (global-intelligence-engine)",
+      "review_cadence": "per published video"
+    }
+  },
+  "economics": {
+    "cost_model": "G0: no spending without owner approval; free routes pre-revenue",
+    "monetization": [
+      "youtube partner programme (future, not yet eligible)"
+    ],
+    "unit_economics_notes": "Owner time, agent time/tokens, CPU and cash tracked separately, one-time vs marginal; unknown is GAP, never zero",
+    "budget_notes": "Per-episode ledger: houma-excellence/branding/economics-template.csv"
+  },
+  "platforms": [],
+  "notes": "PROPOSED 2026-12-24. Handle/slug unverified. Bible colour anchors disagree with approved assets-v2 cast; profile follows assets-v2."
+}

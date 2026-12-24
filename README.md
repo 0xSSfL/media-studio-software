@@ -22,6 +22,11 @@ core code.
 - `packages/creative_studio/` — studio kernel (capability registries,
   contracts, drift verification), documentary-graphics production template,
   reusable production prompts and character specifications.
+- `packages/houma/` — Houma (الحومة) own-code production: layered-raster
+  renderer v2, 217-part character-asset pipeline, clean-plate environments,
+  EP2/EP3 episode builders (development milestones, not publishable),
+  branding config (proposed) and genuine-2.5D/parallax experiments.
+  Media lives in Dropbox D18 bundles, never git; see package README.
 
 `tools/` holds repo utilities (secret scanner). `prompts/` holds versioned
 agent workflows. Knowledge/research/decisions live in Obsidian; private

@@ -1,0 +1,24 @@
+[
+  {
+    "mode": "parallax",
+    "frames": 210,
+    "wall_s": 27.72,
+    "cpu_s": 8.69,
+    "ms_per_frame_mean": 132.0,
+    "ms_per_frame_p95": 263.4,
+    "peak_rss_mb": 274.3,
+    "mp4_bytes": 4225789,
+    "frames_bytes": 53698073
+  },
+  {
+    "mode": "baseline",
+    "frames": 210,
+    "wall_s": 28.7,
+    "cpu_s": 7.95,
+    "ms_per_frame_mean": 136.4,
+    "ms_per_frame_p95": 263.0,
+    "peak_rss_mb": 333.9,
+    "mp4_bytes": 558623,
+    "frames_bytes": 53871342
+  }
+]

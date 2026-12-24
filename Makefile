@@ -1,5 +1,5 @@
 PY ?= python3
-PACKAGES := media_intelligence clipping creative_studio channel_profiles
+PACKAGES := media_intelligence clipping creative_studio channel_profiles houma
 
 .PHONY: test scan-secrets
 test:
