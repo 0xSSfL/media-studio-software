@@ -1,0 +1,80 @@
+{
+  "audience": {
+    "description": "Moroccan Darija-speaking viewers who enjoy character-driven stories",
+    "editorial_promise": "Yusuf inside the scene acting and talking through what-if and heart stories in natural spoken Darija"
+  },
+  "branding": {
+    "asset_refs": [
+      "packages/creative_studio/prompts/yusuf/cast.js"
+    ],
+    "identity_notes": "Yusuf design B locked: young ~24, curly dark hair, light stubble, mustard-yellow hoodie with Moroccan pattern, jeans, notebook; only Yusuf gets curly hair + yellow hoodie. Mama Khadija distinct. See packages/creative_studio/prompts/yusuf/character-spec.md",
+    "packaging_notes": "Moroccan realism: no outdoor shoes on tapis, shoes at door, wide framing"
+  },
+  "channel_id": "youssef-kay3awed",
+  "content_pillars": [
+    "what-if stories (ماذا لو مع يوسف)",
+    "heart/family stories"
+  ],
+  "display_name": "Youssef Kay3awed | يوسف كيعاود",
+  "economics": {
+    "cost_model": "G0: no spending without owner approval; free routes pre-revenue",
+    "monetization": [
+      "youtube partner programme (future, not yet eligible)"
+    ],
+    "unit_economics_notes": "Owner time, agent time/tokens, CPU and cash tracked separately; true cost unknown is stated, never zero"
+  },
+  "kind": "original",
+  "language": {
+    "caption_languages": [
+      "ar-MA-darija"
+    ],
+    "primary": "ar-MA-darija",
+    "target_market": "Morocco / Darija diaspora"
+  },
+  "platforms": [
+    {
+      "external_id": "UCVROF4Qfn5cnSb3JRvp0chQ",
+      "handle": "@YoussefKay3awed",
+      "platform": "youtube",
+      "url": "https://www.youtube.com/channel/UCVROF4Qfn5cnSb3JRvp0chQ"
+    }
+  ],
+  "production": {
+    "config_refs": [
+      "packages/creative_studio/config.example.json"
+    ],
+    "format_notes": "Content determines duration/style/method; short proof -> independent QA -> owner eye/ear -> scale",
+    "qa_gates": [
+      "independent QA",
+      "owner eye/ear before publish"
+    ],
+    "workflow": "creative_studio"
+  },
+  "publishing": {
+    "approval_required": true,
+    "cadence": "not yet publishing regularly; cadence set by production evidence",
+    "feedback": {
+      "metrics": [
+        "views",
+        "watch time",
+        "comments",
+        "subscribers"
+      ],
+      "outcome_tracking": "GIE outcome rows (global-intelligence-engine)",
+      "review_cadence": "per published video"
+    }
+  },
+  "schema_version": "channel-profile/1",
+  "source_policy": {
+    "allowed_sources": [
+      "original"
+    ],
+    "authorization_notes": "Original scripts/characters; full AI voice only, owner never records. Voice IDs and private assets stay outside Git.",
+    "authorization_required": false,
+    "prohibited": [
+      "copying competitor characters/scripts/voices/artwork",
+      "slideshow/pose-swap presented as animation"
+    ]
+  },
+  "status": "active"
+}

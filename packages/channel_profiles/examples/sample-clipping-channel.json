@@ -1,0 +1,83 @@
+{
+  "audience": {
+    "description": "Fans of long livestreams/podcasts who lack time to watch full sessions",
+    "editorial_promise": "Best moments with context and authentic reactions preserved; boring/repetitive parts removed"
+  },
+  "branding": {
+    "packaging_notes": "Hook must pay off in content; legible muted; no misleading edits"
+  },
+  "channel_id": "sample-clipping-channel",
+  "content_pillars": [
+    "authorized livestream moments",
+    "podcast highlights"
+  ],
+  "display_name": "SAMPLE clipping channel (no brand commitment)",
+  "economics": {
+    "cost_model": "G0 until a legitimate earning route is proven; only withdrawn money counts as income",
+    "monetization": [
+      "authorized campaigns",
+      "platform partner programme where eligible"
+    ],
+    "unit_economics_notes": "Owner time, agent time/tokens, CPU and cash tracked separately"
+  },
+  "kind": "clipping",
+  "language": {
+    "caption_languages": [
+      "ar-MA-darija"
+    ],
+    "primary": "ar-MA-darija",
+    "secondary": [
+      "fr",
+      "en"
+    ],
+    "target_market": "to be set by market evidence per channel"
+  },
+  "notes": "SAMPLE only: demonstrates the contract for clipping channels. Real channels are recommended from market evidence, not predetermined.",
+  "platforms": [],
+  "production": {
+    "config_refs": [
+      "packages/clipping/config.example.json"
+    ],
+    "format_notes": "Source determines format: single moment, story, best-of or multi-stream highlights",
+    "qa_gates": [
+      "rights check",
+      "independent QA",
+      "owner approval before publish"
+    ],
+    "typical_duration_s": {
+      "max": 600,
+      "min": 15
+    },
+    "workflow": "clipping"
+  },
+  "publishing": {
+    "approval_required": true,
+    "cadence": "set per channel from trend lifetime and authorization terms",
+    "feedback": {
+      "metrics": [
+        "views",
+        "retention",
+        "comments",
+        "revenue when withdrawn"
+      ],
+      "outcome_tracking": "GIE outcome rows (global-intelligence-engine)",
+      "review_cadence": "weekly per active source trend"
+    }
+  },
+  "schema_version": "channel-profile/1",
+  "source_policy": {
+    "allowed_sources": [
+      "authorized-third-party",
+      "campaign-supplied",
+      "licensed"
+    ],
+    "authorization_notes": "Discovery is not authorization. Permission, game/IP rights and platform reused-content rules are separate gates; metadata access does not authorize downloads or republication.",
+    "authorization_required": true,
+    "prohibited": [
+      "unauthorized drama clipping",
+      "generated dialogue/TTS replacement presented as source",
+      "stock substitution"
+    ]
+  },
+  "status": "sample"
+}

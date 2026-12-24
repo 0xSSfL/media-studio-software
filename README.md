@@ -16,6 +16,9 @@ core code.
 - `packages/clipping/` — moment-selection and clip-QA primitives, hybrid
   long-form prefilter, editorial prompts. Source audio/voices/reactions are
   preserved; no generated dialogue or synthetic substitution.
+- `packages/channel_profiles/` — versioned channel-profile contract
+  (`channel-profile/1`) + validator; channel/customer configuration
+  separated from shared engine logic.
 - `packages/creative_studio/` — studio kernel (capability registries,
   contracts, drift verification), documentary-graphics production template,
   reusable production prompts and character specifications.
@@ -38,6 +41,8 @@ make scan-secrets    # pre-commit secret/PII scan over tracked files
 
 Each package README documents install, CLI usage, JSON contracts and agent
 invocation examples.
+
+Honest capability status: `docs/CAPABILITY-INVENTORY.md`.
 
 ## Boundaries
 

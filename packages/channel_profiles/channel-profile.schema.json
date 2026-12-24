@@ -1,0 +1,313 @@
+{
+  "$id": "channel-profile/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Lightweight reusable channel configuration. Shared engine logic stays in packages; a profile only selects and parameterises it. No credentials, private assets or operational state in a profile.",
+  "properties": {
+    "audience": {
+      "additionalProperties": false,
+      "properties": {
+        "age_range": {
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "editorial_promise": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "editorial_promise"
+      ],
+      "type": "object"
+    },
+    "branding": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_refs": {
+          "description": "References only; private assets live outside Git.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "identity_notes": {
+          "type": "string"
+        },
+        "packaging_notes": {
+          "type": "string"
+        },
+        "thumbnail_style": {
+          "type": "string"
+        },
+        "title_style": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "channel_id": {
+      "description": "Stable identifier, never reused for a different channel.",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "type": "string"
+    },
+    "content_pillars": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "display_name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "economics": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_notes": {
+          "type": "string"
+        },
+        "cost_model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "monetization": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unit_economics_notes": {
+          "description": "Separate owner time, agent time/tokens, CPU and cash. Unknown is stated, never zero-filled.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cost_model"
+      ],
+      "type": "object"
+    },
+    "kind": {
+      "enum": [
+        "original",
+        "clipping",
+        "explanation",
+        "hybrid"
+      ]
+    },
+    "language": {
+      "additionalProperties": false,
+      "properties": {
+        "caption_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "primary": {
+          "description": "BCP-47-ish code or named variety, e.g. ar-MA-darija.",
+          "minLength": 2,
+          "type": "string"
+        },
+        "secondary": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target_market": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "primary",
+        "target_market"
+      ],
+      "type": "object"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "platforms": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "platform": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "url": {
+            "pattern": "^https://",
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "production": {
+      "additionalProperties": false,
+      "properties": {
+        "config_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "format_notes": {
+          "type": "string"
+        },
+        "qa_gates": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "typical_duration_s": {
+          "additionalProperties": false,
+          "properties": {
+            "max": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "min": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "workflow": {
+          "description": "Shared workflow/package selection, e.g. creative_studio, clipping, media_intelligence+creative_studio.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "workflow"
+      ],
+      "type": "object"
+    },
+    "publishing": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_required": {
+          "type": "boolean"
+        },
+        "cadence": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "feedback": {
+          "additionalProperties": false,
+          "properties": {
+            "metrics": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "outcome_tracking": {
+              "description": "Where measured outcomes are recorded, e.g. GIE outcome rows. Operational state stays outside the profile.",
+              "type": "string"
+            },
+            "review_cadence": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "metrics",
+            "review_cadence"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "cadence",
+        "feedback"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "channel-profile/1"
+    },
+    "source_policy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_sources": {
+          "items": {
+            "enum": [
+              "original",
+              "licensed",
+              "authorized-third-party",
+              "public-domain",
+              "campaign-supplied"
+            ]
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "authorization_notes": {
+          "type": "string"
+        },
+        "authorization_required": {
+          "type": "boolean"
+        },
+        "prohibited": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "allowed_sources",
+        "authorization_required"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "sample",
+        "proposed",
+        "active",
+        "paused",
+        "retired"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "channel_id",
+    "kind",
+    "status",
+    "audience",
+    "language",
+    "content_pillars",
+    "source_policy",
+    "production",
+    "publishing",
+    "economics"
+  ],
+  "title": "Channel profile contract v1",
+  "type": "object"
+}
