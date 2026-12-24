@@ -143,6 +143,59 @@ class TestValidation(unittest.TestCase):
                            "rights": {"status": "unverified"}}]}
         self.assertFalse(k.validate_manifest(bad)["ok"])
 
+
+    def _manifest(self, **extra):
+        m = {"schema_version": "1.0", "id": "X", "title": "x",
+             "format_pack": "documentary", "status": "planned",
+             "scenes": [{"id": "S1", "purpose": "p",
+                         "capability": "geography",
+                         "rights": {"status": "cleared"}}]}
+        m.update(extra)
+        return m
+
+    def test_originality_cost_outcome_valid(self):
+        m = self._manifest(
+            originality={"evidence_pack_ref": "refs/pack/",
+                         "sources": [{"id": "SRC-1", "kind": "authorized",
+                                      "rights_status": "cleared",
+                                      "authorization_ref": "refs/auth.pdf",
+                                      "transformation": "original commentary"}]},
+            production_cost={"owner_minutes": 30, "agent_minutes": 120,
+                             "agent_tokens": 50000, "cpu_minutes": 12,
+                             "cash": [{"amount": 0, "currency": "USD",
+                                       "what": "none"}]},
+            outcome={"measured_at": "2026-12-24", "views_public": 1000,
+                     "revenue_estimated": {"amount": 2.5, "currency": "USD"},
+                     "revenue_withdrawn": {"amount": 0, "currency": "USD"},
+                     "decision": "iterate"})
+        self.assertTrue(k.validate_manifest(m)["ok"],
+                        k.validate_manifest(m)["errors"])
+
+    def test_originality_unknown_source_blocks_publishable(self):
+        m = self._manifest(status="publishable",
+                           originality={"sources": [
+                               {"id": "S", "kind": "unknown",
+                                "rights_status": "unverified"}]})
+        self.assertFalse(k.validate_manifest(m)["ok"])
+
+    def test_cost_outcome_reject_bad_values(self):
+        m = self._manifest(
+            production_cost={"owner_minutes": -5,
+                             "cash": [{"amount": 1, "currency": "US"}]},
+            outcome={"views_public": -1, "decision": "moon",
+                     "revenue_withdrawn": {"amount": 10,
+                                           "currency": "USD"}})
+        result = k.validate_manifest(m)
+        self.assertFalse(result["ok"])
+        self.assertGreaterEqual(len(result["errors"]), 4)
+
+    def test_schema_carries_originality_cost_outcome(self):
+        schema = json.loads((V1 / "contracts" /
+                             "production-manifest.schema.json")
+                            .read_text(encoding="utf-8"))
+        for block in ("originality", "production_cost", "outcome"):
+            self.assertIn(block, schema["properties"])
+
     def test_missing_file_graceful(self):
         self.assertFalse(k.validate_manifest("/nonexistent/x.json")["ok"])
 

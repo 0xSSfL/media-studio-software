@@ -553,6 +553,202 @@
         ]
       }
     },
+    "originality": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Lightweight originality/provenance record (owner-approved 2026-12-24): sources, rights/authorization and transformation, ready to show in a reused-content appeal. Permission alone does not guarantee monetization; record the genuine editorial contribution.",
+      "properties": {
+        "evidence_pack_ref": {
+          "type": "string"
+        },
+        "script_ref": {
+          "type": "string"
+        },
+        "edit_decisions_ref": {
+          "type": "string"
+        },
+        "disclosure": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "original",
+                  "licensed",
+                  "authorized",
+                  "campaign",
+                  "public-domain",
+                  "unknown"
+                ]
+              },
+              "ref": {
+                "type": "string"
+              },
+              "rights_status": {
+                "enum": [
+                  "cleared",
+                  "conditional",
+                  "unverified",
+                  "blocked",
+                  "not-applicable"
+                ]
+              },
+              "authorization_ref": {
+                "type": "string"
+              },
+              "transformation": {
+                "type": "string"
+              },
+              "credits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "rights_status"
+            ]
+          }
+        }
+      }
+    },
+    "production_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Measured production cost. Owner time, agent time/tokens, CPU and cash are separate; agent time is never presented as owner time or assumed free.",
+      "properties": {
+        "owner_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "agent_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "agent_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu_minutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cash": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 3
+              },
+              "what": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "amount",
+              "currency",
+              "what"
+            ]
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Measured outcome after publishing. Estimated revenue is not income; only revenue_withdrawn counts as money received.",
+      "properties": {
+        "measured_at": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "published_ref": {
+          "type": "string"
+        },
+        "views_public": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "views_engaged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revenue_estimated": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        },
+        "revenue_withdrawn": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "pending",
+            "scale",
+            "iterate",
+            "park",
+            "reject"
+          ]
+        },
+        "decision_notes": {
+          "type": "string"
+        }
+      }
+    },
     "status_dimensions": {
       "type": "object",
       "additionalProperties": false,

@@ -61,5 +61,33 @@
       "scope": "publishable release / chapter scaling",
       "evidence": "Owner eye/ear + rights pending."
     }
+  },
+  "originality": {
+    "evidence_pack_ref": "EXAMPLE refs/originality-pack/ (illustration only)",
+    "script_ref": "EXAMPLE script v1",
+    "edit_decisions_ref": "EXAMPLE edit log",
+    "disclosure": "Generated imagery labelled as illustrative where used.",
+    "sources": [
+      {
+        "id": "SRC-1",
+        "kind": "original",
+        "ref": "EXAMPLE own script/narration",
+        "rights_status": "conditional",
+        "transformation": "Original Darija script, narration and edit; no third-party footage.",
+        "credits": []
+      }
+    ]
+  },
+  "production_cost": {
+    "owner_minutes": 0,
+    "agent_minutes": 0,
+    "agent_tokens": 0,
+    "cpu_minutes": 0,
+    "cash": [],
+    "notes": "EXAMPLE zeros: record measured values per production, never assume agent time free."
+  },
+  "outcome": {
+    "decision": "pending",
+    "decision_notes": "EXAMPLE: fill measured_at/views/revenue after publishing; only withdrawn revenue is income."
   }
 }

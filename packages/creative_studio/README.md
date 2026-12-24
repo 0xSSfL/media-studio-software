@@ -76,3 +76,14 @@ label: animated documentary graphics — not character animation.
 build for Arabic RTL shaping) and ffmpeg on PATH, and fails with a
 clear error when either is missing. `qa.py` requires ffmpeg/ffprobe;
 Pillow only for its contact sheet.
+
+Production manifests may carry three optional lightweight blocks
+(owner-approved 2026-12-24, no separate subsystem): `originality`
+(sources with kind/rights/authorization/transformation + evidence-pack,
+script and edit-decision refs — the reused-content appeal pack),
+`production_cost` (owner minutes, agent minutes/tokens, CPU minutes and
+cash kept separate; agent time is never free or owner time) and
+`outcome` (measured views, estimated vs **withdrawn** revenue — only
+withdrawn counts as income — and a scale/iterate/park/reject decision).
+`validate-manifest` checks them; a publishable manifest may not rest on
+unknown-kind or unverified/blocked sources.
