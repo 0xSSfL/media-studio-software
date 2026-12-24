@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import date
 import math
 import os
 import re
@@ -194,7 +195,8 @@ def validate_status_dimensions(dimensions, owner: str = "?") -> list[str]:
         for field in ("level", "scope", "evidence"):
             if not dim.get(field):
                 errors.append(f"{where} missing required field: {field}")
-        if dim.get("level") and dim["level"] not in DIMENSION_LEVELS:
+        if dim.get("level") and not (isinstance(dim["level"], str)
+                                     and dim["level"] in DIMENSION_LEVELS):
             errors.append(f"{where} unknown level: {dim['level']!r}")
         for i, exc in enumerate(dim.get("exceptions") or []):
             ewhere = f"{where}.exceptions[{i}]"
@@ -204,7 +206,8 @@ def validate_status_dimensions(dimensions, owner: str = "?") -> list[str]:
             for field in ("level", "scope", "evidence"):
                 if not exc.get(field):
                     errors.append(f"{ewhere} missing required field: {field}")
-            if exc.get("level") and exc["level"] not in DIMENSION_LEVELS:
+            if exc.get("level") and not (isinstance(exc["level"], str)
+                                         and exc["level"] in DIMENSION_LEVELS):
                 errors.append(f"{ewhere} unknown level: {exc['level']!r}")
     return errors
 
@@ -215,9 +218,31 @@ SOURCE_KINDS = {"original", "licensed", "authorized", "campaign",
 OUTCOME_DECISIONS = {"pending", "scale", "iterate", "park", "reject"}
 
 
+def _finite_number(value) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # huge int literal
+        return False
+
+
 def _nonneg_number(value) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) \
-        and math.isfinite(value) and value >= 0
+    return _finite_number(value) and value >= 0
+
+
+def _nonempty_str(value) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _valid_date(value) -> bool:
+    if not isinstance(value, str) or len(value) != 10:
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def _nonneg_int(value) -> bool:
@@ -225,62 +250,145 @@ def _nonneg_int(value) -> bool:
         and value >= 0
 
 
-def _validate_money(value, where: str) -> list[str]:
+def _validate_money(value, where: str, signed: bool = False) -> list[str]:
     if not isinstance(value, dict):
         return [f"{where} must be an object with amount+currency"]
     errors = []
-    if not _nonneg_number(value.get("amount")):
-        errors.append(f"{where}.amount must be a number >= 0")
+    amount = value.get("amount")
+    ok = _finite_number(amount) and (signed or amount >= 0)
+    if not ok:
+        errors.append(f"{where}.amount must be a "
+                      f"{'finite number' if signed else 'number >= 0'}")
     cur = value.get("currency")
-    if not (isinstance(cur, str) and len(cur) == 3 and cur.isupper()):
+    if not (isinstance(cur, str) and re.fullmatch(r"[A-Z]{3}", cur)):
         errors.append(f"{where}.currency must be a 3-letter code")
     return errors
+
+
+# Kinds whose use rests on someone else's permission: a commercial
+# (publishable) manifest must point at the authorization record.
+AUTHORIZATION_KINDS = {"licensed", "authorized", "campaign"}
+REVENUE_STREAMS = {"owned-channel", "paid-clipping-campaign", "other"}
 
 
 def validate_originality_cost_outcome(manifest: dict) -> list[str]:
     """Optional lightweight originality/provenance + cost/outcome blocks.
 
     Owner-approved 2026-12-24, inside the existing production manifest
-    (no separate subsystem). Absent blocks are OK for back-compat.
-    Estimated revenue is never income; only revenue_withdrawn counts.
-    A publishable/published manifest may not rest on declared unknown-kind
-    or unverified/blocked sources (absent/empty originality stays valid
-    for back-compat; declaring sources is a production discipline).
+    (no separate subsystem).
+
+    Commercial gate: status=publishable means ready for commercial
+    publishing, so originality/provenance/authorization records must be
+    COMPLETE there -- originality block present, evidence pack ref,
+    script and/or edit-decision ref, disclosure statement, and every
+    source with provenance ref, transformation, cleared (or
+    not-applicable) rights, plus an authorization ref for
+    licensed/authorized/campaign sources. Historical manifests
+    (status=published and every internal status: example/planned/
+    in-production/qa/owner-gate/parked) stay backward-compatible:
+    absent blocks are OK, but declared unknown/unverified/blocked
+    sources still fail publishable/published claims. To commercially
+    re-publish a historical item, bring it back through publishable.
+
+    Economics (owned channels and paid clipping campaigns alike):
+    revenue_estimated, earnings_approved_unpaid, payments_received
+    (legacy alias revenue_withdrawn), production_expenses and
+    net_profit are distinct. Only payments_received is money in hand;
+    net_profit must equal payments_received - production_expenses in
+    one currency -- estimated/approved amounts never count as profit.
     """
     errors = []
-    publishable = manifest.get("status") in ("publishable", "published")
+    status = manifest.get("status")
+    commercial_gate = status == "publishable"
+    declared_check = status in ("publishable", "published")
 
     orig = manifest.get("originality")
+    if "originality" in manifest and orig is None:
+        errors.append("originality must be an object")
+    if commercial_gate and not isinstance(orig, dict):
+        errors.append("originality records must be complete before "
+                      "commercial publishing: status=publishable "
+                      "requires an originality block")
     if orig is not None:
         if not isinstance(orig, dict):
             errors.append("originality must be an object")
         else:
-            sources = orig.get("sources") or []
+            if commercial_gate:
+                if not _nonempty_str(orig.get("evidence_pack_ref")):
+                    errors.append("originality.evidence_pack_ref required "
+                                  "before commercial publishing")
+                if not (_nonempty_str(orig.get("script_ref")) or
+                        _nonempty_str(orig.get("edit_decisions_ref"))):
+                    errors.append("originality script_ref and/or "
+                                  "edit_decisions_ref required before "
+                                  "commercial publishing")
+                if not _nonempty_str(orig.get("disclosure")):
+                    errors.append("originality.disclosure required before "
+                                  "commercial publishing (state the "
+                                  "disclosure, or that none applies)")
+            sources = orig.get("sources", [])
             if not isinstance(sources, list):
                 errors.append("originality.sources must be a list")
                 sources = []
+            if commercial_gate and not sources:
+                errors.append("originality.sources must list every source "
+                              "before commercial publishing")
             for i, src in enumerate(sources):
                 where = f"originality.sources[{i}]"
                 if not isinstance(src, dict):
                     errors.append(f"{where} must be an object")
                     continue
-                for field in ("id", "kind", "rights_status"):
+                if not _nonempty_str(src.get("id")):
+                    errors.append(f"{where} missing required field: id")
+                for field in ("kind", "rights_status"):
                     if not src.get(field):
                         errors.append(f"{where} missing required field: {field}")
-                if src.get("kind") and src["kind"] not in SOURCE_KINDS:
+                if src.get("kind") and not (isinstance(src["kind"], str)
+                                            and src["kind"] in SOURCE_KINDS):
                     errors.append(f"{where} unknown kind: {src['kind']!r}")
-                if src.get("rights_status") and \
-                        src["rights_status"] not in RIGHTS_STATUSES:
+                if src.get("rights_status") and not (
+                        isinstance(src["rights_status"], str)
+                        and src["rights_status"] in RIGHTS_STATUSES):
                     errors.append(f"{where} unknown rights_status: "
                                   f"{src['rights_status']!r}")
-                if publishable and (src.get("kind") == "unknown" or
-                                    src.get("rights_status") in
-                                    ("unverified", "blocked")):
+                if declared_check and (src.get("kind") == "unknown" or
+                                       src.get("rights_status") in
+                                       ("unverified", "blocked")):
                     errors.append(
                         f"{where} kind/rights not cleared but manifest "
-                        f"claims {manifest.get('status')}")
+                        f"claims {status}")
+                if "credits" in src and not (
+                        isinstance(src["credits"], list) and all(
+                            isinstance(c, str) for c in src["credits"])):
+                    errors.append(f"{where}.credits must be a list of "
+                                  f"strings")
+                if commercial_gate:
+                    if not _nonempty_str(src.get("ref")):
+                        errors.append(f"{where} missing provenance ref "
+                                      f"before commercial publishing")
+                    if not _nonempty_str(src.get("transformation")):
+                        errors.append(f"{where} missing transformation "
+                                      f"(genuine editorial contribution) "
+                                      f"before commercial publishing")
+                    if src.get("rights_status") not in \
+                            ("cleared", "not-applicable"):
+                        errors.append(
+                            f"{where} rights_status="
+                            f"{src.get('rights_status')!r} is not complete "
+                            f"for commercial publishing (need cleared or "
+                            f"not-applicable)")
+                    if isinstance(src.get("kind"), str) and \
+                            src["kind"] in AUTHORIZATION_KINDS and \
+                            not _nonempty_str(src.get("authorization_ref")):
+                        errors.append(
+                            f"{where} kind={src.get('kind')!r} requires "
+                            f"authorization_ref before commercial "
+                            f"publishing")
 
+    cash_items = []
     cost = manifest.get("production_cost")
+    if "production_cost" in manifest and cost is None:
+        errors.append("production_cost must be an object")
     if cost is not None:
         if not isinstance(cost, dict):
             errors.append("production_cost must be an object")
@@ -292,7 +400,9 @@ def validate_originality_cost_outcome(manifest: dict) -> list[str]:
                     not _nonneg_int(cost["agent_tokens"]):
                 errors.append("production_cost.agent_tokens must be an "
                               "integer >= 0")
-            cash = cost.get("cash") or []
+            cash = cost.get("cash", [])
+            if isinstance(cash, list):
+                cash_items = [c for c in cash if isinstance(c, dict)]
             if not isinstance(cash, list):
                 errors.append("production_cost.cash must be a list")
             else:
@@ -303,6 +413,8 @@ def validate_originality_cost_outcome(manifest: dict) -> list[str]:
                         errors.append(f"{where} missing required field: what")
 
     outcome = manifest.get("outcome")
+    if "outcome" in manifest and outcome is None:
+        errors.append("outcome must be an object")
     if outcome is not None:
         if not isinstance(outcome, dict):
             errors.append("outcome must be an object")
@@ -311,20 +423,98 @@ def validate_originality_cost_outcome(manifest: dict) -> list[str]:
                 if field in outcome and not _nonneg_int(outcome[field]):
                     errors.append(f"outcome.{field} must be an integer >= 0")
             if "measured_at" in outcome and \
-                    not isinstance(outcome["measured_at"], str):
-                errors.append("outcome.measured_at must be a date string")
-            for field in ("revenue_estimated", "revenue_withdrawn"):
+                    not _valid_date(outcome["measured_at"]):
+                errors.append("outcome.measured_at must be a YYYY-MM-DD "
+                              "date")
+            for field in ("revenue_estimated", "earnings_approved_unpaid",
+                          "payments_received", "revenue_withdrawn",
+                          "production_expenses"):
                 if field in outcome:
                     errors += _validate_money(outcome[field],
                                               f"outcome.{field}")
-            if outcome.get("decision") and \
-                    outcome["decision"] not in OUTCOME_DECISIONS:
+            if "net_profit" in outcome:
+                errors += _validate_money(outcome["net_profit"],
+                                          "outcome.net_profit", signed=True)
+            if "revenue_stream" in outcome and not (
+                    isinstance(outcome["revenue_stream"], str)
+                    and outcome["revenue_stream"] in REVENUE_STREAMS):
+                errors.append(f"outcome unknown revenue_stream: "
+                              f"{outcome['revenue_stream']!r}")
+            if "decision" in outcome and not (
+                    isinstance(outcome["decision"], str)
+                    and outcome["decision"] in OUTCOME_DECISIONS):
                 errors.append(f"outcome unknown decision: "
                               f"{outcome['decision']!r}")
-            if "revenue_withdrawn" in outcome and \
-                    not outcome.get("measured_at"):
-                errors.append("outcome.revenue_withdrawn requires "
-                              "measured_at (withdrawn money is dated)")
+            for field in ("earnings_approved_unpaid", "payments_received",
+                          "revenue_withdrawn"):
+                if field in outcome and \
+                        not _valid_date(outcome.get("measured_at")):
+                    errors.append(f"outcome.{field} requires measured_at "
+                                  f"(approved/received money is dated)")
+            # payments_received is the current name; revenue_withdrawn is
+            # its legacy alias. Both present must agree -- never summed.
+            received = outcome.get("payments_received")
+            legacy = outcome.get("revenue_withdrawn")
+            if isinstance(received, dict) and isinstance(legacy, dict) and \
+                    (received.get("amount") != legacy.get("amount") or
+                     received.get("currency") != legacy.get("currency")):
+                errors.append("outcome.payments_received and legacy "
+                              "revenue_withdrawn disagree (same money, "
+                              "record it once)")
+            if received is None:
+                received = legacy
+            expenses = outcome.get("production_expenses")
+            # Itemised cash is part of expenses: the total may exceed it
+            # (fees, tax, unitemised), never fall below it same-currency.
+            if isinstance(expenses, dict) and \
+                    _nonneg_number(expenses.get("amount")):
+                itemised = sum(c["amount"] for c in cash_items
+                               if c.get("currency") ==
+                               expenses.get("currency")
+                               and _nonneg_number(c.get("amount")))
+                if itemised > expenses["amount"] + 0.005:
+                    errors.append("outcome.production_expenses is below "
+                                  "itemised production_cost.cash in the "
+                                  "same currency")
+                foreign = [c for c in cash_items
+                           if c.get("currency") != expenses.get("currency")
+                           and _nonneg_number(c.get("amount"))
+                           and c["amount"] > 0]
+                if foreign:
+                    errors.append("production_cost.cash in another "
+                                  "currency than production_expenses: "
+                                  "convert explicitly into "
+                                  "production_expenses (no implied FX)")
+            if "net_profit" in outcome:
+                net = outcome["net_profit"]
+                if not isinstance(received, dict) or \
+                        not isinstance(expenses, dict):
+                    errors.append("outcome.net_profit requires "
+                                  "payments_received and "
+                                  "production_expenses (estimated or "
+                                  "approved-unpaid earnings are not "
+                                  "profit)")
+                elif isinstance(net, dict) and \
+                        _nonneg_number(received.get("amount")) and \
+                        _nonneg_number(expenses.get("amount")) and \
+                        _finite_number(net.get("amount")):
+                    currencies = {c for c in (received.get("currency"),
+                                              expenses.get("currency"),
+                                              net.get("currency"))
+                                  if isinstance(c, str)}
+                    if len(currencies) != 1 or not all(
+                            isinstance(x.get("currency"), str)
+                            for x in (received, expenses, net)):
+                        errors.append("outcome.net_profit, "
+                                      "payments_received and "
+                                      "production_expenses must share "
+                                      "one currency (convert explicitly, "
+                                      "no implied FX)")
+                    elif abs(net["amount"] - (received["amount"] -
+                                              expenses["amount"])) > 0.01:
+                        errors.append("outcome.net_profit must equal "
+                                      "payments_received - "
+                                      "production_expenses")
     return errors
 
 
@@ -460,8 +650,9 @@ def validate_manifest(manifest, registries: dict | None = None) -> dict:
     for field in ("schema_version", "id", "title", "format_pack", "status", "scenes"):
         if field not in manifest:
             errors.append(f"missing required field: {field}")
-    if manifest.get("status") not in (None, "example", "planned", "in-production",
-                                      "qa", "owner-gate", "publishable", "published", "parked"):
+    if "status" in manifest and manifest.get("status") not in (
+            "example", "planned", "in-production", "qa", "owner-gate",
+            "publishable", "published", "parked"):
         errors.append(f"unknown status: {manifest.get('status')!r}")
     if manifest.get("status") == "example" and manifest.get("is_example") is not True:
         warnings.append("status=example but is_example is not true")
@@ -471,7 +662,8 @@ def validate_manifest(manifest, registries: dict | None = None) -> dict:
     errors += validate_originality_cost_outcome(manifest)
     reg = registries if registries is not None else load_registries()
     pack_ids = {p.get("id") for p in reg.get("format_packs", {}).get("format_packs", [])}
-    if pack_ids and manifest.get("format_pack") not in pack_ids:
+    if pack_ids and not (isinstance(manifest.get("format_pack"), str)
+                         and manifest["format_pack"] in pack_ids):
         errors.append(f"unknown format_pack: {manifest.get('format_pack')!r} "
                       f"(known: {sorted(pack_ids)})")
     cap_ids = {c.get("id") for c in list_capabilities(reg)}
@@ -492,12 +684,16 @@ def validate_manifest(manifest, registries: dict | None = None) -> dict:
         if scene.get("id") in seen:
             errors.append(f"{where} duplicate scene id: {scene.get('id')!r}")
         seen.add(scene.get("id"))
-        if cap_ids and scene.get("capability") and scene["capability"] not in cap_ids:
+        if cap_ids and scene.get("capability") and not (
+                isinstance(scene["capability"], str)
+                and scene["capability"] in cap_ids):
             errors.append(f"{where} unknown capability: {scene['capability']!r}")
         errors += validate_status_dimensions(
             scene.get("status_dimensions"), where)
         if manifest.get("status") in ("publishable", "published"):
-            cap = get_capability(scene.get("capability") or "", reg) or {}
+            cap_id = scene.get("capability")
+            cap = get_capability(cap_id if isinstance(cap_id, str)
+                                 else "", reg) or {}
             prod = ((cap.get("status_dimensions") or {})
                     .get("production_readiness") or {}).get("level")
             if prod in ("blocked", "fail", "not-ready"):
@@ -506,12 +702,34 @@ def validate_manifest(manifest, registries: dict | None = None) -> dict:
                     f"production_readiness={prod} but manifest claims "
                     f"{manifest.get('status')}")
         rights = (scene.get("rights") or {}).get("status")
-        if rights is not None and rights not in RIGHTS_STATUSES:
+        if rights is not None and not (isinstance(rights, str)
+                                       and rights in RIGHTS_STATUSES):
             errors.append(f"{where} unknown rights.status: {rights!r}")
         if rights in ("unverified", "blocked") and manifest.get("status") in (
                 "publishable", "published"):
             errors.append(f"{where} rights {rights} but manifest claims "
                           f"{manifest.get('status')}")
+    if manifest.get("status") == "publishable":
+        # Commercial gate: the manifest's own declarations must not
+        # contradict readiness (worst declared status governs).
+        if manifest.get("is_example") is True:
+            errors.append("is_example=true but manifest claims publishable")
+        if not scenes:
+            errors.append("publishable manifest has no scenes")
+        rights_summary = manifest.get("rights_summary")
+        if isinstance(rights_summary, dict) and \
+                rights_summary.get("status") in ("unverified", "blocked"):
+            errors.append(f"rights_summary.status="
+                          f"{rights_summary['status']} but manifest "
+                          f"claims publishable")
+        dims = manifest.get("status_dimensions")
+        if isinstance(dims, dict):
+            for dim in ("rights_readiness", "production_readiness"):
+                level = (dims.get(dim) or {}).get("level") \
+                    if isinstance(dims.get(dim), dict) else None
+                if level in ("blocked", "fail", "not-ready"):
+                    errors.append(f"status_dimensions.{dim}={level} but "
+                                  f"manifest claims publishable")
     return {"ok": not errors, "errors": errors, "warnings": warnings,
             "id": manifest.get("id"), "scenes": len(scenes or [])}
 

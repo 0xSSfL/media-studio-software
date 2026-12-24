@@ -83,7 +83,26 @@ Production manifests may carry three optional lightweight blocks
 script and edit-decision refs — the reused-content appeal pack),
 `production_cost` (owner minutes, agent minutes/tokens, CPU minutes and
 cash kept separate; agent time is never free or owner time) and
-`outcome` (measured views, estimated vs **withdrawn** revenue — only
-withdrawn counts as income — and a scale/iterate/park/reject decision).
-`validate-manifest` checks them; a publishable manifest may not rest on
-unknown-kind or unverified/blocked sources.
+`outcome` (measured views, economics, and a scale/iterate/park/reject
+decision). `validate-manifest` checks them.
+
+**Commercial gate:** `status=publishable` means ready for commercial
+publishing, so originality/provenance/authorization records must be
+complete there: evidence-pack ref, script and/or edit-decision ref,
+disclosure statement, and every source listed with provenance ref,
+transformation, `cleared`/`not-applicable` rights, plus an
+`authorization_ref` for licensed/authorized/campaign sources.
+Historical (`published`) and internal manifests stay backward-compatible
+with absent blocks; declared unknown/unverified/blocked sources still
+fail publishable/published claims. Re-publishing a historical item
+commercially goes back through the publishable gate.
+
+**Economics** (owned channels and paid clipping campaigns alike,
+`outcome.revenue_stream` says which) keeps five stages distinct:
+`revenue_estimated` (platform estimate), `earnings_approved_unpaid`
+(approved, not yet paid), `payments_received` (money actually received —
+only this is income; legacy alias `revenue_withdrawn`, same money never
+summed), `production_expenses` (authoritative expense total; itemised
+`production_cost.cash` is part of it) and `net_profit`, which must equal
+payments_received − production_expenses in one currency and may be
+negative. Estimated/approved amounts never count as profit.

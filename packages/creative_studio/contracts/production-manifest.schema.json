@@ -32,7 +32,8 @@
         "publishable",
         "published",
         "parked"
-      ]
+      ],
+      "description": "publishable = ready for commercial publishing: originality/provenance/authorization records must be complete (validator-enforced). published and internal statuses (example/planned/in-production/qa/owner-gate/parked) are backward-compatible with absent originality/cost/outcome blocks."
     },
     "is_example": {
       "type": "boolean"
@@ -556,7 +557,7 @@
     "originality": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Lightweight originality/provenance record (owner-approved 2026-12-24): sources, rights/authorization and transformation, ready to show in a reused-content appeal. Permission alone does not guarantee monetization; record the genuine editorial contribution.",
+      "description": "Lightweight originality/provenance record (owner-approved 2026-12-24): sources, rights/authorization and transformation, ready to show in a reused-content appeal. Permission alone does not guarantee monetization; record the genuine editorial contribution. COMPLETE records are required before commercial publishing (status=publishable, validator-enforced): evidence_pack_ref, script_ref and/or edit_decisions_ref, disclosure, non-empty sources each with ref+transformation, rights_status cleared/not-applicable, authorization_ref for licensed/authorized/campaign kinds. Absent block stays valid for historical/internal manifests.",
       "properties": {
         "evidence_pack_ref": {
           "type": "string"
@@ -657,7 +658,8 @@
               "currency": {
                 "type": "string",
                 "minLength": 3,
-                "maxLength": 3
+                "maxLength": 3,
+                "pattern": "^[A-Z]{3}$"
               },
               "what": {
                 "type": "string"
@@ -678,7 +680,7 @@
     "outcome": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Measured outcome after publishing. Estimated revenue is not income; only revenue_withdrawn counts as money received.",
+      "description": "Measured outcome after publishing, owned channels and paid clipping campaigns alike. Five distinct money stages: revenue_estimated (platform estimate, not income), earnings_approved_unpaid (approved/finalized, not yet paid), payments_received (money actually received; legacy alias revenue_withdrawn, same money never summed), production_expenses (authoritative expense total), net_profit (= payments_received - production_expenses, one currency, may be negative; estimated/approved amounts never count as profit). Validator-enforced.",
       "properties": {
         "measured_at": {
           "type": "string"
@@ -688,6 +690,14 @@
         },
         "published_ref": {
           "type": "string"
+        },
+        "revenue_stream": {
+          "enum": [
+            "owned-channel",
+            "paid-clipping-campaign",
+            "other"
+          ],
+          "description": "Which revenue stream this outcome belongs to."
         },
         "views_public": {
           "type": "integer",
@@ -703,12 +713,56 @@
           "properties": {
             "amount": {
               "type": "number",
+              "description": "Platform-estimated revenue. Not income.",
               "minimum": 0
             },
             "currency": {
               "type": "string",
               "minLength": 3,
-              "maxLength": 3
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        },
+        "earnings_approved_unpaid": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "description": "Approved/finalized earnings not yet paid out. Not money received; requires measured_at.",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        },
+        "payments_received": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "description": "Payments actually received (withdrawn/landed). Only this counts as income; requires measured_at.",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
             }
           },
           "required": [
@@ -722,12 +776,55 @@
           "properties": {
             "amount": {
               "type": "number",
+              "description": "LEGACY alias of payments_received; if both present they must agree exactly.",
               "minimum": 0
             },
             "currency": {
               "type": "string",
               "minLength": 3,
-              "maxLength": 3
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        },
+        "production_expenses": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "description": "Authoritative total production expenses for profit accounting; itemised production_cost.cash is part of it.",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "required": [
+            "amount",
+            "currency"
+          ]
+        },
+        "net_profit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "number",
+              "description": "payments_received - production_expenses, same currency; may be negative."
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3,
+              "pattern": "^[A-Z]{3}$"
             }
           },
           "required": [

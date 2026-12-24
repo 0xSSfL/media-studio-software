@@ -72,7 +72,7 @@
         "id": "SRC-1",
         "kind": "original",
         "ref": "EXAMPLE own script/narration",
-        "rights_status": "conditional",
+        "rights_status": "cleared",
         "transformation": "Original Darija script, narration and edit; no third-party footage.",
         "credits": []
       }
@@ -87,7 +87,29 @@
     "notes": "EXAMPLE zeros: record measured values per production, never assume agent time free."
   },
   "outcome": {
+    "measured_at": "2026-12-24",
+    "revenue_stream": "owned-channel",
+    "revenue_estimated": {
+      "amount": 0,
+      "currency": "USD"
+    },
+    "earnings_approved_unpaid": {
+      "amount": 0,
+      "currency": "USD"
+    },
+    "payments_received": {
+      "amount": 0,
+      "currency": "USD"
+    },
+    "production_expenses": {
+      "amount": 0,
+      "currency": "USD"
+    },
+    "net_profit": {
+      "amount": 0,
+      "currency": "USD"
+    },
     "decision": "pending",
-    "decision_notes": "EXAMPLE: fill measured_at/views/revenue after publishing; only withdrawn revenue is income."
+    "decision_notes": "EXAMPLE zeros: estimated, approved-unpaid, received, expenses and net profit are five distinct stages; only payments_received is income and net_profit = received - expenses."
   }
 }

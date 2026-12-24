@@ -195,6 +195,210 @@ class TestValidation(unittest.TestCase):
                             .read_text(encoding="utf-8"))
         for block in ("originality", "production_cost", "outcome"):
             self.assertIn(block, schema["properties"])
+        outcome = schema["properties"]["outcome"]["properties"]
+        for field in ("revenue_estimated", "earnings_approved_unpaid",
+                      "payments_received", "production_expenses",
+                      "net_profit", "revenue_stream"):
+            self.assertIn(field, outcome)
+
+    def _complete_originality(self):
+        return {"evidence_pack_ref": "refs/pack/",
+                "script_ref": "refs/script.md",
+                "edit_decisions_ref": "refs/edit-log.md",
+                "disclosure": "No third-party footage; nothing to disclose.",
+                "sources": [
+                    {"id": "SRC-1", "kind": "original",
+                     "ref": "own script/narration",
+                     "rights_status": "cleared",
+                     "transformation": "original Darija script and edit"},
+                    {"id": "SRC-2", "kind": "campaign",
+                     "ref": "campaign brief footage",
+                     "rights_status": "cleared",
+                     "authorization_ref": "refs/campaign-terms.pdf",
+                     "transformation": "original commentary and story cut"}]}
+
+    def test_publishable_requires_complete_originality(self):
+        # Absent block: commercial gate fails (was back-compat before).
+        result = k.validate_manifest(self._manifest(status="publishable"))
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("originality records must be complete" in e
+                            for e in result["errors"]), result)
+        # Complete records pass.
+        m = self._manifest(status="publishable",
+                           originality=self._complete_originality())
+        self.assertTrue(k.validate_manifest(m)["ok"],
+                        k.validate_manifest(m)["errors"])
+
+    def test_publishable_incomplete_originality_variants(self):
+        variants = []
+        o = self._complete_originality(); del o["evidence_pack_ref"]
+        variants.append(o)
+        o = self._complete_originality()
+        del o["script_ref"]; del o["edit_decisions_ref"]
+        variants.append(o)
+        o = self._complete_originality(); del o["disclosure"]
+        variants.append(o)
+        o = self._complete_originality(); o["sources"] = []
+        variants.append(o)
+        o = self._complete_originality(); del o["sources"][0]["ref"]
+        variants.append(o)
+        o = self._complete_originality()
+        del o["sources"][0]["transformation"]
+        variants.append(o)
+        o = self._complete_originality()
+        o["sources"][0]["rights_status"] = "conditional"
+        variants.append(o)
+        o = self._complete_originality()
+        del o["sources"][1]["authorization_ref"]
+        variants.append(o)
+        for o in variants:
+            m = self._manifest(status="publishable", originality=o)
+            self.assertFalse(k.validate_manifest(m)["ok"], o)
+
+    def test_historical_internal_back_compat(self):
+        for status in ("planned", "in-production", "qa", "owner-gate",
+                       "parked", "published"):
+            m = self._manifest(status=status)
+            self.assertTrue(k.validate_manifest(m)["ok"],
+                            (status, k.validate_manifest(m)["errors"]))
+        # Declared bad sources still fail a published claim.
+        m = self._manifest(status="published",
+                           originality={"sources": [
+                               {"id": "S", "kind": "unknown",
+                                "rights_status": "unverified"}]})
+        self.assertFalse(k.validate_manifest(m)["ok"])
+
+    def _economics(self, **over):
+        outcome = {"measured_at": "2026-12-24",
+                   "revenue_stream": "paid-clipping-campaign",
+                   "revenue_estimated": {"amount": 100, "currency": "USD"},
+                   "earnings_approved_unpaid": {"amount": 80,
+                                                "currency": "USD"},
+                   "payments_received": {"amount": 50, "currency": "USD"},
+                   "production_expenses": {"amount": 20, "currency": "USD"},
+                   "net_profit": {"amount": 30, "currency": "USD"},
+                   "decision": "scale"}
+        outcome.update(over)
+        return self._manifest(outcome=outcome)
+
+    def test_economics_five_stages_valid(self):
+        self.assertTrue(k.validate_manifest(self._economics())["ok"],
+                        k.validate_manifest(self._economics())["errors"])
+        # Negative net profit is a real, recordable outcome.
+        m = self._economics(
+            payments_received={"amount": 10, "currency": "USD"},
+            production_expenses={"amount": 25, "currency": "USD"},
+            net_profit={"amount": -15, "currency": "USD"})
+        self.assertTrue(k.validate_manifest(m)["ok"],
+                        k.validate_manifest(m)["errors"])
+
+    def test_economics_profit_arithmetic_enforced(self):
+        # Net must equal received - expenses.
+        m = self._economics(net_profit={"amount": 80, "currency": "USD"})
+        self.assertFalse(k.validate_manifest(m)["ok"])
+        # Estimated/approved alone can never justify net profit.
+        m = self._manifest(outcome={
+            "measured_at": "2026-12-24",
+            "revenue_estimated": {"amount": 100, "currency": "USD"},
+            "earnings_approved_unpaid": {"amount": 80, "currency": "USD"},
+            "net_profit": {"amount": 80, "currency": "USD"}})
+        self.assertFalse(k.validate_manifest(m)["ok"])
+        # Currency mismatch: no implied FX.
+        m = self._economics(
+            payments_received={"amount": 50, "currency": "MAD"})
+        self.assertFalse(k.validate_manifest(m)["ok"])
+
+    def test_economics_legacy_alias_and_dating(self):
+        # Legacy revenue_withdrawn still counts as payments received.
+        m = self._manifest(outcome={
+            "measured_at": "2026-12-24",
+            "revenue_withdrawn": {"amount": 50, "currency": "USD"},
+            "production_expenses": {"amount": 20, "currency": "USD"},
+            "net_profit": {"amount": 30, "currency": "USD"}})
+        self.assertTrue(k.validate_manifest(m)["ok"],
+                        k.validate_manifest(m)["errors"])
+        # Both names present but disagreeing = double-count risk.
+        m = self._economics(
+            revenue_withdrawn={"amount": 55, "currency": "USD"})
+        self.assertFalse(k.validate_manifest(m)["ok"])
+        # Approved/received money must be dated.
+        m = self._economics()
+        del m["outcome"]["measured_at"]
+        self.assertFalse(k.validate_manifest(m)["ok"])
+        # Expenses cannot fall below itemised cash (same currency).
+        m = self._economics()
+        m["production_cost"] = {"cash": [{"amount": 25, "currency": "USD",
+                                          "what": "editor"}]}
+        self.assertFalse(k.validate_manifest(m)["ok"])
+
+    def test_gate_rejects_whitespace_and_wrong_types(self):
+        for bad_value in ("   ", 123, ["x"], True):
+            o = self._complete_originality()
+            o["evidence_pack_ref"] = bad_value
+            m = self._manifest(status="publishable", originality=o)
+            self.assertFalse(k.validate_manifest(m)["ok"], bad_value)
+            o = self._complete_originality()
+            o["sources"][1]["authorization_ref"] = bad_value
+            m = self._manifest(status="publishable", originality=o)
+            self.assertFalse(k.validate_manifest(m)["ok"], bad_value)
+        # Unhashable/wrong types return errors, never raise.
+        for mutate in (
+                lambda m: m["originality"]["sources"][0].update(
+                    kind=["x"]),
+                lambda m: m["originality"]["sources"][0].update(
+                    rights_status={"x": 1}),
+                lambda m: m.update(outcome={"revenue_stream": ["x"]}),
+                lambda m: m.update(outcome={"decision": {"x": 1}}),
+                lambda m: m.update(outcome={
+                    "measured_at": "2026-12-24",
+                    "payments_received": {"amount": 1, "currency": []},
+                    "production_expenses": {"amount": 0,
+                                            "currency": "USD"},
+                    "net_profit": {"amount": 1, "currency": "USD"}}),
+                lambda m: m.update(outcome={
+                    "revenue_estimated": {"amount": 10 ** 400,
+                                          "currency": "USD"}}),
+                lambda m: m.update(status=None),
+                lambda m: m.update(originality=None),
+                lambda m: m.update(outcome=None)):
+            m = self._manifest(status="publishable",
+                               originality=self._complete_originality())
+            mutate(m)
+            self.assertFalse(k.validate_manifest(m)["ok"])
+
+    def test_economics_foreign_cash_and_currency_codes(self):
+        m = self._economics()
+        m["production_cost"] = {"cash": [{"amount": 10000,
+                                          "currency": "MAD",
+                                          "what": "editor"}]}
+        self.assertFalse(k.validate_manifest(m)["ok"])
+        for code in ("US1", "U$D", "US ", "usd"):
+            m = self._economics(
+                payments_received={"amount": 50, "currency": code})
+            self.assertFalse(k.validate_manifest(m)["ok"], code)
+        # Dating must be a real date.
+        for when in ("   ", "not-a-date", "2026-13-99"):
+            m = self._economics(measured_at=when)
+            self.assertFalse(k.validate_manifest(m)["ok"], when)
+
+    def test_publishable_contrary_declarations_rejected(self):
+        base = dict(status="publishable",
+                    originality=self._complete_originality())
+        for extra in ({"is_example": True},
+                      {"rights_summary": {"status": "unverified"}},
+                      {"status_dimensions": {
+                          "rights_readiness": {
+                              "level": "blocked", "scope": "s",
+                              "evidence": "e"}}},
+                      {"status_dimensions": {
+                          "production_readiness": {
+                              "level": "not-ready", "scope": "s",
+                              "evidence": "e"}}}):
+            m = self._manifest(**base, **extra)
+            self.assertFalse(k.validate_manifest(m)["ok"], extra)
+        m = self._manifest(**base)
+        m["scenes"] = []
+        self.assertFalse(k.validate_manifest(m)["ok"])
 
     def test_missing_file_graceful(self):
         self.assertFalse(k.validate_manifest("/nonexistent/x.json")["ok"])
