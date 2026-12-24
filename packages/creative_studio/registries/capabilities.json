@@ -1,0 +1,1463 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-23",
+  "owner": "architecture/v1 (Team A)",
+  "status_labels": {
+    "operational": "proven in a deliverable",
+    "consolidation": "proven pieces, not yet one reusable system",
+    "blocked": "scoped route/action cannot proceed without owner/rights/route change; whole-capability blocked only when no usable engineering/preview dimension exists (see status_model)",
+    "proposal": "not adopted/untested"
+  },
+  "note": "Paths are media-studio-relative unless ~/...; exists verified on disk 2026-12-23; exists=false is honestly labelled missing, not a claim. Owner correction 2026-12-23: status is a rollup; status_dimensions scopes engineering/preview/asset/rendering/rights/production separately.",
+  "capabilities": [
+    {
+      "id": "geometry-assets",
+      "name": "Geometry & assets (Sculta / Bob models / GLB)",
+      "kind": "engine",
+      "status": "consolidation",
+      "summary": "Watertight hard-surface/architecture geometry via Sculta (GPL subprocess only), Bob GLB models; organic/terrain weak, no animation in Sculta.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/experiments/sculta/REPORT-SCULTA.md",
+          "exists": null,
+          "role": "evidence report",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/sculta/scripts2",
+          "exists": null,
+          "role": "example scripts",
+          "reuse": "isolated-examples",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/sculta/models2/sculta-watch.glb",
+          "exists": null,
+          "role": "proven GLB",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/sculta/blender/import_sculta.py",
+          "exists": null,
+          "role": "Blender import helper",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/bob/models",
+          "exists": null,
+          "role": "Bob GLB models (no UVs)",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "engines/geometry-assets",
+          "exists": true,
+          "role": "consolidated home (other team, exists 2026-12-23)",
+          "reuse": "consolidation-other-team"
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "scene contract: subject, dimensions, materials hint"
+        ],
+        "outputs": [
+          "GLB mesh + previews + lint report"
+        ]
+      },
+      "caps": [
+        "hard-surface/architecture/gears strong; organic/liquid/face ceiling",
+        "Sculta: no animation; Bob GLB: no UVs"
+      ],
+      "rights": {
+        "status": "conditional",
+        "notes": "Sculta GPL-3.0 subprocess-only rule; Bob MIT per report, licence file to re-verify; generated model provenance per asset record."
+      },
+      "qa": [
+        "watertight/lint check",
+        "preview contact sheet vs scene contract",
+        "independent visual QA before hero use"
+      ],
+      "failure_modes": [
+        "organic forms read as blobs",
+        "GPL code imported instead of subprocess (forbidden)"
+      ],
+      "dependencies": [
+        "materials-lighting-environments",
+        "rendering-compositing-editing"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "Sculta hard-surface/architecture geometry + Bob GLB pieces",
+          "evidence": "Sculta watertight geometry/GLB and Bob models proven; not yet one unified asset system."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "hard-surface/architecture previews",
+          "evidence": "Sculta watch GLB proven; preview contact-sheet QA route exists."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "hard-surface/architecture/gears strong",
+          "evidence": "Organic/terrain weak; Bob GLB has no UVs.",
+          "exceptions": [
+            {
+              "level": "fail",
+              "scope": "organic/liquid/face hero assets",
+              "evidence": "Organic forms read as blobs; known ceiling, not a geometry-engine failure."
+            }
+          ]
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "GLB handoff to Blender/Bob",
+          "evidence": "Sculta has no animation; rendering depends on materials/rendering engines."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "tool/output use",
+          "evidence": "Sculta GPL-3.0 subprocess-only; Bob MIT per report, licence file to re-verify."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "hard-surface/architecture shots within caps",
+          "evidence": "Usable for scoped shots; organic hero assets are not production-ready."
+        }
+      }
+    },
+    {
+      "id": "character-3d-animation",
+      "name": "3D character animation (rigged; production hero-gated)",
+      "kind": "engine",
+      "status": "consolidation",
+      "summary": "Rigging/acting engineering operational at preview tier (Taziri/Bob/Yusuf rigs available); EP004 hero asset FAIL 4.7/10 scopes to asset_quality/production_readiness only, not the whole engine. Warp/parallax/pose-swap is NOT animation.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2",
+          "exists": null,
+          "role": "Yusuf articulated rig engine (engineering available; EP004 hero art rejected)",
+          "reuse": "consolidation",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/independent-qa/QA-REPORT.md",
+          "exists": null,
+          "role": "hero QA evidence",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/bob/scripts",
+          "exists": null,
+          "role": "Bob rigged drafts (no lipsync/blendshapes)",
+          "reuse": "isolated-examples",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/architecture/v1/engines/character-animation/mpfb2",
+          "exists": null,
+          "role": "MPFB2 candidate — not installed/run; limited proof only after security/dependency/licensing review",
+          "reuse": "missing-labelled",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/build_character_lift.py",
+          "exists": null,
+          "role": "Taziri rigged acting builder (31-bone lift)",
+          "reuse": "evidence",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/taziri_lift.mp4",
+          "exists": null,
+          "role": "Taziri preview acting evidence 640x360/12fps",
+          "reuse": "evidence",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/character2-anim.mp4",
+          "exists": null,
+          "role": "Bob rigged draft evidence (previz, no lipsync)",
+          "reuse": "evidence",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/yusuf_animation_v2.glb",
+          "exists": null,
+          "role": "Yusuf rigged GLB (58 joints, 24 morphs)",
+          "reuse": "consolidation",
+          "external": true
+        },
+        {
+          "path": "engines/animation-3d",
+          "exists": true,
+          "role": "consolidated animation engine home (other team)",
+          "reuse": "consolidation-other-team"
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "locked character design, rig, timeline, one-speaker short line"
+        ],
+        "outputs": [
+          "preview clip + contact sheet + validation metrics (available now)",
+          "hero frame for production gate; episode frame sequence only after gate PASS"
+        ]
+      },
+      "caps": [
+        "hero frame gates EP004/episode production scaling, not engineering or preview proof work",
+        "one speaker, short line per clip",
+        "Yusuf design B only in Youssef pack; identities never cross packs",
+        "preview resolution only until a native-1080p route is proven"
+      ],
+      "rights": {
+        "status": "unverified",
+        "notes": "MPFB2 not installed/run; limited proof only after security/dependency/licensing review and per-pack licence check, not permanent adoption. Commissioned-artist route unpriced."
+      },
+      "qa": [
+        "hero-frame independent QA vs approved stills",
+        "distinct faces check",
+        "owner eye gate before scale"
+      ],
+      "failure_modes": [
+        "cloned faces",
+        "rushed/crazy speech from overloaded lines",
+        "slideshow dressed as animation"
+      ],
+      "dependencies": [
+        "geometry-assets",
+        "audio-darija-music",
+        "independent-qa"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "preview",
+          "scope": "rigging/acting engineering: Taziri, Bob, Yusuf/jinn rigs remain available",
+          "evidence": "Engine README: operational at engineering/preview tier. Taziri 31-bone lift, Bob rigged drafts, Yusuf engine-v2 58-joint/IK/24-morph system and benchmark clip exist."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "preview-tier acted clips only",
+          "evidence": "Taziri 640x360/12fps lift, Bob 512x288 drafts, Yusuf 540x960 benchmark; no owner-approved character motion and no native-1080p genuine-3D clip."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "mixed cast assets; identity quality varies by asset",
+          "evidence": "Taziri/Bob/Yusuf rig assets are usable for preview/proof work; professional identity/expression quality is not proven.",
+          "exceptions": [
+            {
+              "level": "fail",
+              "scope": "EP004 Yusuf hero v3 only",
+              "evidence": "Independent QA FAIL 4.7/10, no category >=7, fear morph pixel-identical to neutral; low-poly placeholder only. This scopes to that hero asset, not the engine."
+            },
+            {
+              "level": "conditional",
+              "scope": "Bob character assets",
+              "evidence": "Blank face, no blendshapes/lipsync, vinyl/previz ceiling."
+            }
+          ]
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "preview-resolution genuine-3D renders",
+          "evidence": "All genuine-3D character clips are preview resolution; heavy renders serialise on 1.5 CPU/6 GiB, no GPU.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "native 1080p Cycles character animation on CPU",
+              "evidence": "Eevee broken; 1080p Cycles animation uneconomic/prohibitive in records."
+            }
+          ]
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "character-asset route rights",
+          "evidence": "MPFB2 not installed/run; limited proof only after security/dependency/licensing review, asset packs to verify per pack. Commissioned-artist route unpriced."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "episode/professional character production and EP004 scaling",
+          "evidence": "Hero gate + owner eye/movement verdict pending; no benchmark/episode scale before a passing hero asset. Engineering/preview proof work may proceed within gates."
+        }
+      }
+    },
+    {
+      "id": "cinematic-camera",
+      "name": "Cinematic camera (trajectories, flyovers, plate moves)",
+      "kind": "engine",
+      "status": "consolidation",
+      "summary": "Camera language: DEM/Sentinel flyover (strongest rights-cleared motion), W11 plate push/pan/arc with caps, Blender hero camera. Camera motion is not subject motion.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+          "exists": null,
+          "role": "W11 layered camera/atmosphere, caps in code",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py",
+          "exists": null,
+          "role": "map camera + DEM flyover",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/build_watch.py",
+          "exists": null,
+          "role": "Blender camera benchmark script",
+          "reuse": "isolated-example",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "plate/terrain/scene + move spec (type, duration, focal point)"
+        ],
+        "outputs": [
+          "<=5-6s clip or flyover sequence + config/seed"
+        ]
+      },
+      "caps": [
+        "W11 <=5-6s per shot; dive <=1.50x; safe-margin pans so burned-in labels never clip",
+        "no dashboard/panels/progress overlays"
+      ],
+      "rights": {
+        "status": "conditional",
+        "notes": "Inherits plate rights (unverified P0) or geography credits (cleared with attribution)."
+      },
+      "qa": [
+        "390px legibility at both ends of move",
+        "motion QA (7.4 plate-motion benchmark)",
+        "no freeze/black/duplicate frames"
+      ],
+      "failure_modes": [
+        "label clipping during pan",
+        "slideshow feel >4-5s/shot"
+      ],
+      "dependencies": [
+        "geography",
+        "ai-imagery-video-hybrid",
+        "motion-design-science-typography"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "DEM flyover, W11 plate camera, Blender hero camera pieces",
+          "evidence": "motionkit caps in code; geo_engine flyover; Blender camera benchmark."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "camera-motion proofs",
+          "evidence": "Motion QA 7.4 for <=5-6s plate motion; DEM flyover strongest rights-cleared motion."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "inherits plate/geography asset quality",
+          "evidence": "Camera cannot fix invented plate mechanism/cartography or label clipping."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "plate/geo camera moves within caps",
+          "evidence": "W11 <=5-6s/shot, dive <=1.50x, safe-margin pans."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "inherits source rights",
+          "evidence": "Geography cleared with attribution; plates unverified P0."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "documentary camera shots within caps",
+          "evidence": "Camera motion is not subject motion.",
+          "exceptions": [
+            {
+              "level": "not-ready",
+              "scope": "true subject/character motion",
+              "evidence": "Routed to character/AI-video dimensions; camera moves must not be presented as acting."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "geography",
+      "name": "Real-data geography (Sentinel-2 / OSM / Copernicus DEM)",
+      "kind": "engine",
+      "status": "operational",
+      "summary": "Strongest rights-cleared layer: real satellite/OSM/DEM maps and flyovers, RTL labels, exact credits, no Esri, no invented scale.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py",
+          "exists": null,
+          "role": "reusable geography module",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot",
+          "exists": null,
+          "role": "geography pilot evidence",
+          "reuse": "reusable",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "lon/lat bbox, labels (Darija/Arabic), claim to locate"
+        ],
+        "outputs": [
+          "map frame / DEM flyover + credits block"
+        ]
+      },
+      "caps": [
+        "real data only; schematic != GIS and must be labelled",
+        "overlay labels only (burned-in labels clip)"
+      ],
+      "rights": {
+        "status": "cleared",
+        "notes": "Sentinel-2/Copernicus DEM/OSM attribution required (ODbL for OSM); exact credits in credits block."
+      },
+      "qa": [
+        "geography fact-check vs sources",
+        "credits present and legible",
+        "RTL label rendering check"
+      ],
+      "failure_modes": [
+        "invented cartography from plates presented as map",
+        "missing attribution"
+      ],
+      "dependencies": [
+        "cinematic-camera",
+        "knowledge-plane"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "real Sentinel-2/OSM/Copernicus DEM maps and flyovers",
+          "evidence": "geo_engine reusable module + geography pilot evidence."
+        },
+        "preview_validation": {
+          "level": "operational",
+          "scope": "map/flyover proofs",
+          "evidence": "Strongest rights-cleared cinematic motion; RTL labels and credits proven."
+        },
+        "asset_quality": {
+          "level": "operational",
+          "scope": "real-data geography assets",
+          "evidence": "Real data only; schematic must be labelled, no Esri, no invented scale."
+        },
+        "rendering_capacity": {
+          "level": "operational",
+          "scope": "map camera/DEM flyover renders",
+          "evidence": "1920x1080 map-camera smoke in QA evidence."
+        },
+        "rights_readiness": {
+          "level": "cleared",
+          "scope": "Sentinel-2/Copernicus DEM/OSM with attribution",
+          "evidence": "ODbL attribution for OSM; exact credits required per output."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "geography shots in a production",
+          "evidence": "Standalone proofs were disconnected from fog-water v2 B; reconnect/integration still required per production."
+        }
+      }
+    },
+    {
+      "id": "materials-lighting-environments",
+      "name": "Materials, lighting & environments (Blender Cycles CPU)",
+      "kind": "engine",
+      "status": "consolidation",
+      "summary": "Blender hero stills/final quality: watch PASS cinematic, orange owner PASS preview; Nilo/water/atay procedural rejected. CPU Cycles only, Eevee broken, 1080p animation not a route.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark",
+          "exists": null,
+          "role": "watch/orange capability benchmarks",
+          "reuse": "reusable-evidence",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/watch_proof.mp4",
+          "exists": null,
+          "role": "watch proof clip",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/bob/tea_blender.py",
+          "exists": null,
+          "role": "Bob->Blender example",
+          "reuse": "isolated-example",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/mini-doc-atay/production/README.md",
+          "exists": null,
+          "role": "atay procedural FAIL record (stopped, no v9)",
+          "reuse": "evidence-only",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "GLB/.blend scene, material/lighting spec, hero frame target"
+        ],
+        "outputs": [
+          "hero still or short final + render log"
+        ]
+      },
+      "caps": [
+        "hero stills/short finals only; full 1080p Cycles animation blocked on CPU",
+        "organic/liquid/foam ceiling proven (atay A_v8 6.7 FAIL)"
+      ],
+      "rights": {
+        "status": "conditional",
+        "notes": "CC0 PBR/HDRI where used; per-asset licence capture mandatory for marketplace assets."
+      },
+      "qa": [
+        "hero-frame QA before any animation spend of time",
+        "native vs upscale labelled"
+      ],
+      "failure_modes": [
+        "procedural CGI liquid/foam (closed route)",
+        "render-time blowup contending parallel jobs"
+      ],
+      "dependencies": [
+        "geometry-assets",
+        "rendering-compositing-editing"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "Blender Cycles materials/lighting pieces",
+          "evidence": "Watch/orange benchmarks proven; not a general organic/liquid solution."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "hero stills/preview finals",
+          "evidence": "Watch PASS cinematic preview; orange owner PASS preview."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "hard-surface/product materials",
+          "evidence": "CC0 PBR/HDRI where captured; per-asset licence capture mandatory.",
+          "exceptions": [
+            {
+              "level": "fail",
+              "scope": "procedural CGI liquid/foam/atay/Nilo/water hero assets",
+              "evidence": "Atay A_v8 6.7 FAIL stopped, no v9; Nilo/water rejected. Scoped asset/route failure."
+            }
+          ]
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "hero stills/short finals on CPU Cycles",
+          "evidence": "Eevee broken; serialize heavy renders.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "full 1080p Cycles animation on CPU",
+              "evidence": "Not a production route on current compute."
+            }
+          ]
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "materials/HDRI/marketplace assets",
+          "evidence": "Per-asset licence capture required before commercial reuse."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "hero stills/short finals only",
+          "evidence": "Full-length 1080p animated finals are not production-ready."
+        }
+      }
+    },
+    {
+      "id": "ai-imagery-video-hybrid",
+      "name": "AI imagery / video / hybrid plates",
+      "kind": "engine",
+      "status": "consolidation",
+      "summary": "Editorial (7.9) + photoreal (7.8) anchor-first plates operational-conditional; native AI video BLOCKED (403 region, no MP4); hybrid plate+diagram explainer 6.3. Plates are illustration, never evidence.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team1-photoreal-image",
+          "exists": null,
+          "role": "photoreal plates + sidecars",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial",
+          "exists": null,
+          "role": "editorial plates",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/prompt-templates.md",
+          "exists": null,
+          "role": "prompt templates",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team2-image-video/NATIVE-VIDEO-REQUESTS.md",
+          "exists": null,
+          "role": "native video blocked evidence",
+          "reuse": "evidence-only",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "anchor image + exact prompt + style bible"
+        ],
+        "outputs": [
+          "plate + sidecar (prompt/settings) ; never regenerate approved frame"
+        ]
+      },
+      "caps": [
+        "anchor QA before variants; fixed anchor, never chained",
+        "recurring face 6.5 close-brother, medium/wide stills only, no close-up identity promise",
+        "manual Flow/Veo/Kling queues banned"
+      ],
+      "rights": {
+        "status": "unverified",
+        "notes": "P0: Muse plate model/seed/credits/commercial terms unverified; re-promptable not reproducible. Internal use only until R1 clears."
+      },
+      "qa": [
+        "per-plate fact gate (segmented nets, mechanism)",
+        "disclosure pill exactly once/shot, 390px legible",
+        "face QA per recurring plate"
+      ],
+      "failure_modes": [
+        "invented mechanism/cartography",
+        "anchor flaws propagate",
+        "identity merging across channels"
+      ],
+      "dependencies": [
+        "cinematic-camera",
+        "motion-design-science-typography",
+        "independent-qa"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "conditional",
+          "scope": "anchor-first editorial/photoreal plates + hybrid diagrams",
+          "evidence": "Editorial 7.9 and photoreal 7.8 plate routes operational-conditional.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "native AI video generation sub-route",
+              "evidence": "403 region-blocked, no MP4; retry closed while blocked. Plates/hybrid remain available."
+            }
+          ]
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "plate/hybrid proofs",
+          "evidence": "Editorial/photoreal stills and hybrid explainer 6.3; recurring face 6.5 close-brother."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "illustration plates, never evidence",
+          "evidence": "Anchor QA before variants; fixed anchor, never chained; medium/wide recurring-face stills only."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "stills/hybrid compositing",
+          "evidence": "No native subject-motion generation available via this engine.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "native AI video clips",
+              "evidence": "403 region block; manual Flow/Veo/Kling queues banned for EP004."
+            }
+          ]
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "Muse plate model/seed/credits/commercial terms (R1)",
+          "evidence": "P0 unverified; re-promptable, not reproducible; internal use only until R1 clears."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "internal documentary plates/hybrid shots",
+          "evidence": "Publishable/monetisable use is not ready until R1 clears.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "publishable use of unverified plates",
+              "evidence": "Rights readiness blocks publish, not internal proof production."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "motion-design-science-typography",
+      "name": "Motion design, science diagrams & Darija typography",
+      "kind": "engine",
+      "status": "operational",
+      "summary": "Hybrid diagram/Darija layer (W3) + W11 atmosphere: few large sequential Darija banners carry teaching; diagram budget <=7% / <=3s continuous proven.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+          "exists": null,
+          "role": "motionkit reusable",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/caption-disclosure-qa-checklist.md",
+          "exists": null,
+          "role": "caption/disclosure checklist",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/playbooks/darija-style-guide.md",
+          "exists": null,
+          "role": "Darija style guide",
+          "reuse": "reusable",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "verified facts + plate + Darija banner text (DRJ-checked)"
+        ],
+        "outputs": [
+          "diagram beat / captioned clip in budget"
+        ]
+      },
+      "caps": [
+        "diagram <=7% runtime, <=3s continuous",
+        "labels point at represented infrastructure",
+        "390px legibility is the gate"
+      ],
+      "rights": {
+        "status": "conditional",
+        "notes": "Inherits plate rights; fonts OFL where used."
+      },
+      "qa": [
+        "DRJ correction check",
+        "390px banner legibility",
+        "disclosure exactly once"
+      ],
+      "failure_modes": [
+        "animated-PowerPoint template (closed)",
+        "small plate labels relied on for teaching"
+      ],
+      "dependencies": [
+        "ai-imagery-video-hybrid",
+        "audio-darija-music"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "W3 hybrid diagrams/Darija banners + W11 atmosphere",
+          "evidence": "motionkit reusable with caps in code."
+        },
+        "preview_validation": {
+          "level": "operational",
+          "scope": "diagram/typography proofs",
+          "evidence": "Diagram budget <=7% runtime / <=3s continuous proven; 390px gate."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "inherits plate quality; fonts OFL where used",
+          "evidence": "Labels must point at represented infrastructure."
+        },
+        "rendering_capacity": {
+          "level": "operational",
+          "scope": "diagram/banner/atmosphere rendering within caps",
+          "evidence": "Caps asserted in motionkit."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "inherits plate rights",
+          "evidence": "Fonts OFL where used; output publishability inherits plate status."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "teaching/diagram layer within budget",
+          "evidence": "Animated-PowerPoint template route is closed; publishable use inherits rights."
+        }
+      }
+    },
+    {
+      "id": "audio-darija-music",
+      "name": "Audio: Darija voice, captions, loudnorm, music",
+      "kind": "engine",
+      "status": "consolidation",
+      "summary": "Documentary voice locked (Badr + Eleven v4, atempo 1.05, -16 LUFS, 6:55 narration frozen — never regenerate). Youssef Helio speed 92 consolidation. Music licence TBD P0; synth beds cleared by provenance, unfinished.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/playbooks/darija-style-guide.md",
+          "exists": null,
+          "role": "Darija guide",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${SKILLS_ROOT}/documentary_media_studio/SKILL.md",
+          "exists": null,
+          "role": "locked voice settings in skill",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${SKILLS_ROOT}/darija_clip_production/SKILL.md",
+          "exists": null,
+          "role": "Youssef voice/line rules",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/credits-block.md",
+          "exists": null,
+          "role": "credits block",
+          "reuse": "reusable",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "Darija script conceived in Darija (not translated MSA), sentence-complete units"
+        ],
+        "outputs": [
+          "narration + captions.srt, -16 LUFS mix"
+        ]
+      },
+      "caps": [
+        "full AI voice only; owner does not record",
+        "one speaker/short line (Youssef)",
+        "never regenerate locked DOC-001 narration"
+      ],
+      "rights": {
+        "status": "conditional",
+        "notes": "R2: ElevenLabs plan-at-generation unknown P0. R3: music licence TBD. Pronunciation owner-ear final."
+      },
+      "qa": [
+        "loudnorm -16 LUFS / true-peak check",
+        "caption sync (storyboard-grade, no ASR yet)",
+        "owner ear gate"
+      ],
+      "failure_modes": [
+        "rushed speech 4.7-7.7 w/s (EP001 1-6)",
+        "caption drift"
+      ],
+      "dependencies": [
+        "knowledge-plane",
+        "independent-qa"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "locked documentary narration + Youssef voice chain pieces",
+          "evidence": "Badr/Eleven v4 chain locked; Helio speed-92 chain separate."
+        },
+        "preview_validation": {
+          "level": "conditional",
+          "scope": "narration/caption proofs",
+          "evidence": "DOC-001 narration 6:55 approved/locked, never regenerate; owner ear is final for pronunciation."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "voice assets locked; music unfinished",
+          "evidence": "Synth beds cleared by provenance but unfinished; music licence TBD."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "audio mix/loudness rendering",
+          "evidence": "-16 LUFS / true-peak QA; caption sync storyboard-grade, no ASR yet."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "voice/music rights",
+          "evidence": "R2 ElevenLabs plan-at-generation unknown; R3 music licence TBD.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "publishable music use until licence captured",
+              "evidence": "Music route scoped block; narration engineering remains available."
+            }
+          ]
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "internal narration production",
+          "evidence": "Publishable use waits on R2/R3 evidence and owner ear gate."
+        }
+      }
+    },
+    {
+      "id": "rendering-compositing-editing",
+      "name": "Rendering, compositing & editing/assembly",
+      "kind": "engine",
+      "status": "consolidation",
+      "summary": "W7/W8 assembly proven bespoke (B 7.9 / C 8.0 internal); shared production-template exists but integration untested; builders isolated, not yet one system.",
+      "implementation_paths": [
+        {
+          "path": "production_template/render.py",
+          "exists": true,
+          "role": "shared template renderer",
+          "reuse": "consolidation"
+        },
+        {
+          "path": "production_template/scene.schema.json",
+          "exists": true,
+          "role": "legacy scene schema",
+          "reuse": "consolidation"
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal",
+          "exists": null,
+          "role": "B v2 builder+output (bespoke)",
+          "reuse": "isolated",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical",
+          "exists": null,
+          "role": "C v2 builder+output (bespoke)",
+          "reuse": "isolated",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/shared-assets/thumbnail-templates/make_thumbnails.py",
+          "exists": null,
+          "role": "thumbnail templates",
+          "reuse": "reusable",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "shotlist + assets + audio + format-pack spec"
+        ],
+        "outputs": [
+          "frozen MP4 + SHA-256 + contact sheet"
+        ]
+      },
+      "caps": [
+        "freeze+SHA before QA; native vs upscale labelled",
+        "1920x1080/30 horizontal, 1080x1920/30 vertical (documentary pack)"
+      ],
+      "rights": {
+        "status": "conditional",
+        "notes": "Output publishability inherits worst asset rights status."
+      },
+      "qa": [
+        "ffprobe/freeze/black/duplicate scan via qa_runner",
+        "thumbnail 320px read test"
+      ],
+      "failure_modes": [
+        "bespoke builder drift",
+        "parallel renders contend (1.5 CPU/6GiB, no GPU) — serialize heavy renders"
+      ],
+      "dependencies": [
+        "cinematic-camera",
+        "audio-darija-music",
+        "independent-qa"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "W7/W8 assembly, shared template, thumbnails pieces",
+          "evidence": "B/C bespoke builders proven; shared production-template integration untested."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "assembled documentary proofs",
+          "evidence": "B v2 7.9 / C v2 8.0 internal QA; historical evidence, not universal target."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "inherits worst input asset/rights quality",
+          "evidence": "Native-vs-upscale must be labelled; freeze+SHA before QA."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "1080p plate/hybrid assembly; preview genuine-3D",
+          "evidence": "1920x1080/30 and 1080x1920/30 documentary assembly proven bespoke; serialize heavy renders.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "native 1080p Cycles genuine-3D animation on CPU",
+              "evidence": "Compute limit scopes that render route, not editing/assembly."
+            }
+          ]
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "output publishability inherits inputs",
+          "evidence": "Worst asset rights status governs publishable claim."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "internal assembly/editing",
+          "evidence": "Shared-template production and publishable output not yet proven/cleared."
+        }
+      }
+    },
+    {
+      "id": "studio-kernel",
+      "name": "Studio kernel (manifests, selector adapter, registries, events)",
+      "kind": "service",
+      "status": "consolidation",
+      "summary": "Episode truth: production manifest, scene contracts, asset/rights ledger, selector routing, event log. Kernel never renders. V1 adds contracts/registries/CLI in architecture/v1/.",
+      "implementation_paths": [
+        {
+          "path": "kernel/studio_v1.py",
+          "exists": true,
+          "role": "V1 kernel CLI (this deliverable)",
+          "reuse": "reusable"
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+          "exists": null,
+          "role": "existing selector CLI (adapted, not copied)",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/scene_selector.json",
+          "exists": null,
+          "role": "selector source of truth",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/shared-assets/events/event_log.py",
+          "exists": null,
+          "role": "append-only event log",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/events/production-events.jsonl",
+          "exists": null,
+          "role": "event log data (stale, predates refinement)",
+          "reuse": "consolidation",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "scene tags / production manifest"
+        ],
+        "outputs": [
+          "method+fallback+disclosure+QA checklist; validation report"
+        ]
+      },
+      "caps": [
+        "selector routes, never generates",
+        "never fake activity/progress in event log/Space"
+      ],
+      "rights": {
+        "status": "not-applicable",
+        "notes": "Internal tooling."
+      },
+      "qa": [
+        "registry path verification (kernel verify)",
+        "manifest structural validation"
+      ],
+      "failure_modes": [
+        "record drift (stale TASKS/event log)",
+        "selector JSON vs docs divergence"
+      ],
+      "dependencies": [
+        "knowledge-plane",
+        "independent-qa"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "contracts/registries/selector adapter/events pieces",
+          "evidence": "Kernel CLI adapts existing selector via subprocess; never renders."
+        },
+        "preview_validation": {
+          "level": "conditional",
+          "scope": "registry/manifest validation proofs",
+          "evidence": "Kernel verify + unit tests are the acceptance evidence; re-run after registry changes."
+        },
+        "asset_quality": {
+          "level": "not-applicable",
+          "scope": "no creative assets",
+          "evidence": "Record drift is the asset-equivalent risk (stale TASKS/event log)."
+        },
+        "rendering_capacity": {
+          "level": "not-applicable",
+          "scope": "kernel never renders",
+          "evidence": "Rendering routes to engines."
+        },
+        "rights_readiness": {
+          "level": "not-applicable",
+          "scope": "internal tooling",
+          "evidence": "Rights are recorded, not cleared, by the kernel."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "routing/registry/manifest use in proofs",
+          "evidence": "Selector acted-character routing and proof-manifest dimensional claims are Phase 1 integration points."
+        }
+      }
+    },
+    {
+      "id": "independent-qa",
+      "name": "Independent QA (visual 09 + technical 10)",
+      "kind": "service",
+      "status": "operational",
+      "summary": "Production != QA. Frozen hashed MP4 evidence only, critical defects block, max 3 cycles/gate, owner gate only on both-QA PASS or written waiver. Builder scores distrusted; metrics are diagnostics, not scores.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/agents/09-visual-qa.md",
+          "exists": null,
+          "role": "visual QA role",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/agents/10-technical-qa.md",
+          "exists": null,
+          "role": "technical QA role",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/playbooks/qa-gates.md",
+          "exists": null,
+          "role": "QA gates doctrine",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+          "exists": null,
+          "role": "technical QA runner",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/qa/QA-REQA-V2.md",
+          "exists": null,
+          "role": "re-QA evidence B/C v2",
+          "reuse": "evidence",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "frozen MP4 + SHA-256 + manifest + rights ledger"
+        ],
+        "outputs": [
+          "PASS/FAIL/BLOCKED per gate with evidence"
+        ]
+      },
+      "caps": [
+        "cannot watch/listen — frames/diff/metrics + owner eye/ear",
+        "no invented scores"
+      ],
+      "rights": {
+        "status": "not-applicable",
+        "notes": "QA verdict separates internal PASS from publishable FAIL (rights)."
+      },
+      "qa": [
+        "self-check: QA independent from builder",
+        "critical defects block owner gate"
+      ],
+      "failure_modes": [
+        "builder self-scores inflated",
+        "QA from frames alone for speech"
+      ],
+      "dependencies": [
+        "studio-kernel"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "independent visual+technical QA process/runner",
+          "evidence": "Production != QA; frozen hashed artefacts; critical defects block."
+        },
+        "preview_validation": {
+          "level": "operational",
+          "scope": "QA verdicts on proofs",
+          "evidence": "Internal PASS separated from publishable FAIL (rights)."
+        },
+        "asset_quality": {
+          "level": "not-applicable",
+          "scope": "judges assets, does not create them",
+          "evidence": "Builder scores distrusted; metrics are diagnostics."
+        },
+        "rendering_capacity": {
+          "level": "not-applicable",
+          "scope": "no rendering",
+          "evidence": "Frame/contact-sheet evidence only."
+        },
+        "rights_readiness": {
+          "level": "not-applicable",
+          "scope": "verdict separates rights readiness",
+          "evidence": "Rights 3.5/10 FAIL recorded for fog v2."
+        },
+        "production_readiness": {
+          "level": "operational",
+          "scope": "internal QA gate",
+          "evidence": "Owner eye/ear remains final; QA cannot watch/listen."
+        }
+      }
+    },
+    {
+      "id": "knowledge-plane",
+      "name": "Knowledge plane (Obsidian/Rally, DRJ, skills, playbooks)",
+      "kind": "service",
+      "status": "operational",
+      "summary": "Decisions, Darija correction bank (DRJ), lessons, handoffs in Obsidian AI Workspace (Rally-shared, D7 media-local); agents propose, owner accepts. Custom skills encode owner corrections.",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/playbooks",
+          "exists": null,
+          "role": "playbooks (Darija, QA, thumbnails, storytelling)",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/agents",
+          "exists": null,
+          "role": "role files 01-10",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${SKILLS_ROOT}/documentary_media_studio/SKILL.md",
+          "exists": null,
+          "role": "documentary skill",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${SKILLS_ROOT}/darija_clip_production/SKILL.md",
+          "exists": null,
+          "role": "Darija clip skill",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${SKILLS_ROOT}/obsidian_second_brain/SKILL.md",
+          "exists": null,
+          "role": "Obsidian skill",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/intelligence",
+          "exists": null,
+          "role": "research corpus (preliminary)",
+          "reuse": "consolidation",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "research, corrections, decisions (proposed)"
+        ],
+        "outputs": [
+          "owner-accepted decisions, DRJ records, playbook updates"
+        ]
+      },
+      "caps": [
+        "DRJ-034-041 proposed — do not self-promote",
+        "media stays local (D7); phone sync OFF",
+        "War9aWStylo PARTIAL only, never copy"
+      ],
+      "rights": {
+        "status": "conditional",
+        "notes": "Competitor material analysis only; no copying scripts/assets/voices/branding."
+      },
+      "qa": [
+        "read-before/save-after",
+        "registry/dashboard/changelog same batch (vault rule)"
+      ],
+      "failure_modes": [
+        "vault/memory drift",
+        "self-approving proposals into vault"
+      ],
+      "dependencies": [
+        "studio-kernel"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "Obsidian/Rally decisions, DRJ, skills, playbooks",
+          "evidence": "Agents propose, owner accepts; media stays local (D7)."
+        },
+        "preview_validation": {
+          "level": "conditional",
+          "scope": "proposed corrections/skills",
+          "evidence": "DRJ-034-041 proposed, do not self-promote."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "research corpus preliminary",
+          "evidence": "War9aWStylo PARTIAL only; never copy competitor material."
+        },
+        "rendering_capacity": {
+          "level": "not-applicable",
+          "scope": "knowledge service",
+          "evidence": "No rendering."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "competitor/reference material",
+          "evidence": "Analysis only; no copying scripts/assets/voices/branding."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "decision/lesson capture for productions",
+          "evidence": "Vault/memory drift must be reconciled; owner accepts proposals."
+        }
+      }
+    },
+    {
+      "id": "publishing-analytics",
+      "name": "Publishing & analytics",
+      "kind": "service",
+      "status": "consolidation",
+      "summary": "Preparation/analytics pieces exist (Postiz connected, credits block, tracker template); publishing/monetisation action is blocked in production_readiness/rights_readiness (R1-R4, no linked accounts verified, brand/handle unverified).",
+      "implementation_paths": [
+        {
+          "path": "${STUDIO_ROOT}/analytics/tracker-template.csv",
+          "exists": null,
+          "role": "analytics tracker template",
+          "reuse": "proposal",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/credits-block.md",
+          "exists": null,
+          "role": "paste-ready credits block",
+          "reuse": "reusable",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/channels/moroccan-curiosity/PRIOR-WORK.md",
+          "exists": null,
+          "role": "channel prior work",
+          "reuse": "consolidation",
+          "external": true
+        },
+        {
+          "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/architecture/v1/publishing",
+          "exists": null,
+          "role": "future publishing module (not built)",
+          "reuse": "missing-labelled",
+          "external": true
+        }
+      ],
+      "interface": {
+        "inputs": [
+          "QA PASS + rights cleared + owner publish approval + credits/AI labels"
+        ],
+        "outputs": [
+          "published video + tracker rows (retention/comments loop)"
+        ]
+      },
+      "caps": [
+        "no publish/spend without owner approval",
+        "AI labels + credits in description/end-card"
+      ],
+      "rights": {
+        "status": "blocked",
+        "notes": "R1 plates, R2 voice, R3 music, R4 upload package. Rights readiness 3.5/10 FAIL."
+      },
+      "qa": [
+        "rights ledger complete before render (process rule)",
+        "390px thumbnail/title check"
+      ],
+      "failure_modes": [
+        "publishing internal-PASS as publishable",
+        "unverified handle/brand"
+      ],
+      "dependencies": [
+        "independent-qa",
+        "knowledge-plane"
+      ],
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "publishing preparation pieces",
+          "evidence": "Postiz connected, credits block reusable, analytics tracker template exists; no linked accounts verified and publishing module not built."
+        },
+        "preview_validation": {
+          "level": "proposal",
+          "scope": "end-to-end QA-to-published path",
+          "evidence": "No tested publish/monetisation path yet."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "credits/tracker preparation assets",
+          "evidence": "Brand/handle unverified; tracker is template only."
+        },
+        "rendering_capacity": {
+          "level": "not-applicable",
+          "scope": "publishing service",
+          "evidence": "Upload package is a rights/QA artefact, not a render."
+        },
+        "rights_readiness": {
+          "level": "blocked",
+          "scope": "R1-R4 publishable rights",
+          "evidence": "Plates/voice/music/upload package open; rights readiness 3.5/10 FAIL."
+        },
+        "production_readiness": {
+          "level": "blocked",
+          "scope": "publishing/monetisation action",
+          "evidence": "No publish without rights clear + owner publish approval + verified accounts/brand.",
+          "exceptions": [
+            {
+              "level": "conditional",
+              "scope": "preparation/analytics-template work",
+              "evidence": "Credits, labels, tracker and account-verification preparation may proceed; only the publish action is blocked."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dimensional_status_version": "1.1",
+  "status_model": {
+    "version": "1.1-dimensional",
+    "rollup_status": "Backward-compatible summary only (operational|consolidation|blocked|proposal). It must never be read alone: status_dimensions carries the scoped truth.",
+    "blocked_rule": "Whole-capability/pack status=blocked is reserved for when no usable engineering/preview dimension exists. A failed asset, hero, sub-route, rights item, or publish action is scoped in the relevant dimension/exception, never promoted to whole-engine blocked.",
+    "dimensions": {
+      "engineering_capability": "Can the code/method actually do the work, and at what tier?",
+      "preview_validation": "What has been shown/validated at preview or proof tier (not owner/production approval)?",
+      "asset_quality": "Quality of the named assets/identity; exceptions scope failed assets.",
+      "rendering_capacity": "Resolution/throughput/render-route limits (for non-render services: not-applicable).",
+      "rights_readiness": "Mirrors rights.status for capabilities/assets; publishability rights, tracked separately from craft.",
+      "production_readiness": "Ready for production/publishable use, or only internal/proof use?"
+    },
+    "levels": {
+      "operational": "proven in a deliverable at the scoped tier",
+      "preview": "proven at preview/proof tier only",
+      "conditional": "usable within stated caps/conditions",
+      "consolidation": "proven pieces, not yet one reusable system",
+      "cleared": "rights cleared with stated attribution/conditions",
+      "unverified": "rights/evidence not verified",
+      "not-ready": "not ready for the scoped production use",
+      "fail": "judged FAIL for the scoped asset/route only",
+      "blocked": "scoped route/action cannot proceed without owner/rights/route change",
+      "proposal": "not adopted/untested",
+      "not-applicable": "dimension does not apply",
+      "unknown": "evidence missing; do not infer"
+    }
+  },
+  "example_registry": true,
+  "path_note": "Example/sanitised registry: package-relative paths ship in this package (exists=true). ${..._ROOT} paths are external to the package: exists=null means unverified in this checkout (not drift); set the root via environment/config and set exists true/false in your live copy to enable drift detection for them. Voice IDs and credit counts scrubbed."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "EXAMPLE-DOC-001",
+  "title": "EXAMPLE ONLY — fog-water mini-doc shape (not a production, not Chapters 1-8 authorisation)",
+  "format_pack": "documentary",
+  "status": "example",
+  "is_example": true,
+  "owner_gates": [
+    "eye/ear verdict",
+    "rights R1-R4",
+    "publish approval"
+  ],
+  "rights_summary": {
+    "status": "unverified",
+    "notes": "Plates/voice/music P0; internal PASS != publishable."
+  },
+  "scenes": [
+    {
+      "id": "S01-geography",
+      "purpose": "Locate Boutmezguida with real data",
+      "capability": "geography",
+      "duration_s": 6,
+      "rights": {
+        "status": "cleared",
+        "notes": "Sentinel/OSM/DEM credits required."
+      }
+    },
+    {
+      "id": "S02-fog-nets",
+      "purpose": "Illustrate segmented fog nets (not evidence)",
+      "capability": "ai-imagery-video-hybrid",
+      "duration_s": 5,
+      "rights": {
+        "status": "unverified",
+        "notes": "R1 plate terms."
+      }
+    },
+    {
+      "id": "S03-mechanism",
+      "purpose": "Filtration before pipes/homes, Darija banners",
+      "capability": "motion-design-science-typography",
+      "duration_s": 3,
+      "rights": {
+        "status": "conditional"
+      }
+    }
+  ],
+  "status_dimensions": {
+    "preview_validation": {
+      "level": "preview",
+      "scope": "internal documentary proof",
+      "evidence": "Example shape only."
+    },
+    "rights_readiness": {
+      "level": "blocked",
+      "scope": "publishable release R1-R4",
+      "evidence": "Internal PASS != publishable."
+    },
+    "production_readiness": {
+      "level": "not-ready",
+      "scope": "publishable release / chapter scaling",
+      "evidence": "Owner eye/ear + rights pending."
+    }
+  }
+}

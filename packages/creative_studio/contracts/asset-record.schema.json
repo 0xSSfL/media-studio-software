@@ -1,0 +1,503 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "studio-v1/asset-record.schema.json",
+  "title": "Asset record",
+  "description": "Proven asset/clip/model/code with provenance, rights and evidence tier. Tier != publishability. status_dimensions scopes the asset; a failed asset does not block its engine.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "exists": {
+      "type": "boolean"
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "cleared",
+            "conditional",
+            "unverified",
+            "blocked",
+            "not-applicable"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "credits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status"
+      ]
+    },
+    "quality_tier": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status_dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Dimensional status (v1.1): engineering, preview validation, asset quality, rendering capacity, rights readiness and production readiness judged separately, each with scope+evidence. Optional for backward compatibility; required by registry tests for live registry entries.",
+      "properties": {
+        "engineering_capability": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "level": {
+              "enum": [
+                "operational",
+                "preview",
+                "conditional",
+                "consolidation",
+                "cleared",
+                "unverified",
+                "not-ready",
+                "fail",
+                "blocked",
+                "proposal",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Scoped exception: a failed/blocked asset, sub-route or action that must not be promoted to whole-capability status.",
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "operational",
+                      "preview",
+                      "conditional",
+                      "consolidation",
+                      "cleared",
+                      "unverified",
+                      "not-ready",
+                      "fail",
+                      "blocked",
+                      "proposal",
+                      "not-applicable",
+                      "unknown"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level",
+                  "scope",
+                  "evidence"
+                ]
+              }
+            }
+          },
+          "required": [
+            "level",
+            "scope",
+            "evidence"
+          ]
+        },
+        "preview_validation": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "level": {
+              "enum": [
+                "operational",
+                "preview",
+                "conditional",
+                "consolidation",
+                "cleared",
+                "unverified",
+                "not-ready",
+                "fail",
+                "blocked",
+                "proposal",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Scoped exception: a failed/blocked asset, sub-route or action that must not be promoted to whole-capability status.",
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "operational",
+                      "preview",
+                      "conditional",
+                      "consolidation",
+                      "cleared",
+                      "unverified",
+                      "not-ready",
+                      "fail",
+                      "blocked",
+                      "proposal",
+                      "not-applicable",
+                      "unknown"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level",
+                  "scope",
+                  "evidence"
+                ]
+              }
+            }
+          },
+          "required": [
+            "level",
+            "scope",
+            "evidence"
+          ]
+        },
+        "asset_quality": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "level": {
+              "enum": [
+                "operational",
+                "preview",
+                "conditional",
+                "consolidation",
+                "cleared",
+                "unverified",
+                "not-ready",
+                "fail",
+                "blocked",
+                "proposal",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Scoped exception: a failed/blocked asset, sub-route or action that must not be promoted to whole-capability status.",
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "operational",
+                      "preview",
+                      "conditional",
+                      "consolidation",
+                      "cleared",
+                      "unverified",
+                      "not-ready",
+                      "fail",
+                      "blocked",
+                      "proposal",
+                      "not-applicable",
+                      "unknown"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level",
+                  "scope",
+                  "evidence"
+                ]
+              }
+            }
+          },
+          "required": [
+            "level",
+            "scope",
+            "evidence"
+          ]
+        },
+        "rendering_capacity": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "level": {
+              "enum": [
+                "operational",
+                "preview",
+                "conditional",
+                "consolidation",
+                "cleared",
+                "unverified",
+                "not-ready",
+                "fail",
+                "blocked",
+                "proposal",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Scoped exception: a failed/blocked asset, sub-route or action that must not be promoted to whole-capability status.",
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "operational",
+                      "preview",
+                      "conditional",
+                      "consolidation",
+                      "cleared",
+                      "unverified",
+                      "not-ready",
+                      "fail",
+                      "blocked",
+                      "proposal",
+                      "not-applicable",
+                      "unknown"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level",
+                  "scope",
+                  "evidence"
+                ]
+              }
+            }
+          },
+          "required": [
+            "level",
+            "scope",
+            "evidence"
+          ]
+        },
+        "rights_readiness": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "level": {
+              "enum": [
+                "operational",
+                "preview",
+                "conditional",
+                "consolidation",
+                "cleared",
+                "unverified",
+                "not-ready",
+                "fail",
+                "blocked",
+                "proposal",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Scoped exception: a failed/blocked asset, sub-route or action that must not be promoted to whole-capability status.",
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "operational",
+                      "preview",
+                      "conditional",
+                      "consolidation",
+                      "cleared",
+                      "unverified",
+                      "not-ready",
+                      "fail",
+                      "blocked",
+                      "proposal",
+                      "not-applicable",
+                      "unknown"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level",
+                  "scope",
+                  "evidence"
+                ]
+              }
+            }
+          },
+          "required": [
+            "level",
+            "scope",
+            "evidence"
+          ]
+        },
+        "production_readiness": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "level": {
+              "enum": [
+                "operational",
+                "preview",
+                "conditional",
+                "consolidation",
+                "cleared",
+                "unverified",
+                "not-ready",
+                "fail",
+                "blocked",
+                "proposal",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "scope": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Scoped exception: a failed/blocked asset, sub-route or action that must not be promoted to whole-capability status.",
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "operational",
+                      "preview",
+                      "conditional",
+                      "consolidation",
+                      "cleared",
+                      "unverified",
+                      "not-ready",
+                      "fail",
+                      "blocked",
+                      "proposal",
+                      "not-applicable",
+                      "unknown"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "level",
+                  "scope",
+                  "evidence"
+                ]
+              }
+            }
+          },
+          "required": [
+            "level",
+            "scope",
+            "evidence"
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "path",
+    "exists",
+    "provenance",
+    "rights",
+    "quality_tier"
+  ]
+}

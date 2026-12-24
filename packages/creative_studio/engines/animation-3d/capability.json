@@ -1,0 +1,387 @@
+{
+  "engine": "animation-3d",
+  "version": "v1",
+  "date": "2026-12-23",
+  "status": "consolidation",
+  "capability": "Genuine articulated/mechanical/simulated motion at preview tier: Blender mechanism+character, Bob rigged drafts, engine-v2 skeletal IK/morph. No native 1080p genuine-3D animation, no owner-approved character motion.",
+  "implementations": [
+    {
+      "name": "blender-watch-anim",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/build_watch_anim.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4"
+      ],
+      "command": "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender -b --python ${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/build_watch_anim.py  # HEAVY",
+      "inputs": [
+        "build_watch.py scene"
+      ],
+      "outputs": [
+        "768x432/16fps clip (evidence)"
+      ],
+      "licence": "Own code"
+    },
+    {
+      "name": "taziri-lift",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/build_character_lift.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/taziri_lift.mp4"
+      ],
+      "command": "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender -b --python ${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/build_character_lift.py  # HEAVY",
+      "inputs": [
+        "31-bone armature script"
+      ],
+      "outputs": [
+        "640x360/12fps clip"
+      ],
+      "licence": "Own code"
+    },
+    {
+      "name": "bob-rigged-draft",
+      "paths": [
+        "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+        "${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe",
+        "${STUDIO_ROOT}/experiments/bob/scripts/character2.pipe",
+        "${STUDIO_ROOT}/experiments/bob/renders/cinematic10.mp4",
+        "${STUDIO_ROOT}/experiments/bob/run_anims.sh"
+      ],
+      "command": "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64 eval -q --spp 8 --size 512x288 --render renders/<name>.y4m scripts/<name>.pipe  # then ffmpeg y4m->mp4 (run_anims.sh); HEAVY-ish, serialise",
+      "inputs": [
+        ".pipe t-driven script"
+      ],
+      "outputs": [
+        "Y4M->MP4 preview clip"
+      ],
+      "licence": "MIT per report, text not recoverable"
+    },
+    {
+      "name": "yusuf-skeletal-ik-morph",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation/anim.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation/tests/benchmark_12s.mp4",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/build_animation_v2.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/yusuf_animation_v2.glb",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/validation.json"
+      ],
+      "command": "cd ${YOUSSEF_ROOT}/studio/engine-v2/animation-v2 && python3 build_animation_v2.py  # ~2min CPU per README; do not run in check mode",
+      "inputs": [
+        "58-joint rig, IK targets/poles, morphs"
+      ],
+      "outputs": [
+        "poses.json",
+        "clips_v2.json",
+        "contacts.json",
+        "baked GLB"
+      ],
+      "licence": "Own code"
+    },
+    {
+      "name": "jinn-emergence",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/build_jinn.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/jinn.glb",
+        "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/proof/jinn-v2-emergence-6s.mp4",
+        "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/LICENSES.md"
+      ],
+      "command": "python3 ${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/build_jinn.py  # verify README first",
+      "inputs": [
+        "jinn_spec.json"
+      ],
+      "outputs": [
+        "540x960/24fps proof"
+      ],
+      "licence": "See jinn-v2/LICENSES.md"
+    },
+    {
+      "name": "fluid-flip",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/05-water-direct/water_direct.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/fluid/build_fluid_crown.py"
+      ],
+      "command": "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender -b --python <fluid script>  # HEAVY; Mantaflow cache-reuse blocker: fresh build frees cache",
+      "inputs": [
+        "FLIP setup script"
+      ],
+      "outputs": [
+        "preview clip"
+      ],
+      "licence": "Own code; Blender GPL"
+    }
+  ],
+  "caps_limitations": [
+    "All genuine-3D clips 480x270-768x432 (540x960 vertical); no 1080p route on CPU VM",
+    "Bob: vinyl character, blank face, no blendshapes/lipsync, NO fluid sim (tea is keyframed)",
+    "EP004 hero v3 independent QA FAIL 4.7/10; fear morph pixel-identical to neutral; MPFB2 candidate only, do not run",
+    "Warp/parallax/pose-swap/slideshow is NOT animation (owner rule)",
+    "QA cannot watch playback: contact sheets/metrics only, owner eye gate"
+  ],
+  "qa_acceptance": [
+    "Contact sheet + frame diff; planted-contact/IK validation.json checks",
+    "Hero frame gate before any benchmark/episode scale",
+    "Independent QA 09/10 on frozen hashed clip; critical defects block"
+  ],
+  "interface_contract": {
+    "check": "python3 adapter.py --check  (exit 0 = all in-place paths exist; executes nothing)",
+    "show": "python3 adapter.py --show <implementation>  (prints verified command; heavy renders gated, serialised, owner/QA approval first)",
+    "evidence": "evidence.json (ffprobe/stat verified 2026-12-23)",
+    "non_destructive": "Adapters/registries point to proven code in place; no moves, no broken paths, no installs, no spending."
+  },
+  "honesty": "Preview tier unless stated; no professional/publishable claim. Scores are diagnostics, never artistic approval. QA cannot watch/listen; owner eye/ear gates.",
+  "id": "character-3d-animation",
+  "folder": "animation-3d",
+  "name": "3D character animation (rigged, hero-gated)",
+  "kind": "engine",
+  "status_detail": "operational-preview / hero-gate FAIL",
+  "summary": "Genuine articulated/mechanical/simulated motion at preview tier: Blender mechanism+character, Bob rigged drafts, engine-v2 skeletal IK/morph. No native 1080p genuine-3D animation, no owner-approved character motion.",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+      "exists": null,
+      "role": "blender-watch-anim",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/build_watch_anim.py",
+      "exists": null,
+      "role": "blender-watch-anim",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4",
+      "exists": null,
+      "role": "blender-watch-anim",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+      "exists": null,
+      "role": "taziri-lift",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/build_character_lift.py",
+      "exists": null,
+      "role": "taziri-lift",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/taziri_lift.mp4",
+      "exists": null,
+      "role": "taziri-lift",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+      "exists": null,
+      "role": "bob-rigged-draft",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe",
+      "exists": null,
+      "role": "bob-rigged-draft",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/scripts/character2.pipe",
+      "exists": null,
+      "role": "bob-rigged-draft",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/renders/cinematic10.mp4",
+      "exists": null,
+      "role": "bob-rigged-draft",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/run_anims.sh",
+      "exists": null,
+      "role": "bob-rigged-draft",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/animation/anim.py",
+      "exists": null,
+      "role": "yusuf-skeletal-ik-morph",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/animation/tests/benchmark_12s.mp4",
+      "exists": null,
+      "role": "yusuf-skeletal-ik-morph",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/build_animation_v2.py",
+      "exists": null,
+      "role": "yusuf-skeletal-ik-morph",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/yusuf_animation_v2.glb",
+      "exists": null,
+      "role": "yusuf-skeletal-ik-morph",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/validation.json",
+      "exists": null,
+      "role": "yusuf-skeletal-ik-morph",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/build_jinn.py",
+      "exists": null,
+      "role": "jinn-emergence",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/jinn.glb",
+      "exists": null,
+      "role": "jinn-emergence",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/proof/jinn-v2-emergence-6s.mp4",
+      "exists": null,
+      "role": "jinn-emergence",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/LICENSES.md",
+      "exists": null,
+      "role": "jinn-emergence",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+      "exists": null,
+      "role": "fluid-flip",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/05-water-direct/water_direct.py",
+      "exists": null,
+      "role": "fluid-flip",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/fluid/build_fluid_crown.py",
+      "exists": null,
+      "role": "fluid-flip",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "locked character design, rig, timeline, one-speaker short line"
+    ],
+    "outputs": [
+      "hero frame first; only after gate: frame sequence"
+    ]
+  },
+  "caps": [
+    "All genuine-3D clips 480x270-768x432 (540x960 vertical); no 1080p route on CPU VM",
+    "Bob: vinyl character, blank face, no blendshapes/lipsync, NO fluid sim (tea is keyframed)",
+    "EP004 hero v3 independent QA FAIL 4.7/10; fear morph pixel-identical to neutral; MPFB2 candidate only, do not run",
+    "Warp/parallax/pose-swap/slideshow is NOT animation (owner rule)",
+    "QA cannot watch playback: contact sheets/metrics only, owner eye gate"
+  ],
+  "rights": {
+    "status": "unverified",
+    "notes": "MPFB2 asset packs CC0/CC-BY per roadmap (primary source cited there); not run. Commissioned-artist route unpriced."
+  },
+  "qa": [
+    "Contact sheet + frame diff; planted-contact/IK validation.json checks",
+    "Hero frame gate before any benchmark/episode scale",
+    "Independent QA 09/10 on frozen hashed clip; critical defects block"
+  ],
+  "failure_modes": [
+    "cloned faces",
+    "rushed/crazy speech from overloaded lines",
+    "slideshow dressed as animation"
+  ],
+  "dependencies": [
+    "geometry-assets",
+    "audio-darija-music",
+    "independent-qa"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "preview",
+      "scope": "rigging/acting engineering: Taziri, Bob, Yusuf/jinn rigs remain available",
+      "evidence": "Engine README: operational at engineering/preview tier. Taziri 31-bone lift, Bob rigged drafts, Yusuf engine-v2 58-joint/IK/24-morph system and benchmark clip exist."
+    },
+    "preview_validation": {
+      "level": "preview",
+      "scope": "preview-tier acted clips only",
+      "evidence": "Taziri 640x360/12fps lift, Bob 512x288 drafts, Yusuf 540x960 benchmark; no owner-approved character motion and no native-1080p genuine-3D clip."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "mixed cast assets; identity quality varies by asset",
+      "evidence": "Taziri/Bob/Yusuf rig assets are usable for preview/proof work; professional identity/expression quality is not proven.",
+      "exceptions": [
+        {
+          "level": "fail",
+          "scope": "EP004 Yusuf hero v3 only",
+          "evidence": "Independent QA FAIL 4.7/10, no category >=7, fear morph pixel-identical to neutral; low-poly placeholder only. This scopes to that hero asset, not the engine."
+        },
+        {
+          "level": "conditional",
+          "scope": "Bob character assets",
+          "evidence": "Blank face, no blendshapes/lipsync, vinyl/previz ceiling."
+        }
+      ]
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "preview-resolution genuine-3D renders",
+      "evidence": "All genuine-3D character clips are preview resolution; heavy renders serialise on 1.5 CPU/6 GiB, no GPU.",
+      "exceptions": [
+        {
+          "level": "blocked",
+          "scope": "native 1080p Cycles character animation on CPU",
+          "evidence": "Eevee broken; 1080p Cycles animation uneconomic/prohibitive in records."
+        }
+      ]
+    },
+    "rights_readiness": {
+      "level": "unverified",
+      "scope": "character-asset route rights",
+      "evidence": "MPFB2 not installed/run; limited proof only after security/dependency/licensing review, asset packs to verify per pack. Commissioned-artist route unpriced."
+    },
+    "production_readiness": {
+      "level": "not-ready",
+      "scope": "episode/professional character production and EP004 scaling",
+      "evidence": "Hero gate + owner eye/movement verdict pending; no benchmark/episode scale before a passing hero asset. Engineering/preview proof work may proceed within gates."
+    }
+  },
+  "registry_id": "character-3d-animation"
+}

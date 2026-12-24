@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "id": "EXAMPLE-DOC-S01",
+  "production_id": "EXAMPLE-DOC-001",
+  "format_pack": "documentary",
+  "is_example": true,
+  "purpose": "Locate the fog-water site with real geography",
+  "duration_s": 6,
+  "capability": "geography",
+  "fallback_capability": "motion-design-science-typography",
+  "selector_tags": [
+    "geography",
+    "map",
+    "terrain"
+  ],
+  "inputs": {
+    "bbox": "lon/lat",
+    "labels": [
+      "Darija RTL"
+    ]
+  },
+  "outputs": {
+    "clip": "DEM flyover",
+    "credits": "Sentinel-2/OSM/DEM"
+  },
+  "caps": [
+    "real data only",
+    "overlay labels only",
+    "dive <=1.50x"
+  ],
+  "disclosure": "صور توضيحية + data credits",
+  "rights": {
+    "status": "cleared",
+    "notes": "Attribution required."
+  },
+  "qa_checklist": [
+    "geography fact-check",
+    "credits legible at 390px",
+    "RTL labels correct"
+  ],
+  "failure_modes": [
+    "invented coastline",
+    "missing attribution"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "operational",
+      "scope": "real-data geography",
+      "evidence": "Sentinel-2/OSM/DEM."
+    },
+    "rights_readiness": {
+      "level": "cleared",
+      "scope": "geography data with attribution",
+      "evidence": "Credits required."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "geography shot in production",
+      "evidence": "Integration per production."
+    }
+  }
+}

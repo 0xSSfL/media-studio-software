@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "EXAMPLE-YUSUF-S01",
+  "production_id": "EXAMPLE-YUSUF-001",
+  "format_pack": "youssef",
+  "is_example": true,
+  "purpose": "Yusuf acts in scene; hero asset gate gates production scaling, not preview proof work",
+  "duration_s": 4,
+  "capability": "character-3d-animation",
+  "selector_tags": [
+    "character",
+    "movement",
+    "action"
+  ],
+  "inputs": {
+    "character": "Yusuf design B",
+    "line": "one speaker, short line"
+  },
+  "outputs": {
+    "preview_clip": "contact sheet + validation metrics",
+    "hero_frame": "production gate evidence"
+  },
+  "caps": [
+    "hero asset gate before production scaling",
+    "distinct cast",
+    "no outdoor shoes on tapis",
+    "wide framing"
+  ],
+  "disclosure": "generated character scene",
+  "rights": {
+    "status": "unverified",
+    "notes": "Route pending owner decision."
+  },
+  "qa_checklist": [
+    "hero QA vs approved stills",
+    "distinct faces",
+    "owner eye gate"
+  ],
+  "failure_modes": [
+    "cloned faces",
+    "slideshow as animation",
+    "rushed speech"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "preview",
+      "scope": "rigged acting proof",
+      "evidence": "Yusuf rig available."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "hero asset in this scene",
+      "evidence": "Hero asset must pass gate before scaling."
+    },
+    "production_readiness": {
+      "level": "not-ready",
+      "scope": "episode production",
+      "evidence": "Owner verdict pending."
+    }
+  }
+}

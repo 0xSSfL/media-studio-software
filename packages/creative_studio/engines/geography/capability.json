@@ -1,0 +1,364 @@
+{
+  "engine": "geography",
+  "architecture": "creative-studio-v1",
+  "team": "C",
+  "date": "2026-12-23",
+  "status": "operational",
+  "summary": "Real-data geography: Sentinel-2 + OSM + Copernicus DEM map camera, RTL labels, DEM terrain/flyover, geo-to-plate transition. Strongest rights-cleared layer.",
+  "owns": [
+    "Sentinel-2/OSM/DEM spatial truth",
+    "animated map dive (log-width)",
+    "DEM heightfield terrain + flyover",
+    "RTL place labels",
+    "exact data credits"
+  ],
+  "never_owns": [
+    "invented cartography or AI map as data",
+    "Esri tiles",
+    "invented distance/scale/boundary/pin",
+    "presenter/Yusuf identity",
+    "genuine 3D animation claims (flyover is 2.5D heightfield)"
+  ],
+  "inputs": [
+    "verified coords/place facts",
+    "Sentinel mosaic + DEM array + OSM elements over a bbox",
+    "shotlist row tagged geography_map_terrain"
+  ],
+  "outputs": [
+    "1920x1080 map/terrain frames or clip",
+    "credit strip + full notices",
+    "disclosure بيانات حقيقية on data layers"
+  ],
+  "interfaces": [
+    {
+      "name": "geo_engine",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py",
+      "kind": "reusable-module",
+      "invocation": "import in place: MapCam(img,bbox).frame(clon,clat,width_deg); ll2xy; draw_osm; label; caption; corner_note; terrain_frame(dem,drape,bbox,eye,target,fov_deg=42,exaggeration=1.6); project",
+      "safe_check": "adapter imports module and runs MapCam on a 400x300 in-memory image"
+    },
+    {
+      "name": "build_geo",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/build_geo.py",
+      "kind": "bespoke-builder",
+      "invocation": "pattern only: mosaic(bbox,res,out,tiles,decim), dem(bbox,res,out), elev(lon,lat) for DOC-001 bboxes",
+      "safe_check": "AST symbol check only",
+      "do_not_run": "Module-level network download of Sentinel/DEM + file writes; never import/run as a check"
+    },
+    {
+      "name": "render_pilot_chapter0_v1",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/render_pilot.py",
+      "kind": "bespoke-builder",
+      "invocation": "python3 render_pilot.py re-renders Chapter 0 v1 (33.756s)",
+      "safe_check": "AST symbol check only",
+      "do_not_run": "A render, not a check"
+    },
+    {
+      "name": "render_v2_chapter0",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/render_v2.py",
+      "kind": "bespoke-builder",
+      "invocation": "Catmull-Rom spline dive + mosaic cross-blend + DEM pitch; pattern reusable, script episode-specific",
+      "safe_check": "AST symbol check only",
+      "do_not_run": "7-10 min render per cycle"
+    },
+    {
+      "name": "dem_sentinel_flyover_test2",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/render_motion_tests.py",
+      "kind": "bespoke-builder",
+      "invocation": "test2(): voxel heightfield flyover 5s 1920x1080/<credit-count-scrubbed> credits burned in",
+      "safe_check": "AST symbol check only",
+      "do_not_run": "__main__ renders test1+test2"
+    },
+    {
+      "name": "selector",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "kind": "reusable-cli",
+      "invocation": "python3 select_method.py geography map terrain",
+      "safe_check": "subprocess read-only, expect geography_map_terrain"
+    },
+    {
+      "name": "data",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/data",
+      "kind": "data",
+      "invocation": "sentinel-wide.jpg, sentinel-region.jpg, dem-region.npy, osm-region.json, sentinel-items.json",
+      "safe_check": "existence + JSON parse"
+    }
+  ],
+  "caps": [
+    "geo_to_plate_dive_scale_max: 1.5",
+    "label_safe_margin_x_px: 64",
+    "label_safe_margin_y_px: 48",
+    "overlay_fade_done_before_dissolve_s: 0.3",
+    "dissolve_must_complete_k: 1.0",
+    "burned_in_labels_in_dive_source: False",
+    "terrain_exaggeration: 1.6",
+    "credit_legibility_px: 390",
+    "frame: 1920x1080 (module-fixed)"
+  ],
+  "rights_credits": {
+    "status": "cleared-with-exact-credits; R4 upload duty remains",
+    "sentinel": "Contains modified Copernicus Sentinel data 2026 (confirm tile year in sentinel-items.json)",
+    "dem": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved + liability sentence in description/end card",
+    "osm": "© OpenStreetMap contributors — openstreetmap.org/copyright (ODbL), on-map corner credit",
+    "fonts": "Noto Kufi Arabic OFL 1.1, DejaVu Sans permissive",
+    "esri": "never",
+    "credits_block": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/credits-block.md",
+    "rights_ledger": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/rights-ledger.csv"
+  },
+  "qa_acceptance": [
+    "direction/place/scale implication match source ledger",
+    "Sentinel/DEM/OSM notices present, 390px-legible",
+    "schematic layers labelled schematic",
+    "no fabricated labels/boundaries/pins",
+    "overlay labels in margins, faded >=0.3s pre-dissolve, dissolve k=1",
+    "full WorldDEM-30 notice + liability shipped",
+    "qa_runner freeze/black/duplicate diagnostics clean",
+    "independent QA + owner eye"
+  ],
+  "limitations": [
+    "geo_engine fixed 1920x1080; vertical geography is bespoke C-builder code",
+    "point-splat terrain holes at grazing angles; DEM bbox edge visible at final pitch; sky/fog stylised",
+    "wide mosaic is SW-Morocco swath, not full-country",
+    "best trajectories standalone, not integrated into B/C v2",
+    "data acquisition needs network + rasterio venv; not a safe check",
+    "event log stale since 2026-12-23T01:49Z"
+  ],
+  "failure_modes": [
+    "burned-in labels in dive source clip/ghost (D2)",
+    "locator reads as road",
+    "credit strip cropped in vertical reframe",
+    "screen relief quoted as true relief despite 1.6x exaggeration",
+    "generic place captioned as real site"
+  ],
+  "cost_time": {
+    "cash": "$0 additional; true cost unknown-not-zero",
+    "anchors": "Pillow data map ~15 min render/finished-min; DEM flyover ~9.7; Chapter0 v2 7-10 min wall per 33.756s cycle"
+  },
+  "dependencies": [
+    "Python 3.12",
+    "Pillow 10.2 + libraqm",
+    "NumPy 1.26",
+    "FFmpeg 9.1",
+    "rasterio only for bespoke data fetch (not checked)"
+  ],
+  "selector": {
+    "workflows": [
+      "W7",
+      "W8",
+      "W11"
+    ],
+    "scene_types": [
+      "geography_map_terrain"
+    ],
+    "methods": [
+      "data_map",
+      "dem_sentinel_flyover",
+      "layered_parallax_motion"
+    ]
+  },
+  "evidence_file": "evidence.json",
+  "adapter": "adapter.py --check",
+  "adapter_checks": [
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py"
+    },
+    {
+      "type": "import_symbols",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py",
+      "symbols": [
+        "MapCam",
+        "ll2xy",
+        "draw_osm",
+        "label",
+        "caption",
+        "corner_note",
+        "terrain_frame",
+        "project"
+      ]
+    },
+    {
+      "type": "mapcam_smoke",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py"
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/build_geo.py",
+      "symbols": [
+        "mosaic",
+        "dem",
+        "elev"
+      ],
+      "note": "bespoke network builder: AST only, never import/run"
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/render_v2.py",
+      "symbols": [
+        "spline",
+        "render_mesh",
+        "build_terrain"
+      ],
+      "note": "bespoke builder: AST only"
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/render_motion_tests.py",
+      "symbols": [
+        "test1",
+        "test2"
+      ],
+      "note": "bespoke builder: AST only"
+    },
+    {
+      "type": "json_keys",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/data/sentinel-items.json"
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/data/dem-region.npy"
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/data/osm-region.json"
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+        "geography",
+        "map",
+        "terrain"
+      ],
+      "expect_contains": "geography_map_terrain"
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/credits-block.md"
+    }
+  ],
+  "global_rules": [
+    "Non-destructive: existing code/data stay in place; this folder only describes and checks them.",
+    "No moves, spending, installs, untrusted execution, generation, network fetch or heavy/full renders in adapter checks.",
+    "Generated imagery is illustration/reconstruction, never authentic; disclosure is a duty, not a licence.",
+    "Documentary and Youssef Kay3awed are separate tracks; identities, voices and anchors never cross.",
+    "Rights R1-R4 gate publishable in parallel; PASS internal != publishable != permission to scale.",
+    "Independent QA != builder; scores are diagnostics, never artistic approval; owner eye/ear final."
+  ],
+  "id": "geography",
+  "folder": "geography",
+  "name": "Real-data geography (Sentinel-2 / OSM / Copernicus DEM)",
+  "kind": "engine",
+  "status_detail": "operational",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py",
+      "exists": null,
+      "role": "geo_engine",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/build_geo.py",
+      "exists": null,
+      "role": "build_geo",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/render_pilot.py",
+      "exists": null,
+      "role": "render_pilot_chapter0_v1",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/render_v2.py",
+      "exists": null,
+      "role": "render_v2_chapter0",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/render_motion_tests.py",
+      "exists": null,
+      "role": "dem_sentinel_flyover_test2",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "exists": null,
+      "role": "selector",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/data",
+      "exists": null,
+      "role": "data",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "verified coords/place facts",
+      "Sentinel mosaic + DEM array + OSM elements over a bbox",
+      "shotlist row tagged geography_map_terrain"
+    ],
+    "outputs": [
+      "1920x1080 map/terrain frames or clip",
+      "credit strip + full notices",
+      "disclosure بيانات حقيقية on data layers"
+    ]
+  },
+  "rights": {
+    "status": "cleared",
+    "notes": "Sentinel-2/Copernicus DEM/OSM attribution required (ODbL for OSM); exact credits in credits block."
+  },
+  "qa": [
+    "direction/place/scale implication match source ledger",
+    "Sentinel/DEM/OSM notices present, 390px-legible",
+    "schematic layers labelled schematic",
+    "no fabricated labels/boundaries/pins",
+    "overlay labels in margins, faded >=0.3s pre-dissolve, dissolve k=1",
+    "full WorldDEM-30 notice + liability shipped",
+    "qa_runner freeze/black/duplicate diagnostics clean",
+    "independent QA + owner eye"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "operational",
+      "scope": "real Sentinel-2/OSM/Copernicus DEM maps and flyovers",
+      "evidence": "geo_engine reusable module + geography pilot evidence."
+    },
+    "preview_validation": {
+      "level": "operational",
+      "scope": "map/flyover proofs",
+      "evidence": "Strongest rights-cleared cinematic motion; RTL labels and credits proven."
+    },
+    "asset_quality": {
+      "level": "operational",
+      "scope": "real-data geography assets",
+      "evidence": "Real data only; schematic must be labelled, no Esri, no invented scale."
+    },
+    "rendering_capacity": {
+      "level": "operational",
+      "scope": "map camera/DEM flyover renders",
+      "evidence": "1920x1080 map-camera smoke in QA evidence."
+    },
+    "rights_readiness": {
+      "level": "cleared",
+      "scope": "Sentinel-2/Copernicus DEM/OSM with attribution",
+      "evidence": "ODbL attribution for OSM; exact credits required per output."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "geography shots in a production",
+      "evidence": "Standalone proofs were disconnected from fog-water v2 B; reconnect/integration still required per production."
+    }
+  },
+  "registry_id": "geography"
+}

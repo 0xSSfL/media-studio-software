@@ -1,0 +1,325 @@
+{
+  "engine": "motion-design-science",
+  "architecture": "creative-studio-v1",
+  "team": "C",
+  "date": "2026-12-23",
+  "status": "operational",
+  "summary": "W11 layered parallax/atmosphere/transitions (motionkit caps in code), W3 science diagrams, Darija RTL typography/disclosure layer.",
+  "owns": [
+    "layered parallax + fbm fog + particles",
+    "fog-threshold transitions",
+    "science diagram layer",
+    "RTL banners/labels/disclosure pills"
+  ],
+  "never_owns": [
+    "subject/liquid/human/character motion",
+    "loops or holds extended to fill narration",
+    "minterpolate (OOM-rejected)",
+    "depth-warp W5 as current route (superseded, QA 4.2)"
+  ],
+  "inputs": [
+    "plate >=1920 native",
+    "near-layer polygon/band config + seed",
+    "verified science facts + Darija label strings",
+    "label-free dive source for geo/diagram"
+  ],
+  "outputs": [
+    "<=5-6s native 1920x1080/30 clip",
+    "cap_check result",
+    "contact sheet + frame-diff",
+    "disclosure/credit overlays"
+  ],
+  "interfaces": [
+    {
+      "name": "motionkit",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+      "kind": "reusable-module",
+      "invocation": "import in place: CAPS, check_caps(recipe,cfg), make_layers, patch_rects, FogField, Droplets, Dust, disclosure, fog_dissolve, encode",
+      "safe_check": "adapter imports, verifies CAPS values, runs check_caps on template + v2 configs and a known-bad config"
+    },
+    {
+      "name": "configs",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/configs",
+      "kind": "data",
+      "invocation": "01/02/03 v2 configs with cap_check + seeds 11/23/37",
+      "safe_check": "JSON parse + check_caps == []"
+    },
+    {
+      "name": "shot_template",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/templates/shot-template.json",
+      "kind": "reusable-template",
+      "invocation": "one shotlist row -> one config",
+      "safe_check": "JSON parse + check_caps == []"
+    },
+    {
+      "name": "render_proofs",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/render_proofs.py",
+      "kind": "bespoke-builder",
+      "invocation": "python3 code/render_proofs.py [hero|macro|geo]",
+      "safe_check": "existence only",
+      "do_not_run": "minutes-long render"
+    },
+    {
+      "name": "team4_hybrid",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render.py",
+      "kind": "bespoke-builder",
+      "invocation": "W3 diagram stack",
+      "safe_check": "AST only",
+      "do_not_run": "renders on run"
+    },
+    {
+      "name": "selector",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "kind": "reusable-cli",
+      "invocation": "python3 select_method.py science diagram labels",
+      "safe_check": "subprocess read-only"
+    }
+  ],
+  "caps": [
+    "hero_parallax: {'max_hold_s': 5.0, 'feather_px_min': 36, 'near_scale_delta_max': 0.1, 'far_scale_delta_max': 0.06, 'end_separation_px_max': 18, 'translate_gain_max': 2.4, 'fog_between_max': 0.24, 'fog_over_max': 0.18, 'fill_tint_max': 0.18, 'fill_brightness_max': 0.88, 'dust_alpha_max': 0.16, 'glint_alpha_max': 0.55}",
+    "macro_atmosphere: {'max_hold_s': 6.0, 'fog_max': 0.12, 'dust_alpha_max': 0.16}",
+    "geo_to_plate: {'max_hold_s': 6.0, 'dive_scale_max': 1.5, 'burned_in_labels': False, 'label_safe_margin_x_px': 64, 'label_safe_margin_y_px': 48, 'overlay_fade_done_before_dissolve_s': 0.3, 'dissolve_complete': True, 'fog_dissolve_max': 0.42}",
+    "diagram_budget_max_runtime_pct: 7",
+    "diagram_longest_beat_s: 3",
+    "label_min_px_1080p: 38",
+    "subtitle_min_px_1080p: 43",
+    "never_loop: True",
+    "cut_on: narration beat or first mask edge/ghost/stillness"
+  ],
+  "rights_credits": {
+    "status": "own code/fonts cleared; plates underneath R1-blocked, music R3 undecided",
+    "fonts": "Noto Kufi Arabic OFL 1.1, DejaVu Sans permissive",
+    "disclosure_vocabulary": [
+      "صور توضيحية",
+      "بيانات حقيقية",
+      "رسم توضيحي، ماشي بمقياس حقيقي",
+      "صور ورسم توضيحي"
+    ]
+  },
+  "qa_acceptance": [
+    "check_caps == [] asserted before render",
+    "start/mid/end mask-edge/ghost/stillness inspection",
+    "frame-diff honest (diff != subject life)",
+    "no frozen/black/duplicate",
+    "390px legibility",
+    "diagram budget measured",
+    "independent QA 7.4 PASS internal plate-motion / FAIL publishable",
+    "owner eye"
+  ],
+  "limitations": [
+    "still a plate after cap",
+    "manual polygon/label calibration per plate",
+    "fixed 1920x1080; vertical motion bespoke in C builder",
+    "B/C v2 do not import motionkit yet (standalone proofs)",
+    "render heavy under contention"
+  ],
+  "failure_modes": [
+    "feather<36 or fill_tint>0.18 -> vertical fog edge (D1)",
+    "burned-in labels + dive>1.5 -> clipping/ghost (D2)",
+    "gain>3.5x -> diorama cutout",
+    "polygon through high-contrast subject -> ghost band",
+    "continuous diagram block -> PowerPoint read"
+  ],
+  "cost_time": {
+    "cash": "$0, 0 generation calls; plate credits unknown",
+    "anchors": "13-34 min render/finished-min contended (hero v2 18.4, geo v2 19.2); calibration 2-4 min polygon + ~5 min labels per plate"
+  },
+  "dependencies": [
+    "Python 3.12",
+    "Pillow 10.2 + libraqm",
+    "NumPy 1.26",
+    "FFmpeg 9.1 libx264",
+    "no OpenCV (not installed, not needed)"
+  ],
+  "selector": {
+    "workflows": [
+      "W3",
+      "W10",
+      "W11"
+    ],
+    "scene_types": [
+      "science_diagram_data",
+      "mechanism_cross_section",
+      "environment_establishing"
+    ],
+    "methods": [
+      "layered_parallax_motion",
+      "hybrid_diagram",
+      "layered_liquid_motion",
+      "dem_sentinel_flyover"
+    ]
+  },
+  "evidence_file": "evidence.json",
+  "adapter": "adapter.py --check",
+  "adapter_checks": [
+    {
+      "type": "import_symbols",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+      "symbols": [
+        "CAPS",
+        "check_caps",
+        "make_layers",
+        "patch_rects",
+        "FogField",
+        "Droplets",
+        "Dust",
+        "disclosure",
+        "fog_dissolve",
+        "encode"
+      ]
+    },
+    {
+      "type": "motionkit_caps",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+      "template": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/templates/shot-template.json",
+      "configs": [
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/configs/01-hero-parallax-fog-v2.json",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/configs/03-geo-to-plate-v2.json"
+      ]
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render.py",
+      "symbols": [
+        "seg_atay",
+        "seg_fog",
+        "caption",
+        "disclosure"
+      ],
+      "note": "bespoke builder: AST only"
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/caption-disclosure-qa-checklist.md"
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+        "science",
+        "diagram",
+        "labels"
+      ],
+      "expect_contains": "science_diagram_data"
+    }
+  ],
+  "global_rules": [
+    "Non-destructive: existing code/data stay in place; this folder only describes and checks them.",
+    "No moves, spending, installs, untrusted execution, generation, network fetch or heavy/full renders in adapter checks.",
+    "Generated imagery is illustration/reconstruction, never authentic; disclosure is a duty, not a licence.",
+    "Documentary and Youssef Kay3awed are separate tracks; identities, voices and anchors never cross.",
+    "Rights R1-R4 gate publishable in parallel; PASS internal != publishable != permission to scale.",
+    "Independent QA != builder; scores are diagnostics, never artistic approval; owner eye/ear final."
+  ],
+  "id": "motion-design-science-typography",
+  "folder": "motion-design-science",
+  "name": "Motion design, science diagrams & Darija typography",
+  "kind": "engine",
+  "status_detail": "operational-plate-motion_qa7.4_subject-motion-blocked",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+      "exists": null,
+      "role": "motionkit",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/configs",
+      "exists": null,
+      "role": "configs",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/templates/shot-template.json",
+      "exists": null,
+      "role": "shot_template",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/render_proofs.py",
+      "exists": null,
+      "role": "render_proofs",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render.py",
+      "exists": null,
+      "role": "team4_hybrid",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "exists": null,
+      "role": "selector",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "plate >=1920 native",
+      "near-layer polygon/band config + seed",
+      "verified science facts + Darija label strings",
+      "label-free dive source for geo/diagram"
+    ],
+    "outputs": [
+      "<=5-6s native 1920x1080/30 clip",
+      "cap_check result",
+      "contact sheet + frame-diff",
+      "disclosure/credit overlays"
+    ]
+  },
+  "rights": {
+    "status": "conditional",
+    "notes": "Inherits plate rights; fonts OFL where used."
+  },
+  "qa": [
+    "check_caps == [] asserted before render",
+    "start/mid/end mask-edge/ghost/stillness inspection",
+    "frame-diff honest (diff != subject life)",
+    "no frozen/black/duplicate",
+    "390px legibility",
+    "diagram budget measured",
+    "independent QA 7.4 PASS internal plate-motion / FAIL publishable",
+    "owner eye"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "operational",
+      "scope": "W3 hybrid diagrams/Darija banners + W11 atmosphere",
+      "evidence": "motionkit reusable with caps in code."
+    },
+    "preview_validation": {
+      "level": "operational",
+      "scope": "diagram/typography proofs",
+      "evidence": "Diagram budget <=7% runtime / <=3s continuous proven; 390px gate."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "inherits plate quality; fonts OFL where used",
+      "evidence": "Labels must point at represented infrastructure."
+    },
+    "rendering_capacity": {
+      "level": "operational",
+      "scope": "diagram/banner/atmosphere rendering within caps",
+      "evidence": "Caps asserted in motionkit."
+    },
+    "rights_readiness": {
+      "level": "conditional",
+      "scope": "inherits plate rights",
+      "evidence": "Fonts OFL where used; output publishability inherits plate status."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "teaching/diagram layer within budget",
+      "evidence": "Animated-PowerPoint template route is closed; publishable use inherits rights."
+    }
+  },
+  "registry_id": "motion-design-science-typography"
+}

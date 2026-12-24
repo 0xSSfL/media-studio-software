@@ -1,0 +1,730 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-23",
+  "note": "Strongest proven assets only; tier is evidence tier, not publishability. exists verified 2026-12-23. status_dimensions scopes each asset; a failed asset does not block its engine.",
+  "assets": [
+    {
+      "id": "fog-water-b-v2",
+      "name": "DOC-001 fog-water horizontal mini-doc B v2 (148.733s, 1920x1080/30)",
+      "kind": "clip",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/doc001-fog-water-mini-doc-horizontal-v2.mp4",
+      "exists": null,
+      "provenance": "Refinement gate team B; SHA-256 b40d6eb97ac059491646163d1cbb17cc0c017c3a58b3f592021eaa910e36b960 (baseline manifest)",
+      "rights": {
+        "status": "unverified",
+        "notes": "Internal PASS 7.9 / publishable FAIL: R1 plates, R2 voice, R3 music."
+      },
+      "quality_tier": "historical-evidence",
+      "notes": "Fog v2 = documentary baseline evidence, NOT universal target. Owner eye/ear pending.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "conditional",
+          "scope": "fog-water-b-v2",
+          "evidence": "Fog v2 = documentary baseline evidence, NOT universal target. Owner eye/ear pending."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "fog-water-b-v2",
+          "evidence": "quality_tier=historical-evidence; Fog v2 = documentary baseline evidence, NOT universal target. Owner eye/ear pending."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "fog-water-b-v2",
+          "evidence": "Fog v2 = documentary baseline evidence, NOT universal target. Owner eye/ear pending."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "fog-water-b-v2",
+          "evidence": "Fog v2 = documentary baseline evidence, NOT universal target. Owner eye/ear pending."
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "fog-water-b-v2",
+          "evidence": "Internal PASS 7.9 / publishable FAIL: R1 plates, R2 voice, R3 music."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "fog-water-b-v2",
+          "evidence": "Fog v2 = documentary baseline evidence, NOT universal target. Owner eye/ear pending."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "fog-water-c-v2",
+      "name": "DOC-001 fog-water vertical Short C v2 (44.400s, 1080x1920/30)",
+      "kind": "clip",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical/doc001-fog-water-short-vertical-v2.mp4",
+      "exists": null,
+      "provenance": "Refinement gate team C; SHA-256 78cfb3be34f4bde71fae84c1aa2334ecb0a8e6e096a5fc4a8ac5fc6d10a893c1",
+      "rights": {
+        "status": "unverified",
+        "notes": "Internal PASS 8.0 / publishable FAIL (rights)."
+      },
+      "quality_tier": "historical-evidence",
+      "notes": "Native vertical, no dashboard/panels; safe-zone + 390px legibility proven.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "conditional",
+          "scope": "fog-water-c-v2",
+          "evidence": "Native vertical, no dashboard/panels; safe-zone + 390px legibility proven."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "fog-water-c-v2",
+          "evidence": "quality_tier=historical-evidence; Native vertical, no dashboard/panels; safe-zone + 390px legibility proven."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "fog-water-c-v2",
+          "evidence": "Native vertical, no dashboard/panels; safe-zone + 390px legibility proven."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "fog-water-c-v2",
+          "evidence": "Native vertical, no dashboard/panels; safe-zone + 390px legibility proven."
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "fog-water-c-v2",
+          "evidence": "Internal PASS 8.0 / publishable FAIL (rights)."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "fog-water-c-v2",
+          "evidence": "Native vertical, no dashboard/panels; safe-zone + 390px legibility proven."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "blender-watch-proof",
+      "name": "Blender watch proof clip",
+      "kind": "clip",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/watch_proof.mp4",
+      "exists": null,
+      "provenance": "Capability benchmark 04-watch-direct, Blender Cycles CPU",
+      "rights": {
+        "status": "conditional",
+        "notes": "Own scene; check embedded material/HDRI licences before commercial reuse."
+      },
+      "quality_tier": "preview-pass",
+      "notes": "Strongest genuine-3D cinematic evidence (watch PASS).",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "preview",
+          "scope": "blender-watch-proof",
+          "evidence": "Strongest genuine-3D cinematic evidence (watch PASS)."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "blender-watch-proof",
+          "evidence": "quality_tier=preview-pass; Strongest genuine-3D cinematic evidence (watch PASS)."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "blender-watch-proof",
+          "evidence": "Strongest genuine-3D cinematic evidence (watch PASS)."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "blender-watch-proof",
+          "evidence": "Strongest genuine-3D cinematic evidence (watch PASS)."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "blender-watch-proof",
+          "evidence": "Own scene; check embedded material/HDRI licences before commercial reuse."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "blender-watch-proof",
+          "evidence": "Strongest genuine-3D cinematic evidence (watch PASS)."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "sculta-watch-glb",
+      "name": "Sculta watch GLB",
+      "kind": "model",
+      "path": "${STUDIO_ROOT}/experiments/sculta/models2/sculta-watch.glb",
+      "exists": null,
+      "provenance": "Sculta geometry test 2026-12-22",
+      "rights": {
+        "status": "conditional",
+        "notes": "Sculta GPL-3.0 tool; output use via subprocess rule."
+      },
+      "quality_tier": "proven-geometry",
+      "notes": "Hard-surface geometry strength.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "preview",
+          "scope": "sculta-watch-glb",
+          "evidence": "Hard-surface geometry strength."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "sculta-watch-glb",
+          "evidence": "quality_tier=proven-geometry; Hard-surface geometry strength."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "sculta-watch-glb",
+          "evidence": "Hard-surface geometry strength."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "sculta-watch-glb",
+          "evidence": "Hard-surface geometry strength."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "sculta-watch-glb",
+          "evidence": "Sculta GPL-3.0 tool; output use via subprocess rule."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "sculta-watch-glb",
+          "evidence": "Hard-surface geometry strength."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "bob-character-glb",
+      "name": "Bob character GLB",
+      "kind": "model",
+      "path": "${STUDIO_ROOT}/experiments/bob/models/character2.glb",
+      "exists": null,
+      "provenance": "Bob prototyping test",
+      "rights": {
+        "status": "conditional",
+        "notes": "Bob MIT per report; GLB no UVs."
+      },
+      "quality_tier": "previz-only",
+      "notes": "Vinyl character, no lipsync; draft/previz tier, not final.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "preview",
+          "scope": "bob-character-glb",
+          "evidence": "Vinyl character, no lipsync; draft/previz tier, not final."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "bob-character-glb",
+          "evidence": "quality_tier=previz-only; Vinyl character, no lipsync; draft/previz tier, not final."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "bob-character-glb",
+          "evidence": "Vinyl character, no lipsync; draft/previz tier, not final."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "bob-character-glb",
+          "evidence": "Vinyl character, no lipsync; draft/previz tier, not final."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "bob-character-glb",
+          "evidence": "Bob MIT per report; GLB no UVs."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "bob-character-glb",
+          "evidence": "Vinyl character, no lipsync; draft/previz tier, not final."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "photoreal-fog-plate",
+      "name": "Photoreal fog-nets transfer plate",
+      "kind": "plate",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team1-photoreal-image/04-fog-nets-transfer.webp",
+      "exists": null,
+      "provenance": "R&D team1 anchor plate + sidecar",
+      "rights": {
+        "status": "unverified",
+        "notes": "Muse plate terms/seed/credits unverified (R1)."
+      },
+      "quality_tier": "hero-plate-conditional",
+      "notes": "Photoreal heroes 7.8 stills; fact gate: segmented nets.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "conditional",
+          "scope": "photoreal-fog-plate",
+          "evidence": "Photoreal heroes 7.8 stills; fact gate: segmented nets."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "photoreal-fog-plate",
+          "evidence": "quality_tier=hero-plate-conditional; Photoreal heroes 7.8 stills; fact gate: segmented nets."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "photoreal-fog-plate",
+          "evidence": "Photoreal heroes 7.8 stills; fact gate: segmented nets."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "photoreal-fog-plate",
+          "evidence": "Photoreal heroes 7.8 stills; fact gate: segmented nets."
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "photoreal-fog-plate",
+          "evidence": "Muse plate terms/seed/credits unverified (R1)."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "photoreal-fog-plate",
+          "evidence": "Photoreal heroes 7.8 stills; fact gate: segmented nets."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "editorial-fog-plate",
+      "name": "Editorial fog-water village plate",
+      "kind": "plate",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/02-fog-water-village.jpg",
+      "exists": null,
+      "provenance": "R&D team5 editorial style-bible plate",
+      "rights": {
+        "status": "unverified",
+        "notes": "R1 unverified."
+      },
+      "quality_tier": "hero-plate-conditional",
+      "notes": "Editorial 7.9 stills, strongest style consistency.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "conditional",
+          "scope": "editorial-fog-plate",
+          "evidence": "Editorial 7.9 stills, strongest style consistency."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "editorial-fog-plate",
+          "evidence": "quality_tier=hero-plate-conditional; Editorial 7.9 stills, strongest style consistency."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "editorial-fog-plate",
+          "evidence": "Editorial 7.9 stills, strongest style consistency."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "editorial-fog-plate",
+          "evidence": "Editorial 7.9 stills, strongest style consistency."
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "editorial-fog-plate",
+          "evidence": "R1 unverified."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "editorial-fog-plate",
+          "evidence": "Editorial 7.9 stills, strongest style consistency."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "geo-engine",
+      "name": "geo_engine.py (Sentinel/OSM/DEM)",
+      "kind": "code",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py",
+      "exists": null,
+      "provenance": "Geography pilot, reusable module",
+      "rights": {
+        "status": "cleared",
+        "notes": "Data attribution required per output."
+      },
+      "quality_tier": "operational",
+      "notes": "Strongest rights-cleared cinematic motion (DEM flyover).",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "geo-engine",
+          "evidence": "Strongest rights-cleared cinematic motion (DEM flyover)."
+        },
+        "preview_validation": {
+          "level": "operational",
+          "scope": "geo-engine",
+          "evidence": "quality_tier=operational; Strongest rights-cleared cinematic motion (DEM flyover)."
+        },
+        "asset_quality": {
+          "level": "operational",
+          "scope": "geo-engine",
+          "evidence": "Strongest rights-cleared cinematic motion (DEM flyover)."
+        },
+        "rendering_capacity": {
+          "level": "operational",
+          "scope": "geo-engine",
+          "evidence": "Strongest rights-cleared cinematic motion (DEM flyover)."
+        },
+        "rights_readiness": {
+          "level": "cleared",
+          "scope": "geo-engine",
+          "evidence": "Data attribution required per output."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "geo-engine",
+          "evidence": "Strongest rights-cleared cinematic motion (DEM flyover)."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "motionkit",
+      "name": "motionkit.py (W11 plate motion)",
+      "kind": "code",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+      "exists": null,
+      "provenance": "Refinement team D; caps in code",
+      "rights": {
+        "status": "not-applicable",
+        "notes": "Own code; outputs inherit plate rights."
+      },
+      "quality_tier": "operational",
+      "notes": "Motion QA 7.4 as camera+atmosphere; no subject motion.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "motionkit",
+          "evidence": "Motion QA 7.4 as camera+atmosphere; no subject motion."
+        },
+        "preview_validation": {
+          "level": "operational",
+          "scope": "motionkit",
+          "evidence": "quality_tier=operational; Motion QA 7.4 as camera+atmosphere; no subject motion."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "motionkit",
+          "evidence": "Motion QA 7.4 as camera+atmosphere; no subject motion."
+        },
+        "rendering_capacity": {
+          "level": "operational",
+          "scope": "motionkit",
+          "evidence": "Motion QA 7.4 as camera+atmosphere; no subject motion."
+        },
+        "rights_readiness": {
+          "level": "not-applicable",
+          "scope": "motionkit",
+          "evidence": "Own code; outputs inherit plate rights."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "motionkit",
+          "evidence": "Motion QA 7.4 as camera+atmosphere; no subject motion."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "selector",
+      "name": "Scene-method selector (JSON+CLI)",
+      "kind": "code",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "exists": null,
+      "provenance": "R&D consolidation; W1-W11 workflows",
+      "rights": {
+        "status": "not-applicable",
+        "notes": "Internal."
+      },
+      "quality_tier": "operational",
+      "notes": "Router, not an engine; kernel adapts via subprocess.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "selector",
+          "evidence": "Router, not an engine; kernel adapts via subprocess."
+        },
+        "preview_validation": {
+          "level": "conditional",
+          "scope": "selector",
+          "evidence": "quality_tier=operational; Router, not an engine; kernel adapts via subprocess."
+        },
+        "asset_quality": {
+          "level": "not-applicable",
+          "scope": "selector",
+          "evidence": "Router, not an engine; kernel adapts via subprocess."
+        },
+        "rendering_capacity": {
+          "level": "not-applicable",
+          "scope": "selector",
+          "evidence": "Router, not an engine; kernel adapts via subprocess."
+        },
+        "rights_readiness": {
+          "level": "not-applicable",
+          "scope": "selector",
+          "evidence": "Internal."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "selector",
+          "evidence": "Router, not an engine; kernel adapts via subprocess."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "qa-runner",
+      "name": "qa_runner.py technical QA",
+      "kind": "code",
+      "path": "${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+      "exists": null,
+      "provenance": "Shared QA tooling",
+      "rights": {
+        "status": "not-applicable",
+        "notes": "Internal; needs ffmpeg/numpy."
+      },
+      "quality_tier": "operational",
+      "notes": "Diagnostics, not quality scores.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "qa-runner",
+          "evidence": "Diagnostics, not quality scores."
+        },
+        "preview_validation": {
+          "level": "operational",
+          "scope": "qa-runner",
+          "evidence": "quality_tier=operational; Diagnostics, not quality scores."
+        },
+        "asset_quality": {
+          "level": "not-applicable",
+          "scope": "qa-runner",
+          "evidence": "Diagnostics, not quality scores."
+        },
+        "rendering_capacity": {
+          "level": "not-applicable",
+          "scope": "qa-runner",
+          "evidence": "Diagnostics, not quality scores."
+        },
+        "rights_readiness": {
+          "level": "not-applicable",
+          "scope": "qa-runner",
+          "evidence": "Internal; needs ffmpeg/numpy."
+        },
+        "production_readiness": {
+          "level": "operational",
+          "scope": "qa-runner",
+          "evidence": "Diagnostics, not quality scores."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "event-log",
+      "name": "event_log.py + production-events.jsonl",
+      "kind": "code",
+      "path": "${STUDIO_ROOT}/shared-assets/events/event_log.py",
+      "exists": null,
+      "provenance": "Shared events; log stale predates refinement",
+      "rights": {
+        "status": "not-applicable",
+        "notes": "Internal."
+      },
+      "quality_tier": "consolidation",
+      "notes": "Heartbeat leases; never fake activity.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "event-log",
+          "evidence": "Heartbeat leases; never fake activity."
+        },
+        "preview_validation": {
+          "level": "conditional",
+          "scope": "event-log",
+          "evidence": "quality_tier=consolidation; Heartbeat leases; never fake activity."
+        },
+        "asset_quality": {
+          "level": "not-applicable",
+          "scope": "event-log",
+          "evidence": "Heartbeat leases; never fake activity."
+        },
+        "rendering_capacity": {
+          "level": "not-applicable",
+          "scope": "event-log",
+          "evidence": "Heartbeat leases; never fake activity."
+        },
+        "rights_readiness": {
+          "level": "not-applicable",
+          "scope": "event-log",
+          "evidence": "Internal."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "event-log",
+          "evidence": "Heartbeat leases; never fake activity."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "thumbnail-templates",
+      "name": "Thumbnail templates A/B/C",
+      "kind": "template",
+      "path": "${STUDIO_ROOT}/shared-assets/thumbnail-templates/template-a-object-origin-fog-nets.png",
+      "exists": null,
+      "provenance": "Shared thumbnail templates",
+      "rights": {
+        "status": "conditional",
+        "notes": "Check plate provenance per template before publish."
+      },
+      "quality_tier": "operational",
+      "notes": "320px read test gate.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "operational",
+          "scope": "thumbnail-templates",
+          "evidence": "320px read test gate."
+        },
+        "preview_validation": {
+          "level": "conditional",
+          "scope": "thumbnail-templates",
+          "evidence": "quality_tier=operational; 320px read test gate."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "thumbnail-templates",
+          "evidence": "320px read test gate."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "thumbnail-templates",
+          "evidence": "320px read test gate."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "thumbnail-templates",
+          "evidence": "Check plate provenance per template before publish."
+        },
+        "production_readiness": {
+          "level": "conditional",
+          "scope": "thumbnail-templates",
+          "evidence": "320px read test gate."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "youssef-engine-v2",
+      "name": "Youssef engine-v2 articulated rig",
+      "kind": "code",
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2",
+      "exists": null,
+      "provenance": "Youssef studio engine-v2 (separate project)",
+      "rights": {
+        "status": "unverified",
+        "notes": "Hero art-rejected; MPFB2/artists route pending."
+      },
+      "quality_tier": "preview-engineering; hero-asset-fail",
+      "notes": "Rig/IK/morph engineering available at preview tier (58 joints, 24 morphs, benchmark clip); EP004 hero asset FAIL 4.7/10 scopes to asset/production only. Separate Youssef pack.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "preview",
+          "scope": "youssef-engine-v2",
+          "evidence": "Low-poly placeholder, hero FAIL 4.7/10; separate Youssef pack."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "youssef-engine-v2",
+          "evidence": "quality_tier=placeholder-only; Low-poly placeholder, hero FAIL 4.7/10; separate Youssef pack."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "youssef-engine-v2",
+          "evidence": "Low-poly placeholder, hero FAIL 4.7/10; separate Youssef pack.",
+          "exceptions": [
+            {
+              "level": "fail",
+              "scope": "EP004 Yusuf hero v3 asset",
+              "evidence": "Independent QA FAIL 4.7/10; fear morph = neutral."
+            }
+          ]
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "youssef-engine-v2",
+          "evidence": "Low-poly placeholder, hero FAIL 4.7/10; separate Youssef pack.",
+          "exceptions": [
+            {
+              "level": "blocked",
+              "scope": "native 1080p Cycles character animation on CPU",
+              "evidence": "Preview renders only on current compute."
+            }
+          ]
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "youssef-engine-v2",
+          "evidence": "Hero art-rejected; MPFB2/artists route pending."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "youssef-engine-v2",
+          "evidence": "Low-poly placeholder, hero FAIL 4.7/10; separate Youssef pack."
+        }
+      },
+      "external": true
+    },
+    {
+      "id": "mpfb2-candidate",
+      "name": "MPFB2 character route",
+      "kind": "candidate",
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/architecture/v1/engines/character-animation/mpfb2",
+      "exists": null,
+      "provenance": "Roadmap proposal; prior clone failed execution-risk check, not used",
+      "rights": {
+        "status": "conditional",
+        "notes": "GPL add-on, CC0/CC-BY asset packs per roadmap to re-verify from installed copy; per-pack licence check required."
+      },
+      "quality_tier": "proposal",
+      "notes": "Labelled missing: not installed/run. Limited proof only after security/dependency/licensing review; not permanent adoption.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "proposal",
+          "scope": "mpfb2-candidate",
+          "evidence": "Labelled missing: not installed/run."
+        },
+        "preview_validation": {
+          "level": "proposal",
+          "scope": "mpfb2-candidate",
+          "evidence": "quality_tier=proposal; Labelled missing: not installed/run."
+        },
+        "asset_quality": {
+          "level": "proposal",
+          "scope": "mpfb2-candidate",
+          "evidence": "Labelled missing: not installed/run."
+        },
+        "rendering_capacity": {
+          "level": "proposal",
+          "scope": "mpfb2-candidate",
+          "evidence": "Labelled missing: not installed/run."
+        },
+        "rights_readiness": {
+          "level": "conditional",
+          "scope": "mpfb2-candidate",
+          "evidence": "GPL add-on, CC0/CC-BY asset packs per roadmap; owner approval required to run."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "mpfb2-candidate",
+          "evidence": "Labelled missing: not installed/run."
+        }
+      },
+      "external": true
+    }
+  ],
+  "dimensional_status_version": "1.1",
+  "status_model_ref": "registries/capabilities.json#status_model",
+  "example_registry": true,
+  "path_note": "Example/sanitised registry: package-relative paths ship in this package (exists=true). ${..._ROOT} paths are external to the package: exists=null means unverified in this checkout (not drift); set the root via environment/config and set exists true/false in your live copy to enable drift detection for them. Voice IDs and credit counts scrubbed."
+}

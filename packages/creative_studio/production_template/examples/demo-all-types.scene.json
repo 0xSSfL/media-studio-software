@@ -1,0 +1,148 @@
+{
+ "audio": {
+  "music": {
+   "mode": "synth_pad"
+  },
+  "sfx": [
+   {
+    "gain_db": -20,
+    "kind": "whoosh",
+    "offset": 0,
+    "scene": "compare"
+   },
+   {
+    "gain_db": -18,
+    "kind": "pop",
+    "offset": 0.4,
+    "scene": "process"
+   }
+  ],
+  "voice_file": null
+ },
+ "channel": "MEDIA STUDIO - TEMPLATE DEMO",
+ "format": {
+  "fps": 30,
+  "height": 1280,
+  "width": 720
+ },
+ "scenes": [
+  {
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.06
+   },
+   "caption": "قالب واحد، أنواع بزاف",
+   "duration": 3,
+   "headline": "قالب المشاهد\nالمنظمة",
+   "id": "title",
+   "kicker": "تجربة",
+   "narration": "هادي تجربة ديال القالب.",
+   "sub": "كل مشهد عندو نوع وبيانات",
+   "type": "title"
+  },
+  {
+   "camera": {
+    "pan_x": 0.3,
+    "zoom_from": 1.02,
+    "zoom_to": 1.08
+   },
+   "caption": "بحث - سكريبت - مشاهد - رندر",
+   "data": {
+    "nodes": [
+     "بحث",
+     "سكريبت",
+     "مشاهد",
+     "رندر"
+    ]
+   },
+   "duration": 5,
+   "headline": "من الفكرة للفيديو",
+   "id": "process",
+   "kicker": "كيفاش",
+   "narration": "بحث، سكريبت، مشاهد، رندر.",
+   "sub": "أربع مراحل",
+   "transition": {
+    "duration": 0.4,
+    "kind": "slide"
+   },
+   "type": "process"
+  },
+  {
+   "caption": "يدوي ضد منظم",
+   "data": {
+    "cards": [
+     {
+      "lines": [
+       "ملفات متناثرة",
+       "رندر يدوي",
+       "بلا تحقق"
+      ],
+      "title": "قبل"
+     },
+     {
+      "lines": [
+       "مشاهد JSON",
+       "رندر واحد",
+       "QA تلقائي"
+      ],
+      "title": "دابا"
+     }
+    ]
+   },
+   "duration": 5,
+   "headline": "قبل / بعد",
+   "id": "compare",
+   "kicker": "مقارنة",
+   "narration": "قبل كان كلشي يدوي، دابا منظم.",
+   "sub": "",
+   "transition": {
+    "duration": 0.4,
+    "kind": "wipe"
+   },
+   "type": "comparison"
+  },
+  {
+   "caption": "كل رقم بمصدرو وتاريخو",
+   "data": {
+    "highlight": 1,
+    "lines": [
+     "رقم موثق هنا",
+     "هاد السطر هو المهم",
+     "والتاريخ مكتوب"
+    ],
+    "source": "مثال — مصدر رسمي 2016"
+   },
+   "duration": 5,
+   "headline": "الدليل قبل الرأي",
+   "id": "doc",
+   "kicker": "المصدر",
+   "narration": "كل رقم عندو مصدر وتاريخ.",
+   "sub": "",
+   "transition": {
+    "duration": 0.35,
+    "kind": "crossfade"
+   },
+   "type": "document"
+  },
+  {
+   "camera": {
+    "zoom_from": 1.08,
+    "zoom_to": 1.0
+   },
+   "caption": "بدل المحتوى، خلي المحرك",
+   "duration": 3,
+   "headline": "نظام واحد\nكيعاود يخدم",
+   "id": "end",
+   "kicker": "الخلاصة",
+   "narration": "بدل المحتوى وخلي المحرك.",
+   "sub": "بدل المحتوى، خلي المحرك",
+   "transition": {
+    "duration": 0.35,
+    "kind": "crossfade"
+   },
+   "type": "statement"
+  }
+ ],
+ "schema_version": 1,
+ "title": "Template smoke test — not an episode"
+}

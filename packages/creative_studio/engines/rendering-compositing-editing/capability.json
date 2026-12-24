@@ -1,0 +1,399 @@
+{
+  "engine": "rendering-compositing-editing",
+  "architecture": "creative-studio-v1",
+  "team": "C",
+  "date": "2026-12-23",
+  "status": "consolidation",
+  "summary": "W7 horizontal + W8 vertical assembly via bespoke B/C builders, shared production-template renderer, qa_runner, event_log, selector routing. B/C are plates compositing, zero Sculta/Bob/Blender.",
+  "owns": [
+    "shotlist-driven assembly",
+    "compositing + FFmpeg encode",
+    "captions/credits/end card",
+    "freeze+SHA QA packet",
+    "event logging"
+  ],
+  "never_owns": [
+    "generation/geography truth/motion claims/voice (sibling engines)",
+    "publishing (blocked R1-R4, no linked accounts verified)",
+    "describing B/C as 3D animation",
+    "scaling Chapters 1-8 without owner gate"
+  ],
+  "inputs": [
+    "shotlist + asset manifest + rights ledger",
+    "locked narration + segment map",
+    "plates/geography/diagram assets",
+    "selector method per row"
+  ],
+  "outputs": [
+    "frozen MP4 + SHA-256",
+    "captions.srt / render log",
+    "contact + 390px legibility sheets",
+    "independent QA packet"
+  ],
+  "interfaces": [
+    {
+      "name": "build_b_horizontal",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/build.py",
+      "kind": "bespoke-builder",
+      "invocation": "python3 build.py re-renders B v2 148.75s 1920x1080/30 (433.5s measured)",
+      "safe_check": "AST symbols only; labelled bespoke",
+      "do_not_run": "a render, not a check; episode-hardcoded"
+    },
+    {
+      "name": "build_c_vertical",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical/build_vertical_v2.py",
+      "kind": "bespoke-builder",
+      "invocation": "re-renders C v2 44.40s 1080x1920/30 full-bleed",
+      "safe_check": "AST symbols only; labelled bespoke",
+      "do_not_run": "a render; final CRF re-encode not fully scripted"
+    },
+    {
+      "name": "production_template_render",
+      "path": "${STUDIO_ROOT}/shared-assets/production-template/render.py",
+      "kind": "reusable-renderer",
+      "invocation": "python3 render.py scene.json out.mp4 [--width --height --fps]; --validate-only safe",
+      "safe_check": "subprocess --validate-only on pilot example"
+    },
+    {
+      "name": "production_template_schema",
+      "path": "${STUDIO_ROOT}/shared-assets/production-template/scene.schema.json",
+      "kind": "data",
+      "invocation": "scene contract, do not fork",
+      "safe_check": "JSON parse"
+    },
+    {
+      "name": "team5_render_proof",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/render_proof.py",
+      "kind": "bespoke-builder",
+      "invocation": "FFmpeg-native crop/xfade pattern",
+      "safe_check": "AST only",
+      "do_not_run": "module-level render code"
+    },
+    {
+      "name": "qa_runner",
+      "path": "${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+      "kind": "reusable-cli",
+      "invocation": "python3 qa_runner.py <mp4> [--baseline <mp4>] [--cuts ...] -> JSON diagnostics",
+      "safe_check": "--help only in adapter"
+    },
+    {
+      "name": "event_log",
+      "path": "${STUDIO_ROOT}/shared-assets/events/event_log.py",
+      "kind": "reusable-cli",
+      "invocation": "run --agent --job --episode --task -- <command>; emit; state; tail",
+      "safe_check": "tail -n 1 read-only; reports staleness"
+    },
+    {
+      "name": "selector",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "kind": "reusable-cli",
+      "invocation": "python3 select_method.py horizontal mini-doc | vertical short",
+      "safe_check": "subprocess read-only"
+    }
+  ],
+  "caps": [
+    "w7_horizontal: {'frame': '1920x1080/30', 'max_hold_s': 6.15, 'diagram_max_runtime_pct': 7, 'diagram_longest_beat_s': 3, 'credits_end_card_s': 4.8, 'thumbnail_legibility_px': 320}",
+    "w8_vertical: {'frame': '1080x1920/30', 'full_bleed': True, 'dashboard_panels_progress_diagram_band': False, 'legibility_px': 390}",
+    "encode: native fps, no minterpolate (OOM-rejected)",
+    "qa_cycles_max_per_gate: 3",
+    "freeze_sha_before_qa: True",
+    "serialize_expensive_renders: True"
+  ],
+  "rights_credits": {
+    "status": "FAIL publishable until R1-R4 clear (rights readiness 3.5/10)",
+    "cleared_with_credits": [
+      "Sentinel-2",
+      "Copernicus DEM/WorldDEM-30 full notice + liability",
+      "OSM ODbL",
+      "OFL/DejaVu fonts",
+      "own diagrams"
+    ],
+    "upload_labels": "YouTube AI use=Yes; Instagram Add AI label; TikTok AI-generated toggle; burned-in صور توضيحية stays",
+    "credits_block": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/credits-block.md"
+  },
+  "qa_acceptance": [
+    "freeze+SHA-256",
+    "no frozen/black/duplicate frames",
+    "-16 LUFS TP-safe",
+    "disclosure exactly once/shot, 390px",
+    "diagram budget + credits/caveat gates",
+    "plate reuse counted",
+    "independent visual + technical QA",
+    "owner eye/ear"
+  ],
+  "limitations": [
+    "B/C builders bespoke/episode-hardcoded; template integration untested",
+    "motionkit not imported by B/C",
+    "caption sync storyboard-grade",
+    "QA cannot watch/listen",
+    "event log stale since 2026-12-23T01:49Z",
+    "steady-state throughput unproven",
+    "1.5 CPU/6GiB no GPU; parallel renders contend"
+  ],
+  "failure_modes": [
+    "continuous diagram block (PowerPoint read)",
+    "dashboard vertical",
+    "duplicated disclosure / caption ghosting",
+    "asset entering after render (process failure)",
+    "builder self-pass",
+    "fake event-log activity"
+  ],
+  "cost_time": {
+    "cash": "$0; true cost unknown-not-zero",
+    "anchors": "B v2 2.91, C v2 7.9, hybrid 5.1, editorial ~8, W11 13-34 contended min render/finished-min"
+  },
+  "dependencies": [
+    "Python 3.12",
+    "Pillow 10.2 + libraqm",
+    "NumPy 1.26",
+    "FFmpeg 9.1 libx264/AAC"
+  ],
+  "selector": {
+    "workflows": [
+      "W7",
+      "W8",
+      "W11"
+    ],
+    "scene_types": [
+      "horizontal_minidoc",
+      "vertical_short"
+    ],
+    "methods": [
+      "editorial_plate",
+      "photoreal_plate",
+      "data_map",
+      "hybrid_diagram",
+      "layered_parallax_motion"
+    ]
+  },
+  "evidence_file": "evidence.json",
+  "adapter": "adapter.py --check",
+  "adapter_checks": [
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/build.py",
+      "symbols": [
+        "frame",
+        "render_chunk",
+        "make_audio",
+        "main"
+      ],
+      "note": "bespoke builder: AST only, never import/run"
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical/build_vertical_v2.py",
+      "symbols": [
+        "frame_at",
+        "build_audio",
+        "main",
+        "map_frame"
+      ],
+      "note": "bespoke builder: AST only"
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/render_proof.py",
+      "symbols": [
+        "xy"
+      ],
+      "note": "bespoke module-level renderer: AST only"
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/shared-assets/production-template/render.py",
+        "${STUDIO_ROOT}/shared-assets/production-template/examples/pilot-fog-nets.scene.json",
+        "--validate-only"
+      ],
+      "expect_contains": "VALID"
+    },
+    {
+      "type": "json_keys",
+      "path": "${STUDIO_ROOT}/shared-assets/production-template/scene.schema.json"
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+        "--help"
+      ],
+      "expect_contains": "usage: qa_runner.py"
+    },
+    {
+      "type": "event_log_tail",
+      "path": "${STUDIO_ROOT}/shared-assets/events/event_log.py"
+    },
+    {
+      "type": "csv_header",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/shotlist.csv",
+      "columns": [
+        "shot",
+        "in_s",
+        "out_s",
+        "asset",
+        "method",
+        "disclosure"
+      ]
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+        "horizontal",
+        "mini-doc"
+      ],
+      "expect_contains": "horizontal_minidoc"
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+        "vertical",
+        "short"
+      ],
+      "expect_contains": "vertical_short"
+    }
+  ],
+  "global_rules": [
+    "Non-destructive: existing code/data stay in place; this folder only describes and checks them.",
+    "No moves, spending, installs, untrusted execution, generation, network fetch or heavy/full renders in adapter checks.",
+    "Generated imagery is illustration/reconstruction, never authentic; disclosure is a duty, not a licence.",
+    "Documentary and Youssef Kay3awed are separate tracks; identities, voices and anchors never cross.",
+    "Rights R1-R4 gate publishable in parallel; PASS internal != publishable != permission to scale.",
+    "Independent QA != builder; scores are diagnostics, never artistic approval; owner eye/ear final."
+  ],
+  "id": "rendering-compositing-editing",
+  "folder": "rendering-compositing-editing",
+  "name": "Rendering, compositing & editing/assembly",
+  "kind": "engine",
+  "status_detail": "consolidation_PASS-internal_FAIL-publishable",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/build.py",
+      "exists": null,
+      "role": "build_b_horizontal",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical/build_vertical_v2.py",
+      "exists": null,
+      "role": "build_c_vertical",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "production_template/render.py",
+      "exists": true,
+      "role": "production_template_render",
+      "reuse": "consolidation"
+    },
+    {
+      "path": "production_template/scene.schema.json",
+      "exists": true,
+      "role": "production_template_schema",
+      "reuse": "consolidation"
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/render_proof.py",
+      "exists": null,
+      "role": "team5_render_proof",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+      "exists": null,
+      "role": "qa_runner",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/shared-assets/events/event_log.py",
+      "exists": null,
+      "role": "event_log",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "exists": null,
+      "role": "selector",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "shotlist + asset manifest + rights ledger",
+      "locked narration + segment map",
+      "plates/geography/diagram assets",
+      "selector method per row"
+    ],
+    "outputs": [
+      "frozen MP4 + SHA-256",
+      "captions.srt / render log",
+      "contact + 390px legibility sheets",
+      "independent QA packet"
+    ]
+  },
+  "rights": {
+    "status": "conditional",
+    "notes": "Output publishability inherits worst asset rights status."
+  },
+  "qa": [
+    "freeze+SHA-256",
+    "no frozen/black/duplicate frames",
+    "-16 LUFS TP-safe",
+    "disclosure exactly once/shot, 390px",
+    "diagram budget + credits/caveat gates",
+    "plate reuse counted",
+    "independent visual + technical QA",
+    "owner eye/ear"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "consolidation",
+      "scope": "W7/W8 assembly, shared template, thumbnails pieces",
+      "evidence": "B/C bespoke builders proven; shared production-template integration untested."
+    },
+    "preview_validation": {
+      "level": "preview",
+      "scope": "assembled documentary proofs",
+      "evidence": "B v2 7.9 / C v2 8.0 internal QA; historical evidence, not universal target."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "inherits worst input asset/rights quality",
+      "evidence": "Native-vs-upscale must be labelled; freeze+SHA before QA."
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "1080p plate/hybrid assembly; preview genuine-3D",
+      "evidence": "1920x1080/30 and 1080x1920/30 documentary assembly proven bespoke; serialize heavy renders.",
+      "exceptions": [
+        {
+          "level": "blocked",
+          "scope": "native 1080p Cycles genuine-3D animation on CPU",
+          "evidence": "Compute limit scopes that render route, not editing/assembly."
+        }
+      ]
+    },
+    "rights_readiness": {
+      "level": "conditional",
+      "scope": "output publishability inherits inputs",
+      "evidence": "Worst asset rights status governs publishable claim."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "internal assembly/editing",
+      "evidence": "Shared-template production and publishable output not yet proven/cleared."
+    }
+  },
+  "registry_id": "rendering-compositing-editing"
+}

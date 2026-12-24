@@ -1,0 +1,319 @@
+{
+  "engine": "geometry-assets",
+  "version": "v1",
+  "date": "2026-12-23",
+  "status": "consolidation",
+  "capability": "Watertight hard-surface/architecture/mechanical geometry + GLB handoff (Sculta), fast scene/character geometry (Bob), procedural Blender assets. Organic/terrain/face weak.",
+  "implementations": [
+    {
+      "name": "sculta-eval-glb",
+      "paths": [
+        "${STUDIO_ROOT}/experiments/sculta/repo/target/release/sculta",
+        "${STUDIO_ROOT}/experiments/sculta/scripts2/watch.sculta",
+        "${STUDIO_ROOT}/experiments/sculta/models2/sculta-watch.glb"
+      ],
+      "command": "${STUDIO_ROOT}/experiments/sculta/repo/target/release/sculta eval --strict --critique --scene <script.sculta>  # GPL-3.0 subprocess only; exact flags per REPORT-SCULTA.md, verify --help before use",
+      "inputs": [
+        ".sculta script"
+      ],
+      "outputs": [
+        "GLB",
+        "quad PNG preview",
+        "SVG blueprint",
+        "lint/critique"
+      ],
+      "licence": "GPL-3.0-or-later, subprocess only, never vendor/link; pin 9a2e4cae v0.4.8-dev"
+    },
+    {
+      "name": "sculta-to-blender",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+        "${STUDIO_ROOT}/experiments/sculta/blender/import_sculta.py",
+        "${STUDIO_ROOT}/experiments/sculta/previews2/blender-from-sculta-watch.png"
+      ],
+      "command": "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender -b --python ${STUDIO_ROOT}/experiments/sculta/blender/import_sculta.py  # HEAVY Cycles render, do not run without gate",
+      "inputs": [
+        "models2/sculta-{{watch,arch,fog}}.glb"
+      ],
+      "outputs": [
+        "Blender Cycles still"
+      ],
+      "licence": "Blender GPL; own script"
+    },
+    {
+      "name": "bob-geometry-glb",
+      "paths": [
+        "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+        "${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe",
+        "${STUDIO_ROOT}/experiments/bob/models/cinematic10.glb",
+        "${STUDIO_ROOT}/experiments/bob/blender_import.py"
+      ],
+      "command": "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64 eval -q --json scripts/<name>.pipe  # frame-0 geometry eval; GLB export per REPORT-BOB-EXECUTED.md",
+      "inputs": [
+        ".pipe script"
+      ],
+      "outputs": [
+        "GLB (no UVs, one material/part)",
+        "preview PNG"
+      ],
+      "licence": "MIT per report (licence text not recoverable); v1.1.1 pinned, sha256 in report"
+    },
+    {
+      "name": "blender-procedural-asset",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/build_watch.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/build_orange.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/03-mountain-direct/build_mountain.py"
+      ],
+      "command": "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender -b --python <build_*.py>  # HEAVY, serialise, preview ladder first",
+      "inputs": [
+        "own bpy script, zero external assets"
+      ],
+      "outputs": [
+        ".blend/GLB/still"
+      ],
+      "licence": "Own code; Blender 4.2.8 LTS portable"
+    },
+    {
+      "name": "yusuf-rig-asset",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/team-a-character/yusuf_v3.glb",
+        "${YOUSSEF_ROOT}/studio/engine-v2/team-a-character/scripts/build_yusuf_v3.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/yusuf_animation_v2.glb",
+        "${YOUSSEF_ROOT}/studio/engine-v2/environment-v2/forest-v2.glb"
+      ],
+      "command": "# asset in place; rebuild only via team-a-character scripts after hero-gate route decision (MPFB2 candidate only, do not run)",
+      "inputs": [
+        "approved Yusuf design B spec"
+      ],
+      "outputs": [
+        "rigged GLB/.blend"
+      ],
+      "licence": "Own code; check team-a-character/license + environment-v2/LICENSES.md per asset"
+    }
+  ],
+  "caps_limitations": [
+    "Sculta: 4096 statements/eval, 200k faces/part, patterns 256 copies (per skill doc in report); no animation/rigging; basic PBR only",
+    "Bob GLB: no UVs; young API churn",
+    "Blender Cycles CPU only; Eevee libEGL broken; 1080p animation not a route",
+    "Organic/terrain/foliage/face hero quality FAIL across routes"
+  ],
+  "qa_acceptance": [
+    "Strict watertight WT=ok NM=0 B=0 + lint clean (Sculta)",
+    "GLB import check: scale/materials/normals in Blender before lookdev",
+    "Independent QA vs approved reference; builder scores distrusted; hero gate >=7/category mean>=8 zero hard fails (Yusuf)"
+  ],
+  "interface_contract": {
+    "check": "python3 adapter.py --check  (exit 0 = all in-place paths exist; executes nothing)",
+    "show": "python3 adapter.py --show <implementation>  (prints verified command; heavy renders gated, serialised, owner/QA approval first)",
+    "evidence": "evidence.json (ffprobe/stat verified 2026-12-23)",
+    "non_destructive": "Adapters/registries point to proven code in place; no moves, no broken paths, no installs, no spending."
+  },
+  "honesty": "Preview tier unless stated; no professional/publishable claim. Scores are diagnostics, never artistic approval. QA cannot watch/listen; owner eye/ear gates.",
+  "id": "geometry-assets",
+  "folder": "geometry-assets",
+  "name": "Geometry & assets (Sculta / Bob models / GLB)",
+  "kind": "engine",
+  "status_detail": "operational-preview",
+  "summary": "Watertight hard-surface/architecture/mechanical geometry + GLB handoff (Sculta), fast scene/character geometry (Bob), procedural Blender assets. Organic/terrain/face weak.",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/sculta/repo/target/release/sculta",
+      "exists": null,
+      "role": "sculta-eval-glb",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/sculta/scripts2/watch.sculta",
+      "exists": null,
+      "role": "sculta-eval-glb",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/sculta/models2/sculta-watch.glb",
+      "exists": null,
+      "role": "sculta-eval-glb",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+      "exists": null,
+      "role": "sculta-to-blender",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/sculta/blender/import_sculta.py",
+      "exists": null,
+      "role": "sculta-to-blender",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/sculta/previews2/blender-from-sculta-watch.png",
+      "exists": null,
+      "role": "sculta-to-blender",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+      "exists": null,
+      "role": "bob-geometry-glb",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe",
+      "exists": null,
+      "role": "bob-geometry-glb",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/models/cinematic10.glb",
+      "exists": null,
+      "role": "bob-geometry-glb",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/blender_import.py",
+      "exists": null,
+      "role": "bob-geometry-glb",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+      "exists": null,
+      "role": "blender-procedural-asset",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/build_watch.py",
+      "exists": null,
+      "role": "blender-procedural-asset",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/build_orange.py",
+      "exists": null,
+      "role": "blender-procedural-asset",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/03-mountain-direct/build_mountain.py",
+      "exists": null,
+      "role": "blender-procedural-asset",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/team-a-character/yusuf_v3.glb",
+      "exists": null,
+      "role": "yusuf-rig-asset",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/team-a-character/scripts/build_yusuf_v3.py",
+      "exists": null,
+      "role": "yusuf-rig-asset",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/yusuf_animation_v2.glb",
+      "exists": null,
+      "role": "yusuf-rig-asset",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/environment-v2/forest-v2.glb",
+      "exists": null,
+      "role": "yusuf-rig-asset",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "scene contract: subject, dimensions, materials hint"
+    ],
+    "outputs": [
+      "GLB mesh + previews + lint report"
+    ]
+  },
+  "caps": [
+    "Sculta: 4096 statements/eval, 200k faces/part, patterns 256 copies (per skill doc in report); no animation/rigging; basic PBR only",
+    "Bob GLB: no UVs; young API churn",
+    "Blender Cycles CPU only; Eevee libEGL broken; 1080p animation not a route",
+    "Organic/terrain/foliage/face hero quality FAIL across routes"
+  ],
+  "rights": {
+    "status": "conditional",
+    "notes": "Sculta GPL-3.0 subprocess-only rule; Bob MIT per report, licence file to re-verify; generated model provenance per asset record."
+  },
+  "qa": [
+    "Strict watertight WT=ok NM=0 B=0 + lint clean (Sculta)",
+    "GLB import check: scale/materials/normals in Blender before lookdev",
+    "Independent QA vs approved reference; builder scores distrusted; hero gate >=7/category mean>=8 zero hard fails (Yusuf)"
+  ],
+  "failure_modes": [
+    "organic forms read as blobs",
+    "GPL code imported instead of subprocess (forbidden)"
+  ],
+  "dependencies": [
+    "materials-lighting-environments",
+    "rendering-compositing-editing"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "consolidation",
+      "scope": "Sculta hard-surface/architecture geometry + Bob GLB pieces",
+      "evidence": "Sculta watertight geometry/GLB and Bob models proven; not yet one unified asset system."
+    },
+    "preview_validation": {
+      "level": "preview",
+      "scope": "hard-surface/architecture previews",
+      "evidence": "Sculta watch GLB proven; preview contact-sheet QA route exists."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "hard-surface/architecture/gears strong",
+      "evidence": "Organic/terrain weak; Bob GLB has no UVs.",
+      "exceptions": [
+        {
+          "level": "fail",
+          "scope": "organic/liquid/face hero assets",
+          "evidence": "Organic forms read as blobs; known ceiling, not a geometry-engine failure."
+        }
+      ]
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "GLB handoff to Blender/Bob",
+      "evidence": "Sculta has no animation; rendering depends on materials/rendering engines."
+    },
+    "rights_readiness": {
+      "level": "conditional",
+      "scope": "tool/output use",
+      "evidence": "Sculta GPL-3.0 subprocess-only; Bob MIT per report, licence file to re-verify."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "hard-surface/architecture shots within caps",
+      "evidence": "Usable for scoped shots; organic hero assets are not production-ready."
+    }
+  },
+  "registry_id": "geometry-assets"
+}

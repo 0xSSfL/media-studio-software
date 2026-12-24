@@ -1,0 +1,301 @@
+{
+  "engine": "materials-lighting-environments",
+  "version": "v1",
+  "date": "2026-12-23",
+  "status": "consolidation",
+  "capability": "Blender Cycles PBR/lighting superior final where proven (watch/orange); Bob stylised lookdev; Sculta basic PBR factors only. Organic/liquid/foam/fur/face ceiling proven: atay A_v8 FAIL 6.7 stopped no v9, Nilo/water owner-rejected, hero FAIL 4.7.",
+  "implementations": [
+    {
+      "name": "blender-lookdev-watch-orange",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/build_watch.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/build_orange.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/REPORT-CAPABILITY-BENCHMARK.md"
+      ],
+      "command": "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender -b --python <build_*.py>  # HEAVY; preview ladder + 100% crops first",
+      "inputs": [
+        "procedural shader/geometry script"
+      ],
+      "outputs": [
+        "720p hero still"
+      ],
+      "licence": "Own code, zero external assets in benchmark"
+    },
+    {
+      "name": "yusuf-materials-lighting",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/materials/blender_materials.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/materials/materials.json",
+        "${YOUSSEF_ROOT}/studio/engine-v2/materials/LICENSES.md",
+        "${YOUSSEF_ROOT}/studio/engine-v2/lighting/blender_lighting.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/lighting/lighting_rig.json",
+        "${YOUSSEF_ROOT}/studio/engine-v2/environment-v2/build_forest.py"
+      ],
+      "command": "# import modules from Blender bpy scripts; validate.py in materials/ for manifest check",
+      "inputs": [
+        "materials.json / lighting_rig.json"
+      ],
+      "outputs": [
+        "material/light rig in scene"
+      ],
+      "licence": "See materials/LICENSES.md + environment-v2/LICENSES.md (CC0 assets)"
+    },
+    {
+      "name": "bob-lookdev",
+      "paths": [
+        "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+        "${STUDIO_ROOT}/experiments/bob/scripts/arch2.pipe",
+        "${STUDIO_ROOT}/experiments/bob/renders/arch2-final720.png",
+        "${STUDIO_ROOT}/experiments/bob/tea_blender.py"
+      ],
+      "command": "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64 eval -q --spp 32 --size 1280x720 --render renders/<name>.png scripts/<name>.pipe  # denoise+AgX finals per report; HEAVY-ish",
+      "inputs": [
+        ".pipe scene"
+      ],
+      "outputs": [
+        "720p stylised still"
+      ],
+      "licence": "MIT per report"
+    },
+    {
+      "name": "atay-material-gate-stopped",
+      "paths": [
+        "${STUDIO_ROOT}/experiments/mini-doc-atay/production/gate1/atay_gate1_v8.py",
+        "${STUDIO_ROOT}/experiments/mini-doc-atay/production/gate1/stills/A_v8_960.png",
+        "${STUDIO_ROOT}/experiments/mini-doc-atay/fixed-pour/high-pour-fixed-5s.mp4"
+      ],
+      "command": "# STOPPED: A_v8 QA FAIL ~6.7, no v9/motion/full render without materially different approach + owner approval. Fixed-pour source script missing.",
+      "inputs": [
+        "-"
+      ],
+      "outputs": [
+        "evidence only"
+      ],
+      "licence": "Own code"
+    }
+  ],
+  "caps_limitations": [
+    "Cycles CPU only, Eevee libEGL broken (llvmpipe ~12-40x slower, not a preview path)",
+    "Sculta colours render paler under AgX: author darker/more saturated; duplicate material names on GLB import",
+    "Bob: one material/part, no UVs, glass droplet tint defect",
+    "Foam/tea translucency/stream/fur/foliage/face fail hero bar procedurally; plate look beats procedural environment stills"
+  ],
+  "qa_acceptance": [
+    "100% crops + contact sheet; material read at thumbnail and full size",
+    "Independent QA still gate before animation; owner eye final",
+    "Rights ledger per texture/HDRI/asset before render"
+  ],
+  "interface_contract": {
+    "check": "python3 adapter.py --check  (exit 0 = all in-place paths exist; executes nothing)",
+    "show": "python3 adapter.py --show <implementation>  (prints verified command; heavy renders gated, serialised, owner/QA approval first)",
+    "evidence": "evidence.json (ffprobe/stat verified 2026-12-23)",
+    "non_destructive": "Adapters/registries point to proven code in place; no moves, no broken paths, no installs, no spending."
+  },
+  "honesty": "Preview tier unless stated; no professional/publishable claim. Scores are diagnostics, never artistic approval. QA cannot watch/listen; owner eye/ear gates.",
+  "id": "materials-lighting-environments",
+  "folder": "materials-lighting-environments",
+  "name": "Materials, lighting & environments (Blender Cycles CPU)",
+  "kind": "engine",
+  "status_detail": "operational-preview / organic FAIL",
+  "summary": "Blender Cycles PBR/lighting superior final where proven (watch/orange); Bob stylised lookdev; Sculta basic PBR factors only. Organic/liquid/foam/fur/face ceiling proven: atay A_v8 FAIL 6.7 stopped no v9, Nilo/water owner-rejected, hero FAIL 4.7.",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+      "exists": null,
+      "role": "blender-lookdev-watch-orange",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/build_watch.py",
+      "exists": null,
+      "role": "blender-lookdev-watch-orange",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/build_orange.py",
+      "exists": null,
+      "role": "blender-lookdev-watch-orange",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/REPORT-CAPABILITY-BENCHMARK.md",
+      "exists": null,
+      "role": "blender-lookdev-watch-orange",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/materials/blender_materials.py",
+      "exists": null,
+      "role": "yusuf-materials-lighting",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/materials/materials.json",
+      "exists": null,
+      "role": "yusuf-materials-lighting",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/materials/LICENSES.md",
+      "exists": null,
+      "role": "yusuf-materials-lighting",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/lighting/blender_lighting.py",
+      "exists": null,
+      "role": "yusuf-materials-lighting",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/lighting/lighting_rig.json",
+      "exists": null,
+      "role": "yusuf-materials-lighting",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/environment-v2/build_forest.py",
+      "exists": null,
+      "role": "yusuf-materials-lighting",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+      "exists": null,
+      "role": "bob-lookdev",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/scripts/arch2.pipe",
+      "exists": null,
+      "role": "bob-lookdev",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/renders/arch2-final720.png",
+      "exists": null,
+      "role": "bob-lookdev",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/tea_blender.py",
+      "exists": null,
+      "role": "bob-lookdev",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/mini-doc-atay/production/gate1/atay_gate1_v8.py",
+      "exists": null,
+      "role": "atay-material-gate-stopped",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/mini-doc-atay/production/gate1/stills/A_v8_960.png",
+      "exists": null,
+      "role": "atay-material-gate-stopped",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/mini-doc-atay/fixed-pour/high-pour-fixed-5s.mp4",
+      "exists": null,
+      "role": "atay-material-gate-stopped",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "GLB/.blend scene, material/lighting spec, hero frame target"
+    ],
+    "outputs": [
+      "hero still or short final + render log"
+    ]
+  },
+  "caps": [
+    "Cycles CPU only, Eevee libEGL broken (llvmpipe ~12-40x slower, not a preview path)",
+    "Sculta colours render paler under AgX: author darker/more saturated; duplicate material names on GLB import",
+    "Bob: one material/part, no UVs, glass droplet tint defect",
+    "Foam/tea translucency/stream/fur/foliage/face fail hero bar procedurally; plate look beats procedural environment stills"
+  ],
+  "rights": {
+    "status": "conditional",
+    "notes": "CC0 PBR/HDRI where used; per-asset licence capture mandatory for marketplace assets."
+  },
+  "qa": [
+    "100% crops + contact sheet; material read at thumbnail and full size",
+    "Independent QA still gate before animation; owner eye final",
+    "Rights ledger per texture/HDRI/asset before render"
+  ],
+  "failure_modes": [
+    "procedural CGI liquid/foam (closed route)",
+    "render-time blowup contending parallel jobs"
+  ],
+  "dependencies": [
+    "geometry-assets",
+    "rendering-compositing-editing"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "consolidation",
+      "scope": "Blender Cycles materials/lighting pieces",
+      "evidence": "Watch/orange benchmarks proven; not a general organic/liquid solution."
+    },
+    "preview_validation": {
+      "level": "preview",
+      "scope": "hero stills/preview finals",
+      "evidence": "Watch PASS cinematic preview; orange owner PASS preview."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "hard-surface/product materials",
+      "evidence": "CC0 PBR/HDRI where captured; per-asset licence capture mandatory.",
+      "exceptions": [
+        {
+          "level": "fail",
+          "scope": "procedural CGI liquid/foam/atay/Nilo/water hero assets",
+          "evidence": "Atay A_v8 6.7 FAIL stopped, no v9; Nilo/water rejected. Scoped asset/route failure."
+        }
+      ]
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "hero stills/short finals on CPU Cycles",
+      "evidence": "Eevee broken; serialize heavy renders.",
+      "exceptions": [
+        {
+          "level": "blocked",
+          "scope": "full 1080p Cycles animation on CPU",
+          "evidence": "Not a production route on current compute."
+        }
+      ]
+    },
+    "rights_readiness": {
+      "level": "conditional",
+      "scope": "materials/HDRI/marketplace assets",
+      "evidence": "Per-asset licence capture required before commercial reuse."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "hero stills/short finals only",
+      "evidence": "Full-length 1080p animated finals are not production-ready."
+    }
+  },
+  "registry_id": "materials-lighting-environments"
+}

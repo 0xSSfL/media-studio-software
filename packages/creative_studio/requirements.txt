@@ -1,0 +1,10 @@
+# creative_studio core (kernel, contracts, registries, tests,
+# production_template --validate-only) is Python 3.10+ stdlib only:
+# nothing to install.
+#
+# Optional, only for production_template rendering / qa contact sheet.
+# Pinned to the version verified on the extraction machine (2026-12-24).
+# Arabic RTL shaping additionally needs a Pillow build with libraqm.
+Pillow==10.2.0
+#
+# External binary (not pip): ffmpeg + ffprobe on PATH for rendering/QA.

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "id": "EXAMPLE-YUSUF-001",
+  "title": "EXAMPLE ONLY — Youssef what-if shape (not a production; EP004 hero asset FAIL, engineering/preview available, production not-ready)",
+  "format_pack": "youssef",
+  "status": "example",
+  "is_example": true,
+  "owner_gates": [
+    "hero frame verdict",
+    "movement/style verdict",
+    "publish approval"
+  ],
+  "rights_summary": {
+    "status": "unverified",
+    "notes": "Character route + voice terms to ledger before monetisation."
+  },
+  "scenes": [
+    {
+      "id": "S01-hero",
+      "purpose": "Yusuf design B in-scene, wide framing, one short line",
+      "capability": "character-3d-animation",
+      "duration_s": 4,
+      "rights": {
+        "status": "unverified"
+      },
+      "status_dimensions": {
+        "preview_validation": {
+          "level": "preview",
+          "scope": "this scene proof only",
+          "evidence": "Example shape; no production claim."
+        }
+      }
+    },
+    {
+      "id": "S02-voice",
+      "purpose": "Helio narration line, sentence-complete",
+      "capability": "audio-darija-music",
+      "duration_s": 4,
+      "rights": {
+        "status": "conditional"
+      }
+    }
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "preview",
+      "scope": "rigging/acting proof work",
+      "evidence": "Taziri/Bob/Yusuf rigs available at preview tier."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "Yusuf hero asset",
+      "evidence": "Professional hero asset not proven.",
+      "exceptions": [
+        {
+          "level": "fail",
+          "scope": "EP004 hero v3",
+          "evidence": "QA FAIL 4.7/10."
+        }
+      ]
+    },
+    "production_readiness": {
+      "level": "not-ready",
+      "scope": "episode scaling",
+      "evidence": "Hero gate + owner verdict pending."
+    }
+  }
+}

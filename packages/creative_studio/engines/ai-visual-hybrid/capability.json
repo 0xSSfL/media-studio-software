@@ -1,0 +1,416 @@
+{
+  "engine": "ai-visual-hybrid",
+  "architecture": "creative-studio-v1",
+  "team": "C",
+  "date": "2026-12-23",
+  "status": "consolidation",
+  "summary": "Photoreal (W1) + editorial (W2) anchor-first plates, reference conditioning, hybrid plate+diagram (W3). Native AI video region-blocked 403; plate rights R1 blocked.",
+  "owns": [
+    "generated still plates",
+    "anchor/variant method P1-P11",
+    "per-plate fact gate",
+    "hybrid layer stack with motion-design-science"
+  ],
+  "never_owns": [
+    "authenticity/evidence claims",
+    "subject/liquid/human motion",
+    "manual Flow/Veo/Kling queues",
+    "Yusuf anchor/identity in documentary",
+    "recurring presenter (owner decision)"
+  ],
+  "inputs": [
+    "shotlist rows",
+    "fact ledger",
+    "reference board",
+    "approved anchor + exact prompt"
+  ],
+  "outputs": [
+    "native plates + labelled exports",
+    "prompts file + sidecars",
+    "contact sheet with disclosure chips",
+    "QA sheet with blank verdicts"
+  ],
+  "interfaces": [
+    {
+      "name": "prompt_templates",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/prompt-templates.md",
+      "kind": "reusable-method",
+      "invocation": "P1-P11 templates",
+      "safe_check": "existence"
+    },
+    {
+      "name": "workflows",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/WORKFLOWS.md",
+      "kind": "reusable-method",
+      "invocation": "W1/W2/W3/W6/W9/W10",
+      "safe_check": "existence"
+    },
+    {
+      "name": "selector",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "kind": "reusable-cli",
+      "invocation": "python3 select_method.py atay liquid foam | --json khettara cross-section | --list",
+      "safe_check": "subprocess read-only"
+    },
+    {
+      "name": "selector_json",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/scene_selector.json",
+      "kind": "data",
+      "invocation": "methods/scene_types source of truth",
+      "safe_check": "JSON parse + method keys"
+    },
+    {
+      "name": "team1_photoreal",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team1-photoreal-image",
+      "kind": "plate-library",
+      "invocation": "native 1920x1080 WebP + prompts-and-settings.md + sidecars",
+      "safe_check": "existence + sidecar JSON parse"
+    },
+    {
+      "name": "team5_editorial_render_proof",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/render_proof.py",
+      "kind": "bespoke-builder",
+      "invocation": "FFmpeg crop/xfade proof pattern",
+      "safe_check": "AST only",
+      "do_not_run": "module-level render code, no main guard"
+    },
+    {
+      "name": "team4_hybrid_render",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render.py",
+      "kind": "bespoke-builder",
+      "invocation": "W3 layer stack proof 960x540",
+      "safe_check": "AST only",
+      "do_not_run": "renders on run"
+    },
+    {
+      "name": "team4_hybrid_render2",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render2_expansion.py",
+      "kind": "bespoke-builder",
+      "invocation": "W3 1920x1080 sequence, upscale segments labelled",
+      "safe_check": "AST only",
+      "do_not_run": "imports render; renders on run"
+    },
+    {
+      "name": "native_video_requests",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team2-image-video/NATIVE-VIDEO-REQUESTS.md",
+      "kind": "evidence",
+      "invocation": "403 video_not_available, no MP4",
+      "safe_check": "existence"
+    }
+  ],
+  "caps": [
+    "anchor_gate_before_variants: True",
+    "fixed_anchor_never_chained: True",
+    "disclosure: صور توضيحية every illustrated shot, exactly once, 390px-legible",
+    "recurrence: conditional stills only, face 6.5 / wardrobe 8.5, medium/wide, no close-up identity or movement",
+    "layered_liquid_max_s: 5",
+    "diagram_budget_max_runtime_pct: 7",
+    "diagram_longest_beat_s: 3",
+    "plate_min_width_px: 1920",
+    "native_vs_upscale_labelled: True",
+    "reuse_counted_per_plate: True"
+  ],
+  "rights_credits": {
+    "status": "R1 BLOCKED unverified",
+    "detail": "Muse-app plate commercial rights/credits/quota/model/seed unverified; sidecars tool+dimensions only; internal R&D only until owner terms evidence or approved regeneration/CC replacement; API rights never retroactive",
+    "rights_ledger": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/rights-ledger.csv",
+    "credits_block": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/credits-block.md"
+  },
+  "qa_acceptance": [
+    "G-anchor QA before variants",
+    "segmented-net/mechanism fact gate per plate",
+    "Moroccan authenticity, hands, pseudo-calligraphy",
+    "disclosure exactly once, 390px",
+    "reuse count flagged",
+    "independent QA (editorial 7.9 / photoreal 7.8 / hybrid 6.3 diagnostics)",
+    "owner eye"
+  ],
+  "limitations": [
+    "consistency/pattern drift, anchor-flaw propagation",
+    "invented mechanism/cartography in plates",
+    "slideshow feel >4-5s/shot",
+    "hybrid cannot fix weak plate",
+    "B/C v2 zero Sculta/Bob/Blender; scores measure plate assembly"
+  ],
+  "failure_modes": [
+    "continuous-wall fog net as factual beat",
+    "generic village captioned as real site",
+    "chained references drifting identity",
+    "parallax sold as human/liquid motion",
+    "retrying region-blocked native video via queues"
+  ],
+  "cost_time": {
+    "cash": "$0 additional, credits unknown-not-zero",
+    "anchors": "generation ~8-15s/still; editorial ~8 min render/finished-min + 1-2 min/still; hybrid 5.1 min/finished-min"
+  },
+  "dependencies": [
+    "Muse media.image_gen (external, approval-gated; never in checks)",
+    "Pillow + libraqm",
+    "FFmpeg 9.1"
+  ],
+  "selector": {
+    "workflows": [
+      "W1",
+      "W2",
+      "W3",
+      "W6",
+      "W9",
+      "W10"
+    ],
+    "scene_types": [
+      "liquid_material_hero",
+      "historical_architecture",
+      "everyday_characters",
+      "recurring_character_stills",
+      "environment_establishing",
+      "character_movement_action"
+    ],
+    "methods": [
+      "photoreal_plate",
+      "editorial_plate",
+      "hybrid_diagram",
+      "recurring_stills_character",
+      "layered_liquid_motion"
+    ]
+  },
+  "evidence_file": "evidence.json",
+  "adapter": "adapter.py --check",
+  "adapter_checks": [
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/prompt-templates.md"
+    },
+    {
+      "type": "json_keys",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/scene_selector.json",
+      "keys": [
+        "methods",
+        "scene_types",
+        "global_rules"
+      ]
+    },
+    {
+      "type": "selector_methods",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/scene_selector.json",
+      "methods": [
+        "photoreal_plate",
+        "editorial_plate",
+        "hybrid_diagram",
+        "recurring_stills_character",
+        "layered_liquid_motion"
+      ]
+    },
+    {
+      "type": "json_keys",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team1-photoreal-image/01-atay-hero.sidecar.json",
+      "keys": [
+        "tool",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/render_proof.py",
+      "symbols": [
+        "xy"
+      ],
+      "note": "bespoke module-level renderer: AST only, never import/run"
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render.py",
+      "symbols": [
+        "seg_atay",
+        "seg_fog",
+        "frame",
+        "disclosure"
+      ],
+      "note": "bespoke builder: AST only"
+    },
+    {
+      "type": "ast_symbols",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render2_expansion.py",
+      "symbols": [
+        "seg_map",
+        "seg_khet",
+        "frame"
+      ],
+      "note": "bespoke builder: AST only"
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team2-image-video/NATIVE-VIDEO-REQUESTS.md"
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+        "atay",
+        "liquid",
+        "foam"
+      ],
+      "expect_contains": "liquid_material_hero"
+    }
+  ],
+  "global_rules": [
+    "Non-destructive: existing code/data stay in place; this folder only describes and checks them.",
+    "No moves, spending, installs, untrusted execution, generation, network fetch or heavy/full renders in adapter checks.",
+    "Generated imagery is illustration/reconstruction, never authentic; disclosure is a duty, not a licence.",
+    "Documentary and Youssef Kay3awed are separate tracks; identities, voices and anchors never cross.",
+    "Rights R1-R4 gate publishable in parallel; PASS internal != publishable != permission to scale.",
+    "Independent QA != builder; scores are diagnostics, never artistic approval; owner eye/ear final."
+  ],
+  "id": "ai-imagery-video-hybrid",
+  "folder": "ai-visual-hybrid",
+  "name": "AI imagery / video / hybrid plates",
+  "kind": "engine",
+  "status_detail": "operational-stills_conditional-recurrence-liquid_blocked-native-video-and-R1",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/prompt-templates.md",
+      "exists": null,
+      "role": "prompt_templates",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/WORKFLOWS.md",
+      "exists": null,
+      "role": "workflows",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/select_method.py",
+      "exists": null,
+      "role": "selector",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/consolidation/scene_selector.json",
+      "exists": null,
+      "role": "selector_json",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team1-photoreal-image",
+      "exists": null,
+      "role": "team1_photoreal",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/render_proof.py",
+      "exists": null,
+      "role": "team5_editorial_render_proof",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render.py",
+      "exists": null,
+      "role": "team4_hybrid_render",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render2_expansion.py",
+      "exists": null,
+      "role": "team4_hybrid_render2",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team2-image-video/NATIVE-VIDEO-REQUESTS.md",
+      "exists": null,
+      "role": "native_video_requests",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "shotlist rows",
+      "fact ledger",
+      "reference board",
+      "approved anchor + exact prompt"
+    ],
+    "outputs": [
+      "native plates + labelled exports",
+      "prompts file + sidecars",
+      "contact sheet with disclosure chips",
+      "QA sheet with blank verdicts"
+    ]
+  },
+  "rights": {
+    "status": "unverified",
+    "notes": "P0: Muse plate model/seed/credits/commercial terms unverified; re-promptable not reproducible. Internal use only until R1 clears."
+  },
+  "qa": [
+    "G-anchor QA before variants",
+    "segmented-net/mechanism fact gate per plate",
+    "Moroccan authenticity, hands, pseudo-calligraphy",
+    "disclosure exactly once, 390px",
+    "reuse count flagged",
+    "independent QA (editorial 7.9 / photoreal 7.8 / hybrid 6.3 diagnostics)",
+    "owner eye"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "conditional",
+      "scope": "anchor-first editorial/photoreal plates + hybrid diagrams",
+      "evidence": "Editorial 7.9 and photoreal 7.8 plate routes operational-conditional.",
+      "exceptions": [
+        {
+          "level": "blocked",
+          "scope": "native AI video generation sub-route",
+          "evidence": "403 region-blocked, no MP4; retry closed while blocked. Plates/hybrid remain available."
+        }
+      ]
+    },
+    "preview_validation": {
+      "level": "preview",
+      "scope": "plate/hybrid proofs",
+      "evidence": "Editorial/photoreal stills and hybrid explainer 6.3; recurring face 6.5 close-brother."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "illustration plates, never evidence",
+      "evidence": "Anchor QA before variants; fixed anchor, never chained; medium/wide recurring-face stills only."
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "stills/hybrid compositing",
+      "evidence": "No native subject-motion generation available via this engine.",
+      "exceptions": [
+        {
+          "level": "blocked",
+          "scope": "native AI video clips",
+          "evidence": "403 region block; manual Flow/Veo/Kling queues banned for EP004."
+        }
+      ]
+    },
+    "rights_readiness": {
+      "level": "unverified",
+      "scope": "Muse plate model/seed/credits/commercial terms (R1)",
+      "evidence": "P0 unverified; re-promptable, not reproducible; internal use only until R1 clears."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "internal documentary plates/hybrid shots",
+      "evidence": "Publishable/monetisable use is not ready until R1 clears.",
+      "exceptions": [
+        {
+          "level": "blocked",
+          "scope": "publishable use of unverified plates",
+          "evidence": "Rights readiness blocks publish, not internal proof production."
+        }
+      ]
+    }
+  },
+  "registry_id": "ai-imagery-video-hybrid"
+}

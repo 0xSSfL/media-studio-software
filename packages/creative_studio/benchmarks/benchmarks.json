@@ -1,0 +1,1014 @@
+{
+  "suite": "Creative Studio Architecture V1 — Permanent Benchmark Suite",
+  "version": "1.0.0",
+  "created": "2026-12-23",
+  "purpose": "Regression comparison vs strongest historical evidence per category. Fog-water v2 plates are historical documentary baseline only, never universal target.",
+  "honesty_rules": [
+    "No native 1080p genuine-3D animation exists; genuine-3D evidence is preview tier (480x270-768x432, 540x960 vertical).",
+    "1080p evidence is plates/data/diagram/plate-motion unless labelled otherwise.",
+    "EP001 Veo is external comparison only, not studio pipeline.",
+    "QA scores are diagnostics with provenance, never artistic approval; owner eye/ear is final gate.",
+    "Builder self-scores inadmissible as independent QA."
+  ],
+  "evidence_sources": [
+    "${STUDIO_ROOT}/architecture/CAPABILITY-MAP-ROADMAP-2026-12-23.md",
+    "${STUDIO_ROOT}/audits/creative-regression-audit-2026-12-23.md",
+    "${STUDIO_ROOT}/context-recovery/CONTEXT-RECOVERY-2026-12-23.md"
+  ],
+  "benchmarks": [
+    {
+      "id": "BENCH-MECH-01",
+      "category": "mechanical-object",
+      "title": "Blender watch mechanism (strongest) + Bob/Sculta geometry",
+      "quality_tier": "preview",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Blender watch cinematic animation",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 768,
+            "height": 432,
+            "fps": 16,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Gear train exact ratios, escapement pulse, balance, pallet/hairspring, hands, camera arc, light sweep. Genuine 3D, preview resolution."
+        },
+        {
+          "label": "Bob watch animation (secondary)",
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/watch2-anim.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 2.0,
+            "width": 512,
+            "height": 288,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Below Blender watch; fast previz tier."
+        },
+        {
+          "label": "Sculta watch geometry",
+          "path": "${STUDIO_ROOT}/experiments/sculta/models2/sculta-watch.glb",
+          "kind": "model",
+          "notes": "Watertight involute-gear geometry, GLB handoff; no animation in Sculta."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/build_watch.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/build_watch_anim.py",
+        "${STUDIO_ROOT}/experiments/bob/scripts/watch2.pipe",
+        "${STUDIO_ROOT}/experiments/sculta/scripts2/watch.sculta",
+        "${STUDIO_ROOT}/experiments/sculta/blender/import_sculta.py"
+      ],
+      "reproduction": "Do NOT re-render for smoke. Full benchmark (owner-approved only): run build_watch.py then animation/build_watch_anim.py with portable Blender 4.2.8 Cycles CPU at preview settings first; compare frames/contact sheet vs watch_cinematic.mp4. Sculta: eval scripts2/watch.sculta as GPL subprocess only, check watertight/lint, export GLB.",
+      "limitations": "Preview tier only (768x432/16fps); no native 1080p genuine-3D animation exists in studio. Cycles CPU 1080p animation uneconomic on this VM; Eevee broken (libEGL). Strict photoreal FAIL.",
+      "quality_assessment": "Independent QA 8.0/10 cinematic / 6.5/10 photoreal (capability benchmark). Strongest hard-surface/mechanical evidence.",
+      "owner_verdict_qa_provenance": "Owner PASS static/preview (MC-D19/D21); animation pending owner validation. QA independent, frames/contact-sheet only, no playback viewing.",
+      "resource_measurements": "Sculta watch eval 1997ms best, 539KB GLB, 9 parts/9114 faces (2026-12-22, contended VM). Blender render cost: records conflict; treat 1080p animation as not a production route. Bob watch2 eval 207ms/11.2MB.",
+      "acceptance_criteria": [
+        "Mechanism motion physically coherent: gear ratios, escapement/balance phase readable at phone size",
+        "No interpenetration/floating parts; lint/watertight pass if Sculta route",
+        "Camera arc + light sweep at least matches historical framing/lens grammar",
+        "Independent QA >= historical cinematic bar; zero critical defects; owner eye gate before scaling",
+        "Render time/memory logged; preview proof before any 1080p attempt"
+      ],
+      "regression_comparison_method": "Side-by-side contact sheets + frame diff vs watch_cinematic.mp4 at matched timestamps; independent Visual+Technical QA scoring mechanism, materials, camera separately; builder scores inadmissible. Any regression in motion coherence = FAIL even if stills improve.",
+      "capability": "mechanical-object",
+      "status_detail": "historical-strongest; owner PASS static/preview, animation pending owner validation",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4",
+        "${STUDIO_ROOT}/experiments/bob/renders/watch2-anim.mp4",
+        "${STUDIO_ROOT}/experiments/sculta/models2/sculta-watch.glb"
+      ],
+      "limits": [
+        "Preview tier only (768x432/16fps); no native 1080p genuine-3D animation exists in studio. Cycles CPU 1080p animation uneconomic on this VM; Eevee broken (libEGL). Strict photoreal FAIL."
+      ],
+      "qa": {
+        "verdict": "Independent QA 8.0/10 cinematic / 6.5/10 photoreal (capability benchmark). Strongest hard-surface/mechanical evidence.",
+        "score": "Owner PASS static/preview (MC-D19/D21); animation pending owner validation. QA independent, frames/contact-sheet only, no playback viewing.",
+        "independent": false
+      },
+      "regression_vs": "Side-by-side contact sheets + frame diff vs watch_cinematic.mp4 at matched timestamps; independent Visual+Technical QA scoring mechanism, materials, camera separately; builder scores inadmissible. Any regression in motion coherence = FAIL even if stills improve."
+    },
+    {
+      "id": "BENCH-CHAR-01",
+      "category": "rigged-character-acting",
+      "title": "Taziri lift (Blender) + Bob walk + Yusuf engine-v2/jinn; EP001 Veo external ceiling",
+      "quality_tier": "preview / engineering",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Taziri lift — strongest Blender character action",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/taziri_lift.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "31-bone armature crouch->reach->strain->lift->stagger->raise, secondary lag, blink/breathing."
+        },
+        {
+          "label": "Bob rigged walk",
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/character2-anim.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 2.0,
+            "width": 512,
+            "height": 288,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Rigged biped walk cycle; vinyl stylised, blank face, no blendshapes/lipsync."
+        },
+        {
+          "label": "Yusuf capsule benchmark (engine-v2)",
+          "path": "${YOUSSEF_ROOT}/studio/engine-v2/animation/tests/benchmark_12s.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 12.0,
+            "width": 540,
+            "height": 960,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "23-joint FK + two-bone IK, planted feet, kneel-dig/fear/recoil, viseme timing. Proves joint motion, not final Yusuf art. Youssef track only — never merge into documentary."
+        },
+        {
+          "label": "Jinn emergence",
+          "path": "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/proof/jinn-v2-emergence-6s.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 6.0,
+            "width": 540,
+            "height": 960,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Articulated FK, condense morph, particle smoke, fresnel dissolve; ~4.5-5/10 self-grade."
+        },
+        {
+          "label": "EXTERNAL COMPARISON ONLY — EP001 Veo keeper clip (not studio pipeline)",
+          "path": "${YOUSSEF_ROOT}/videos/EP001-madha-law-kadba-10dh/scenes/scene07a-veo-v1.mp4",
+          "kind": "external-clip",
+          "metadata": {
+            "duration_s": 5.035,
+            "width": 1280,
+            "height": 720,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Manual Flow/Veo generated video. Subject-motion ceiling reference ONLY. Rushed speech/cloned faces in clips 1-6; manual queues banned for EP004; rights ledger required. Never count as studio capability."
+        },
+        {
+          "label": "Phase2 character-object contact PASS",
+          "path": "${STUDIO_ROOT}/architecture/v1/phase2/scene-character-object/scene-character-object.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 6.0,
+            "width": 640,
+            "height": 360,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe Phase2 QA 2026-12-23"
+          },
+          "notes": "Genuine rigged 3D; foot penetration/float/slide/grasp 0.000m vs Proof C -0.162/+0.225/0.78m; Taziri spec parity; QA PASS preview, FAIL publishable."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/build_character_lift.py",
+        "${STUDIO_ROOT}/experiments/bob/scripts/character2.pipe",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation/anim.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation-v2/yusuf_animation_v2.glb",
+        "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/build_jinn.py",
+        "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/jinn.glb"
+      ],
+      "reproduction": "Smoke: existence only. Full (owner gate first): hero frame from actual rigged scene vs approved refs BEFORE any benchmark/episode; then 5-10s acted proof, one speaker/short line, contact/expression readable at phone size. No warp/parallax/pose-swap/slideshow — that is compositing, not animation. No manual external queues.",
+      "limitations": "No owner-approved motion; no native 1080p genuine-3D character animation. Yusuf hero v3 QA FAIL 4.7/10, fear morph pixel-identical to neutral, tube limbs/shard foliage. Bob no face/lipsync. Identity in motion unproven (recurrence stills face 6.5 'close brother').",
+      "quality_assessment": "Taziri strongest acting evidence, preview tier, no owner verdict recorded. Engine-v2 rig engineering strong (58-joint, 24 morphs), art rejected. EP001 Veo keepers 7A-7C/8 only.",
+      "owner_verdict_qa_provenance": "Owner rejected EP004 hero artistic quality; low-poly placeholder only. Hero QA independent 4.7/10 FAIL. Nilo rejected visually. Veo clips 1-6 owner 'crazy' rushed speech.",
+      "resource_measurements": "unknown for Taziri/Yusuf render cost per finished minute (records conflict / not logged); Bob character eval 226ms/11.5MB. Do not estimate.",
+      "acceptance_criteria": [
+        "Hero frame PASS first: >=7/category, mean >=8, zero hard fails vs approved refs, then owner eye",
+        "Distinct character identity + expressions readable; supporting cast clearly distinct; only Yusuf curly hair + mustard hoodie (Youssef track)",
+        "Planted feet/contact, weight/strain, secondary motion; no floating/sliding",
+        "One speaker, short line per clip; speech judged separately from picture (owner ear)",
+        "Independent QA on actual render frames; performance scored separately from stills"
+      ],
+      "regression_comparison_method": "Compare new acted proof frame-by-frame vs Taziri beats (crouch/reach/strain/lift) and Yusuf benchmark timing/contact; contact sheets at matched beats; independent QA. Improvement in stills without acted motion does not pass.",
+      "capability": "rigged-character-acting",
+      "status_detail": "historical-strongest genuine rigged acting; below professional/publishable bar; EP004 hero gate FAIL",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/character/taziri_lift.mp4",
+        "${STUDIO_ROOT}/experiments/bob/renders/character2-anim.mp4",
+        "${YOUSSEF_ROOT}/studio/engine-v2/animation/tests/benchmark_12s.mp4",
+        "${YOUSSEF_ROOT}/studio/engine-v2/jinn-v2/proof/jinn-v2-emergence-6s.mp4",
+        "${YOUSSEF_ROOT}/videos/EP001-madha-law-kadba-10dh/scenes/scene07a-veo-v1.mp4"
+      ],
+      "limits": [
+        "No owner-approved motion; no native 1080p genuine-3D character animation. Yusuf hero v3 QA FAIL 4.7/10, fear morph pixel-identical to neutral, tube limbs/shard foliage. Bob no face/lipsync. Identity in motion unproven (recurrence stills face 6.5 'close brother')."
+      ],
+      "qa": {
+        "verdict": "Taziri strongest acting evidence, preview tier, no owner verdict recorded. Engine-v2 rig engineering strong (58-joint, 24 morphs), art rejected. EP001 Veo keepers 7A-7C/8 only.",
+        "score": "Owner rejected EP004 hero artistic quality; low-poly placeholder only. Hero QA independent 4.7/10 FAIL. Nilo rejected visually. Veo clips 1-6 owner 'crazy' rushed speech.",
+        "independent": false
+      },
+      "regression_vs": "Compare new acted proof frame-by-frame vs Taziri beats (crouch/reach/strain/lift) and Yusuf benchmark timing/contact; contact sheets at matched beats; independent QA. Improvement in stills without acted motion does not pass."
+    },
+    {
+      "id": "BENCH-ARCH-01",
+      "category": "architectural-environment",
+      "title": "Bob riad facade + Sculta arch geometry + Blender mountain still + Bob cinematic valley",
+      "quality_tier": "preview / stylised",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Bob architecture dolly",
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/arch2-anim.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 3.0,
+            "width": 512,
+            "height": 288,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Riad facade dolly; cleanest Bob subject, stylised."
+        },
+        {
+          "label": "Bob cinematic10 valley environment",
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/cinematic10.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 10.0,
+            "width": 512,
+            "height": 288,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Rigged walk + valley/river/vegetation/fog + dolly + DOF + motion blur. Longest genuine-3D multi-element shot."
+        },
+        {
+          "label": "Sculta arch geometry",
+          "path": "${STUDIO_ROOT}/experiments/sculta/models2/sculta-arch.glb",
+          "kind": "model",
+          "notes": "Arch, cedar door+studs, zellige, merlons, lanterns; watertight."
+        },
+        {
+          "label": "Blender mountain still",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/03-mountain-direct/renders/final.png",
+          "kind": "frame",
+          "notes": "1280x720 still per audit; procedural heightfield, haze, 2600 pines, river. No clip."
+        },
+        {
+          "label": "Sculta comparison contact sheet",
+          "path": "${STUDIO_ROOT}/experiments/sculta/previews2/comparison-contact-sheet.jpg",
+          "kind": "frame"
+        },
+        {
+          "label": "Phase2 cinematic medina dawn environment",
+          "path": "${STUDIO_ROOT}/architecture/v1/phase2/scene-cinematic-environment/output/cinematic-environment-medina-dawn-640x360.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe Phase2 QA 2026-12-23"
+          },
+          "notes": "Genuine 3D stylised; motivated dolly-crane, lookdev A/B; QA PASS preview stylised, FAIL photoreal."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/bob/scripts/arch2.pipe",
+        "${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe",
+        "${STUDIO_ROOT}/experiments/bob/models/cinematic10.glb",
+        "${STUDIO_ROOT}/experiments/sculta/scripts2/arch.sculta",
+        "${STUDIO_ROOT}/experiments/sculta/blender/import_sculta.py"
+      ],
+      "reproduction": "Smoke: existence. Full: Sculta arch eval (GPL subprocess) -> GLB -> Blender import for final look; Bob arch2/cinematic10 .pipe for previz/motion draft. Measure eval + render separately; serialize heavy renders.",
+      "limitations": "Toy/diorama ceiling; foliage/organic weak (needle/shard, black canopy gaps); Bob no UVs, one material/part; Sculta flat-shaded native, no cinematic render. Mountain owner NEEDS IMPROVEMENT.",
+      "quality_assessment": "Bob arch builder QA ~6.5/10 stylised final720; asset-led 3D independent QA 3.2/10 FAIL cinematic, previz/diagram only.",
+      "owner_verdict_qa_provenance": "Mountain owner NEEDS IMPROVEMENT; no owner PASS for arch/cinematic10 as final. Builder scores labelled, distrusted.",
+      "resource_measurements": "Sculta arch eval 421ms, 249KB GLB, 13 parts/5116 faces. Bob arch eval 1395ms/14.7MB. Blender-from-Sculta renders 36-47s contended (640x480/16spp).",
+      "acceptance_criteria": [
+        "Watertight geometry, correct scale/normals into Blender; duplicate-material caveat handled",
+        "Environment reads Moroccan/specific, not generic diorama; foliage/ground contact credible",
+        "Camera dolly with true perspective/parallax, no clipping/floating",
+        "Independent QA cinematic bar; previz labelled previz, never presented as final"
+      ],
+      "regression_comparison_method": "Contact-sheet comparison vs arch2/cinematic10/mountain at matched framing; geometry lint + poly/face counts; independent QA environment/materials/camera separately.",
+      "capability": "architectural-environment",
+      "status_detail": "historical-strongest architecture previz; not cinematic-final environment",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/bob/renders/arch2-anim.mp4",
+        "${STUDIO_ROOT}/experiments/bob/renders/cinematic10.mp4",
+        "${STUDIO_ROOT}/experiments/sculta/models2/sculta-arch.glb",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/03-mountain-direct/renders/final.png",
+        "${STUDIO_ROOT}/experiments/sculta/previews2/comparison-contact-sheet.jpg"
+      ],
+      "limits": [
+        "Toy/diorama ceiling; foliage/organic weak (needle/shard, black canopy gaps); Bob no UVs, one material/part; Sculta flat-shaded native, no cinematic render. Mountain owner NEEDS IMPROVEMENT."
+      ],
+      "qa": {
+        "verdict": "Bob arch builder QA ~6.5/10 stylised final720; asset-led 3D independent QA 3.2/10 FAIL cinematic, previz/diagram only.",
+        "score": "Mountain owner NEEDS IMPROVEMENT; no owner PASS for arch/cinematic10 as final. Builder scores labelled, distrusted.",
+        "independent": false
+      },
+      "regression_vs": "Contact-sheet comparison vs arch2/cinematic10/mountain at matched framing; geometry lint + poly/face counts; independent QA environment/materials/camera separately."
+    },
+    {
+      "id": "BENCH-CAM-01",
+      "category": "cinematic-camera",
+      "title": "Orange orbit/macro/focus-pull + watch arc + Blender hybrid journey + Bob cinematic dolly",
+      "quality_tier": "preview",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Blender orange macro orbit",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/animation/orange_macro.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Orbit/macro dolly, focus pull, glint sweep over static orange/droplets."
+        },
+        {
+          "label": "Blender watch camera arc",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 768,
+            "height": 432,
+            "fps": 16,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          }
+        },
+        {
+          "label": "Blender hybrid water journey",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/blender-water-journey-5s-fix1.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Continuous Bezier camera, true perspective/parallax, shadows/PBR; diorama ceiling."
+        },
+        {
+          "label": "Bob cinematic10 dolly+DOF",
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/cinematic10.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 10.0,
+            "width": 512,
+            "height": 288,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          }
+        },
+        {
+          "label": "Phase2 camera choreography (medina dawn)",
+          "path": "${STUDIO_ROOT}/architecture/v1/phase2/scene-cinematic-environment/output/cinematic-environment-medina-dawn-640x360.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe Phase2 QA 2026-12-23"
+          },
+          "notes": "Reusable lib/camera presets; 35mm f/2.8 DOF, thirds offset."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/build_orange.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/animation/build_orange_anim.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/build_water_journey.py",
+        "${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe"
+      ],
+      "reproduction": "Smoke: existence. Full: re-render preview-tier camera move only with owner approval; log focal length, path, easing, DOF. Plate crop zoom/pan does NOT satisfy this benchmark.",
+      "limitations": "All genuine-3D camera evidence preview resolution; no native 1080p. Fog v2 horizontal per-shot crop/pan + smoothstep is regression vs this grammar. Playback smoothness not agent-judged.",
+      "quality_assessment": "Watch cinematic QA 8.0; orange owner PASS preview. Hybrid journey technical regression benchmark only, not production/cinematic quality.",
+      "owner_verdict_qa_provenance": "Owner PASS orange/watch preview (MC-D19/D21). Independent QA frames only.",
+      "resource_measurements": "unknown per-clip camera render cost; Cycles 1080p animation records conflict (24h vs 35-50h vs ~68h/finished-min) — all prohibitive.",
+      "acceptance_criteria": [
+        "True perspective/parallax/depth, motivated arc/dolly/orbit, focus behaviour intentional",
+        "No integer-crop jitter, clipping, or subject loss; wide framing where story requires",
+        "Lens grammar at least matches orange/watch historical",
+        "Owner eye gate on motion; QA cannot certify smoothness from frames alone"
+      ],
+      "regression_comparison_method": "Matched start/mid/end frames + path/trajectory plot vs historical; check parallax of foreground/background separately; independent QA camera/composition score vs watch/orange bar.",
+      "capability": "cinematic-camera",
+      "status_detail": "historical-strongest true-perspective camera grammar; fog v2 crop/pan is weaker",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/animation/orange_macro.mp4",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/blender-water-journey-5s-fix1.mp4",
+        "${STUDIO_ROOT}/experiments/bob/renders/cinematic10.mp4"
+      ],
+      "limits": [
+        "All genuine-3D camera evidence preview resolution; no native 1080p. Fog v2 horizontal per-shot crop/pan + smoothstep is regression vs this grammar. Playback smoothness not agent-judged."
+      ],
+      "qa": {
+        "verdict": "Watch cinematic QA 8.0; orange owner PASS preview. Hybrid journey technical regression benchmark only, not production/cinematic quality.",
+        "score": "Owner PASS orange/watch preview (MC-D19/D21). Independent QA frames only.",
+        "independent": false
+      },
+      "regression_vs": "Matched start/mid/end frames + path/trajectory plot vs historical; check parallax of foreground/background separately; independent QA camera/composition score vs watch/orange bar."
+    },
+    {
+      "id": "BENCH-GEO-01",
+      "category": "animated-maps-terrain",
+      "title": "Chapter 0 geography v2 spline dive + DEM/Sentinel flyover + geo-to-plate dissolve",
+      "quality_tier": "production-format (1080p plate/data motion, not genuine 3D animation)",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Chapter 0 geography v2",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/doc001-chapter0-pilot-v2.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 33.756,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Catmull-Rom spline over log-width, mosaic cross-blend, subpixel sampling, pitch into DEM terrain, temporal supersampling. Strongest animated-map trajectory."
+        },
+        {
+          "label": "DEM/Sentinel voxel flyover",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/test2-dem-sentinel-flyover_5s_1920x1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "NumPy/SciPy heightfield raycasting, 2.5D spatial rendering, not mesh/rigged animation."
+        },
+        {
+          "label": "Geo-to-plate dissolve",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/03-geo-to-plate-v2_6s_1920x1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 6.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Strongest geography->plate transition with disclosure switch; standalone, not in B/C."
+        },
+        {
+          "label": "Chapter 0 v2 contact sheet",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/v2-contact-sheet.jpg",
+          "kind": "frame"
+        },
+        {
+          "label": "Phase2 genuine 3D DEM flyover",
+          "path": "${STUDIO_ROOT}/architecture/v1/phase2/scene-geography/output/geography-terrain-sequence_7.5s_1280x720.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 7.5,
+            "width": 1280,
+            "height": 720,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe Phase2 QA 2026-12-23"
+          },
+          "notes": "2.5D map -> ghost-free -> genuine 3D DEM mesh; 960x540 plates upscaled disclosed; QA PASS internal, below Chapter0 v2."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/10-geography-pilot/geo_engine.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/render_v2.py",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/render_proofs.py"
+      ],
+      "reproduction": "Smoke: existence. Full: geo_engine.py with Sentinel-2/OSM/Copernicus DEM data in 10-geography-pilot/data; RTL labels; exact credits; no Esri; no invented distance/scale. Reuse Chapter0 v2 spline/subpixel hygiene, not B's near-static fit+spotlight.",
+      "limitations": "2.5D/data motion, not genuine 3D terrain mesh animation. Credits mandatory before publishing (Sentinel, DEM DLR/Airbus+liability, OSM ODbL). B geography regressed to still plates.",
+      "quality_assessment": "DEM flyover = strongest rights-cleared cinematic geography motion (refinement QA). Chapter0 v2 strongest trajectory per regression audit.",
+      "owner_verdict_qa_provenance": "Chapter 0 geography pilot owner-approved direction; v2 PASS-TO-OWNER record vs dashboard v3 contradiction preserved. Independent QA, frames only.",
+      "resource_measurements": "unknown isolated render cost for Chapter0 v2/flyover; W11 plate-motion 13-34 min/finished-min contended (capability map).",
+      "acceptance_criteria": [
+        "Real-data integrity: Sentinel/OSM/DEM provenance + credits on frame/description",
+        "Spline dive smooth, subpixel, pitch into terrain; labels RTL legible, no invented scale",
+        "Disclosure switch on geo->illustrative plate transition",
+        "At least matches Chapter0 v2 trajectory quality; static map plate = regression FAIL"
+      ],
+      "regression_comparison_method": "Trajectory/zoom-rate comparison vs Chapter0 v2 + flyover contact sheets; label legibility at phone size; data-source audit; independent QA.",
+      "capability": "animated-maps-terrain",
+      "status_detail": "strongest rights-cleared cinematic motion; standalone proofs disconnected from fog v2 B",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/doc001-chapter0-pilot-v2.mp4",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/test2-dem-sentinel-flyover_5s_1920x1080.mp4",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/03-geo-to-plate-v2_6s_1920x1080.mp4",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/v2-contact-sheet.jpg"
+      ],
+      "limits": [
+        "2.5D/data motion, not genuine 3D terrain mesh animation. Credits mandatory before publishing (Sentinel, DEM DLR/Airbus+liability, OSM ODbL). B geography regressed to still plates."
+      ],
+      "qa": {
+        "verdict": "DEM flyover = strongest rights-cleared cinematic geography motion (refinement QA). Chapter0 v2 strongest trajectory per regression audit.",
+        "score": "Chapter 0 geography pilot owner-approved direction; v2 PASS-TO-OWNER record vs dashboard v3 contradiction preserved. Independent QA, frames only.",
+        "independent": false
+      },
+      "regression_vs": "Trajectory/zoom-rate comparison vs Chapter0 v2 + flyover contact sheets; label legibility at phone size; data-source audit; independent QA."
+    },
+    {
+      "id": "BENCH-SCI-01",
+      "category": "scientific-mechanisms",
+      "title": "Hybrid diagram/Darija sequence + Sculta fog/khettara schematics + FLIP water/droplet",
+      "quality_tier": "explainer-conditional / preview simulation",
+      "status": "fail",
+      "evidence": [
+        {
+          "label": "Hybrid diagram sequence 1080p",
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/hybrid-sequence-1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 36.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Plate + diagram/Darija layer; independent QA 6.3 explainer."
+        },
+        {
+          "label": "Hybrid contact sheet",
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/contact-sheet-1080.jpg",
+          "kind": "frame"
+        },
+        {
+          "label": "Blender FLIP water proof",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/05-water-direct/water_proof.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Real Mantaflow FLIP dam-break, spray/foam, camera push."
+        },
+        {
+          "label": "Droplet crown FLIP",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/fluid/droplet_crown.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 480,
+            "height": 270,
+            "fps": 8,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Real droplet/pool/foam simulation; improved, not production."
+        },
+        {
+          "label": "Sculta fog collector geometry",
+          "path": "${STUDIO_ROOT}/experiments/sculta/models2/sculta-fog.glb",
+          "kind": "model",
+          "notes": "Mesh 24x13, gutter, pipe, tank, droplets; schematic GOOD."
+        },
+        {
+          "label": "Phase2 fog-net mechanism",
+          "path": "${STUDIO_ROOT}/architecture/v1/phase2/scene-science-mechanism/output/scene-science-mechanism-640x360.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe Phase2 QA 2026-12-23"
+          },
+          "notes": "Genuine 3D keyframed mechanism, not fluid sim; QA PASS preview explainer."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/render.py",
+        "${STUDIO_ROOT}/experiments/sculta/scripts2/fog.sculta",
+        "${STUDIO_ROOT}/experiments/sculta/scripts2/khettara.sculta",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/05-water-direct/water_direct.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/fluid/build_fluid_crown.py"
+      ],
+      "reproduction": "Smoke: existence. Full: hybrid render.py pattern with diagram budget <=7% runtime / <=3s continuous (proven in fog v2); labels point at represented infrastructure; facts verified per plate. FLIP only as gated proof — cache reuse blocker noted; do not restart failed water unchanged.",
+      "limitations": "Diagram is explainer, not cinematic hero; photoreal plates can invent mechanism/cartography — per-plate fact gate manual. Water owner rejected visually; Bob has NO fluid sim (keyframed only).",
+      "quality_assessment": "Hybrid independent QA 6.3/10 explainer conditional. Water QA 3.5 photoreal/4.5 cinematic; real-sim PASS, cinematic FAIL.",
+      "owner_verdict_qa_provenance": "Owner rejected water visually (MC-D19/D21). Hybrid within documentary direction approval 2026-12-23, not publishable approval.",
+      "resource_measurements": "Sculta fog eval 506ms/263KB GLB; khettara 197ms/92KB. FLIP cost unknown/not production-logged.",
+      "acceptance_criteria": [
+        "Mechanism factually correct, Darija labels legible RTL, pointers land on represented parts",
+        "Diagram share within budget; returns to full-screen imagery",
+        "Simulation (if claimed) is real sim, labelled; keyframed liquid never sold as simulation",
+        "Independent QA + fact-check sign-off; disclosure صور توضيحية where illustrative"
+      ],
+      "regression_comparison_method": "Compare vs hybrid-sequence contact sheet for label/pointer/budget; mechanism checklist vs source facts; FLIP frame comparison vs water_proof/droplet_crown for spray/foam/contact.",
+      "capability": "scientific-mechanisms",
+      "status_detail": "hybrid proven within budget; FLIP real-sim proof, cinematic FAIL",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/hybrid-sequence-1080.mp4",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/contact-sheet-1080.jpg",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/05-water-direct/water_proof.mp4",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/20-character-fluid-generalization/fluid/droplet_crown.mp4",
+        "${STUDIO_ROOT}/experiments/sculta/models2/sculta-fog.glb"
+      ],
+      "limits": [
+        "Diagram is explainer, not cinematic hero; photoreal plates can invent mechanism/cartography — per-plate fact gate manual. Water owner rejected visually; Bob has NO fluid sim (keyframed only)."
+      ],
+      "qa": {
+        "verdict": "Hybrid independent QA 6.3/10 explainer conditional. Water QA 3.5 photoreal/4.5 cinematic; real-sim PASS, cinematic FAIL.",
+        "score": "Owner rejected water visually (MC-D19/D21). Hybrid within documentary direction approval 2026-12-23, not publishable approval.",
+        "independent": false
+      },
+      "regression_vs": "Compare vs hybrid-sequence contact sheet for label/pointer/budget; mechanism checklist vs source facts; FLIP frame comparison vs water_proof/droplet_crown for spray/foam/contact."
+    },
+    {
+      "id": "BENCH-MAT-01",
+      "category": "photoreal-materials-product",
+      "title": "Orange/watch materials (PASS preview) vs tea pour failures + photoreal plates",
+      "quality_tier": "preview PASS (hard-surface/organic still) / FAIL (liquid/foam)",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Blender orange macro materials",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/animation/orange_macro.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 640,
+            "height": 360,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          }
+        },
+        {
+          "label": "Blender watch materials",
+          "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 768,
+            "height": 432,
+            "fps": 16,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          }
+        },
+        {
+          "label": "Tea fixed pour (keyframed, not sim)",
+          "path": "${STUDIO_ROOT}/experiments/mini-doc-atay/fixed-pour/high-pour-fixed-5s.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 768,
+            "height": 432,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Source script missing from folder per audit — reproducibility gap."
+        },
+        {
+          "label": "Bob tea pour",
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/tea-bob.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 4.0,
+            "width": 512,
+            "height": 288,
+            "fps": 15,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Keyframed stream/foam/splash; darker cinematic preview, defects remain."
+        },
+        {
+          "label": "Blender tea pour",
+          "path": "${STUDIO_ROOT}/experiments/bob/renders/tea-blender.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 4.0,
+            "width": 512,
+            "height": 288,
+            "fps": 12,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Keyframed stream/foam/steam, not fluid simulation."
+        },
+        {
+          "label": "Phase2 premium brass product",
+          "path": "${STUDIO_ROOT}/architecture/v1/phase2/scene-premium-product/output/scene-premium-product-640x360.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 4.0,
+            "width": 640,
+            "height": 360,
+            "fps": 16,
+            "codec": "h264",
+            "probe": "ffprobe Phase2 QA 2026-12-23"
+          },
+          "notes": "Strongest Phase2 lookdev, near historical watch, beats Proof B; QA PASS preview premium, photoreal FAIL."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/build_orange.py",
+        "${STUDIO_ROOT}/experiments/bob/scripts/tea.pipe",
+        "${STUDIO_ROOT}/experiments/bob/tea_blender.py"
+      ],
+      "reproduction": "Smoke: existence. Full: orange/watch preview re-render only gated. Tea: DO NOT restart procedural CGI unchanged (A_v8 6.7 FAIL, no v9). Materially different route required (stills-led plates / layered liquid <=5s / verified native video) + owner choice.",
+      "limitations": "Strict photoreal FAIL for orange (5.0/5.0) despite owner preview PASS. Foam/tea translucency/stream impact/botanic authenticity fail across procedural routes. Plate rights unverified P0.",
+      "quality_assessment": "Photoreal plates 7.8 / editorial 7.9 stills independent QA conditional; watch 6.5 photoreal; atay A_v8 6.7 FAIL gate.",
+      "owner_verdict_qa_provenance": "Owner PASS orange/watch preview; procedural CGI tea stopped by owner, no v9/motion/full render. Atay is benchmark, not obligation.",
+      "resource_measurements": "Bob tea user CPU 118s/RSS 60MB vs Blender tea 232s/349MB (27 vs 125 LOC). Plate credits/cost unknown-not-zero.",
+      "acceptance_criteria": [
+        "Material reads at hero distance: translucency, foam, wet contact, reflections — no warts/plastic",
+        "Moroccan realism: real berrad/glasses/siniya forms, no generic props",
+        "Rights/provenance per asset recorded before render",
+        "Independent QA material gate >= plate bar (7.8) or labelled preview/previz"
+      ],
+      "regression_comparison_method": "Hero-frame comparison vs orange/watch PASS frames and A_v8 FAIL frame; material checklist (foam/stream/impact/glass); independent QA. Beating tea FAIL alone is not PASS — must clear plate bar.",
+      "capability": "photoreal-materials-product",
+      "status_detail": "material bar cleared by plates, not procedural CGI liquid; tea route stopped",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/01-orange-direct/animation/orange_macro.mp4",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/19-capability-benchmark/04-watch-direct/animation/watch_cinematic.mp4",
+        "${STUDIO_ROOT}/experiments/mini-doc-atay/fixed-pour/high-pour-fixed-5s.mp4",
+        "${STUDIO_ROOT}/experiments/bob/renders/tea-bob.mp4",
+        "${STUDIO_ROOT}/experiments/bob/renders/tea-blender.mp4"
+      ],
+      "limits": [
+        "Strict photoreal FAIL for orange (5.0/5.0) despite owner preview PASS. Foam/tea translucency/stream impact/botanic authenticity fail across procedural routes. Plate rights unverified P0."
+      ],
+      "qa": {
+        "verdict": "Photoreal plates 7.8 / editorial 7.9 stills independent QA conditional; watch 6.5 photoreal; atay A_v8 6.7 FAIL gate.",
+        "score": "Owner PASS orange/watch preview; procedural CGI tea stopped by owner, no v9/motion/full render. Atay is benchmark, not obligation.",
+        "independent": false
+      },
+      "regression_vs": "Hero-frame comparison vs orange/watch PASS frames and A_v8 FAIL frame; material checklist (foam/stream/impact/glass); independent QA. Beating tea FAIL alone is not PASS — must clear plate bar."
+    },
+    {
+      "id": "BENCH-MOT-01",
+      "category": "motion-design",
+      "title": "Layered parallax hero/macro (motionkit caps) + depth parallax + editorial proof",
+      "quality_tier": "plate-motion (camera+atmosphere only)",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Layered parallax hero fog v2",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/01-hero-parallax-fog-v2_5s_1920x1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Two-layer compositing over stills; camera+atmosphere only."
+        },
+        {
+          "label": "Macro droplets parallax",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/02-macro-droplets_6s_1920x1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 6.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          }
+        },
+        {
+          "label": "Depth-parallax fog test",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/test1-depth-parallax-fog_5s_1920x1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 5.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Heuristic depth warp over plate; standalone."
+        },
+        {
+          "label": "Editorial proof motion",
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/editorial-proof.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 16.4,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          },
+          "notes": "Editorial stills 7.9 / motion 5.0 — stills stronger than motion."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/render_proofs.py",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/render_proof.py"
+      ],
+      "reproduction": "Smoke: existence. Full: motionkit.py with caps asserted in code; <=5-6s beats; layered liquid conditional <=5s (QA 6.0). Never claim subject/liquid/human motion from parallax.",
+      "limitations": "Camera+atmosphere only; people/nets/water frozen. Procedural motion QA 4.2 FAIL as hero video. B fog v2 uses weaker single-crop+fog tiles, does not import motionkit.",
+      "quality_assessment": "Motion capability independent QA 7.4/10 as plate-motion; editorial motion 5.0.",
+      "owner_verdict_qa_provenance": "Documentary direction approved 2026-12-23; motion quality not owner-approved as publishable. Independent QA frames/diff only.",
+      "resource_measurements": "W11 13-34 min render/finished-min contended; B v2 2.91, C v2 7.9 min/finished-min (capability map).",
+      "acceptance_criteria": [
+        "Caps respected: duration, displacement, fog/particle density; no warp artefacts at edges",
+        "Transition vocabulary beyond generic dissolve/hard cut where story needs",
+        "Captions/typography motion legible RTL, diagram budget honoured",
+        "Labelled plate-motion in manifest/QA; subject-motion claim = automatic FAIL"
+      ],
+      "regression_comparison_method": "Frame-diff/contact-sheet vs D clips 01/02 at matched times; edge-artefact inspection; motion QA vs 7.4 bar; check B-style single-crop does not replace layered depth.",
+      "capability": "motion-design",
+      "status_detail": "motion QA 7.4 as <=5-6s plate motion; not subject motion",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/01-hero-parallax-fog-v2_5s_1920x1080.mp4",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/02-macro-droplets_6s_1920x1080.mp4",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/test1-depth-parallax-fog_5s_1920x1080.mp4",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team5-editorial/editorial-proof.mp4"
+      ],
+      "limits": [
+        "Camera+atmosphere only; people/nets/water frozen. Procedural motion QA 4.2 FAIL as hero video. B fog v2 uses weaker single-crop+fog tiles, does not import motionkit."
+      ],
+      "qa": {
+        "verdict": "Motion capability independent QA 7.4/10 as plate-motion; editorial motion 5.0.",
+        "score": "Documentary direction approved 2026-12-23; motion quality not owner-approved as publishable. Independent QA frames/diff only.",
+        "independent": false
+      },
+      "regression_vs": "Frame-diff/contact-sheet vs D clips 01/02 at matched times; edge-artefact inspection; motion QA vs 7.4 bar; check B-style single-crop does not replace layered depth."
+    },
+    {
+      "id": "BENCH-HYB-01",
+      "category": "integrated-hybrid",
+      "title": "Fog-water v2 B/C historical plates baseline + hybrid sequence + geo-to-plate",
+      "quality_tier": "internal PASS / FAIL publishable (rights)",
+      "status": "pass",
+      "evidence": [
+        {
+          "label": "Fog-water mini-doc horizontal v2 (HISTORICAL plates baseline)",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/doc001-fog-water-mini-doc-horizontal-v2.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 148.733,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23; avg_frame_rate container quirk, 4462 frames/30fps per QA",
+            "sha256": "b40d6eb97ac059491646163d1cbb17cc0c017c3a58b3f592021eaa910e36b960"
+          },
+          "notes": "45 shots: AI plates + geography stills + Pillow diagram + typography. Best-edited documentary artefact; NOT evidence of 3D capability."
+        },
+        {
+          "label": "Fog-water vertical v2 (HISTORICAL)",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical/doc001-fog-water-short-vertical-v2.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 44.4,
+            "width": 1080,
+            "height": 1920,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23",
+            "sha256": "78cfb3be34f4bde71fae84c1aa2334ecb0a8e6e096a5fc4a8ac5fc6d10a893c1"
+          },
+          "notes": "11 shots, native vertical full-bleed, Sentinel dive retained."
+        },
+        {
+          "label": "Hybrid sequence",
+          "path": "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/hybrid-sequence-1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 36.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 24,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          }
+        },
+        {
+          "label": "Geo-to-plate dissolve (standalone, not in B/C)",
+          "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/03-geo-to-plate-v2_6s_1920x1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 6.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe 2026-12-23"
+          }
+        },
+        {
+          "label": "Regression comparison contact sheet",
+          "path": "${STUDIO_ROOT}/audits/creative-regression-evidence/comparison-contact-sheet.jpg",
+          "kind": "frame"
+        },
+        {
+          "label": "Phase2 hybrid cinematic",
+          "path": "${STUDIO_ROOT}/architecture/v1/phase2/scene-hybrid-cinematic/output/hybrid-cinematic_9s_1920x1080.mp4",
+          "kind": "clip",
+          "metadata": {
+            "duration_s": 9.0,
+            "width": 1920,
+            "height": 1080,
+            "fps": 30,
+            "codec": "h264",
+            "probe": "ffprobe Phase2 QA 2026-12-23"
+          },
+          "notes": "Per-segment labelled 2.5D/genuine3D/illustrative; QA PARTIAL, settlement plain."
+        }
+      ],
+      "source_paths": [
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/build.py",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical/build_vertical_v2.py",
+        "${STUDIO_ROOT}/architecture/BASELINE-FOG-WATER-V2-2026-12-23.md",
+        "${STUDIO_ROOT}/audits/creative-regression-audit-2026-12-23.md",
+        "${STUDIO_ROOT}/architecture/CAPABILITY-MAP-ROADMAP-2026-12-23.md"
+      ],
+      "reproduction": "Smoke: existence + hash check optional. Full integrated benchmark = second segment from fixed template with logged calls/time/QA, rights ledger BEFORE render, plate reuse counted; owner eye/ear gate. Do not scale Chapters 1-8 without rights + verdict. Locked Badr narration never regenerate/modify.",
+      "limitations": "Rights readiness 3.5/10 FAIL: plate model/seed/credits/commercial terms unverified, ElevenLabs plan-at-generation unknown, music TBD. Owner eye/ear pending. Reuse-heavy plates cap quality. No true subject/liquid/human motion.",
+      "quality_assessment": "Independent QA B 7.9 / C 8.0 PASS internal, FAIL publishable; motion 7.4 plate-motion; -16 LUFS both.",
+      "owner_verdict_qa_provenance": "Owner approved editorial/photoreal direction 2026-12-23 only — not current quality, not scaling, not publish. Independent re-QA provenance.",
+      "resource_measurements": "B render 2.91 min/finished-min, C 7.9; $0 cash, true cost unknown-not-zero; image credits unknown.",
+      "acceptance_criteria": [
+        "Integrated shotlist uses best method per scene via selector; disconnected proofs (D motionkit/A flyover/Chapter0 camera) integrated or explicitly waived",
+        "Rights ledger + asset manifest complete before render; credits/disclosure/AI labels ready",
+        "-16 LUFS, captions RTL, no freeze/black/duplicate frames; independent QA PASS",
+        "Owner eye/ear PASS separate from QA; publish approval separate again",
+        "Reuse cost measurably lower than first build at equal QA (steady-state proof)"
+      ],
+      "regression_comparison_method": "Compare vs B/C v2 contact sheets, shot shares, diagram %, geo camera, caption legibility, loudness; AND vs strongest historical per-category benchmarks — beating fog v2 editing while losing genuine motion/camera is regression, not progress.",
+      "capability": "integrated-hybrid",
+      "status_detail": "historical documentary baseline preserved; zero Sculta/Bob/Blender, no genuine 3D animation",
+      "evidence_paths": [
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/doc001-fog-water-mini-doc-horizontal-v2.mp4",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-c-vertical/doc001-fog-water-short-vertical-v2.mp4",
+        "${STUDIO_ROOT}/experiments/autonomous-studio-rnd-2026-12-23/team4-hybrid/hybrid-sequence-1080.mp4",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/03-geo-to-plate-v2_6s_1920x1080.mp4",
+        "${STUDIO_ROOT}/audits/creative-regression-evidence/comparison-contact-sheet.jpg"
+      ],
+      "limits": [
+        "Rights readiness 3.5/10 FAIL: plate model/seed/credits/commercial terms unverified, ElevenLabs plan-at-generation unknown, music TBD. Owner eye/ear pending. Reuse-heavy plates cap quality. No true subject/liquid/human motion."
+      ],
+      "qa": {
+        "verdict": "Independent QA B 7.9 / C 8.0 PASS internal, FAIL publishable; motion 7.4 plate-motion; -16 LUFS both.",
+        "score": "Owner approved editorial/photoreal direction 2026-12-23 only — not current quality, not scaling, not publish. Independent re-QA provenance.",
+        "independent": false
+      },
+      "regression_vs": "Compare vs B/C v2 contact sheets, shot shares, diagram %, geo camera, caption legibility, loudness; AND vs strongest historical per-category benchmarks — beating fog v2 editing while losing genuine motion/camera is regression, not progress."
+    }
+  ],
+  "example_registry": true,
+  "path_note": "Evidence/source paths are ${..._ROOT} placeholders for material external to this package (media/evidence not shipped)."
+}

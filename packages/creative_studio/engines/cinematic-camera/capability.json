@@ -1,0 +1,284 @@
+{
+  "engine": "cinematic-camera",
+  "version": "v1",
+  "date": "2026-12-23",
+  "status": "consolidation",
+  "capability": "Historical trajectories reconnected: Chapter0 spline dive, DEM flyover, geo-to-plate, layered parallax caps, Blender/Three.js continuous perspective, Bob dolly/DOF, watch arc/orange macro lens grammar. Fog v2 B used weaker single-crop motion; best trajectories standalone, not integrated.",
+  "implementations": [
+    {
+      "name": "chapter0-spline-dive",
+      "paths": [
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/render_v2.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/doc001-chapter0-pilot-v2.mp4",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/MOTION-QA-V2.md"
+      ],
+      "command": "python3 ${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/render_v2.py  # HEAVY 1080p render, gate first",
+      "inputs": [
+        "Sentinel/OSM/DEM data"
+      ],
+      "outputs": [
+        "1920x1080/30 clip"
+      ],
+      "licence": "Sentinel-2/OSM ODbL/Copernicus DEM credits required; no Esri"
+    },
+    {
+      "name": "motionkit-parallax",
+      "paths": [
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/01-hero-parallax-fog-v2_5s_1920x1080.mp4",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/03-geo-to-plate-v2_6s_1920x1080.mp4"
+      ],
+      "command": "python3 ${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/render_proofs.py  # caps asserted in motionkit.py",
+      "inputs": [
+        "plate + config"
+      ],
+      "outputs": [
+        "<=5-6s 1080p clip"
+      ],
+      "licence": "Own code; plate rights UNVERIFIED (R1)"
+    },
+    {
+      "name": "dem-flyover",
+      "paths": [
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/render_motion_tests.py",
+        "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/test2-dem-sentinel-flyover_5s_1920x1080.mp4"
+      ],
+      "command": "python3 ${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/render_motion_tests.py",
+      "inputs": [
+        "DEM/Sentinel heightfield"
+      ],
+      "outputs": [
+        "5s 1080p flyover"
+      ],
+      "licence": "Rights-cleared with exact credits"
+    },
+    {
+      "name": "blender-continuous-journey",
+      "paths": [
+        "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/build_water_journey.py",
+        "${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/blender-water-journey-5s-fix1.mp4"
+      ],
+      "command": "${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender -b --python ${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/build_water_journey.py  # HEAVY",
+      "inputs": [
+        "Bezier camera scene"
+      ],
+      "outputs": [
+        "640x360/30 clip"
+      ],
+      "licence": "Own code"
+    },
+    {
+      "name": "bob-dolly-dof",
+      "paths": [
+        "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+        "${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe",
+        "${STUDIO_ROOT}/experiments/bob/scripts/arch2.pipe"
+      ],
+      "command": "${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64 eval -q --spp 8 --size 512x288 --render renders/<name>.y4m scripts/<name>.pipe  # aperture is radius: 0.03-0.04 sharp, 2.8 total blur",
+      "inputs": [
+        ".pipe dolly keys"
+      ],
+      "outputs": [
+        "preview clip"
+      ],
+      "licence": "MIT per report"
+    }
+  ],
+  "caps_limitations": [
+    "Plate motion = camera+atmosphere only, never subject motion; <=5-6s caps in code",
+    "True perspective 3D journeys preview res only; diorama ceiling; 1080p Cycles uneconomic",
+    "Three.js journey = previz only, game-prototype look",
+    "Integer-crop/smoothstep single-plate pan (fog B) is the weakened baseline, not the target"
+  ],
+  "qa_acceptance": [
+    "Trajectory hygiene: subpixel sampling, temporal supersampling, no freeze/duplicate frames (ffprobe+diff)",
+    "Disclosure switch on geo-to-plate; credits on geography",
+    "Independent QA on frozen clip; owner eye for lens grammar"
+  ],
+  "interface_contract": {
+    "check": "python3 adapter.py --check  (exit 0 = all in-place paths exist; executes nothing)",
+    "show": "python3 adapter.py --show <implementation>  (prints verified command; heavy renders gated, serialised, owner/QA approval first)",
+    "evidence": "evidence.json (ffprobe/stat verified 2026-12-23)",
+    "non_destructive": "Adapters/registries point to proven code in place; no moves, no broken paths, no installs, no spending."
+  },
+  "honesty": "Preview tier unless stated; no professional/publishable claim. Scores are diagnostics, never artistic approval. QA cannot watch/listen; owner eye/ear gates.",
+  "id": "cinematic-camera",
+  "folder": "cinematic-camera",
+  "name": "Cinematic camera (trajectories, flyovers, plate moves)",
+  "kind": "engine",
+  "status_detail": "operational (geography/plate) / preview (3D)",
+  "summary": "Historical trajectories reconnected: Chapter0 spline dive, DEM flyover, geo-to-plate, layered parallax caps, Blender/Three.js continuous perspective, Bob dolly/DOF, watch arc/orange macro lens grammar. Fog v2 B used weaker single-crop motion; best trajectories standalone, not integrated.",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/render_v2.py",
+      "exists": null,
+      "role": "chapter0-spline-dive",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/doc001-chapter0-pilot-v2.mp4",
+      "exists": null,
+      "role": "chapter0-spline-dive",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/11-motion-upgrade/MOTION-QA-V2.md",
+      "exists": null,
+      "role": "chapter0-spline-dive",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/code/motionkit.py",
+      "exists": null,
+      "role": "motionkit-parallax",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/01-hero-parallax-fog-v2_5s_1920x1080.mp4",
+      "exists": null,
+      "role": "motionkit-parallax",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-d-motion/clips/03-geo-to-plate-v2_6s_1920x1080.mp4",
+      "exists": null,
+      "role": "motionkit-parallax",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/render_motion_tests.py",
+      "exists": null,
+      "role": "dem-flyover",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-a-rights-video/motion-tests/test2-dem-sentinel-flyover_5s_1920x1080.mp4",
+      "exists": null,
+      "role": "dem-flyover",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${YOUSSEF_ROOT}/studio/engine-v2/architecture/experiments/blender/blender-4.2.8-linux-x64/blender",
+      "exists": null,
+      "role": "blender-continuous-journey",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/build_water_journey.py",
+      "exists": null,
+      "role": "blender-continuous-journey",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/13-blender-hybrid/blender-water-journey-5s-fix1.mp4",
+      "exists": null,
+      "role": "blender-continuous-journey",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${TOOLS_ROOT}/bob/v1.1.1/bob-linux-x86_64",
+      "exists": null,
+      "role": "bob-dolly-dof",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/scripts/cinematic10.pipe",
+      "exists": null,
+      "role": "bob-dolly-dof",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/bob/scripts/arch2.pipe",
+      "exists": null,
+      "role": "bob-dolly-dof",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "plate/terrain/scene + move spec (type, duration, focal point)"
+    ],
+    "outputs": [
+      "<=5-6s clip or flyover sequence + config/seed"
+    ]
+  },
+  "caps": [
+    "Plate motion = camera+atmosphere only, never subject motion; <=5-6s caps in code",
+    "True perspective 3D journeys preview res only; diorama ceiling; 1080p Cycles uneconomic",
+    "Three.js journey = previz only, game-prototype look",
+    "Integer-crop/smoothstep single-plate pan (fog B) is the weakened baseline, not the target"
+  ],
+  "rights": {
+    "status": "conditional",
+    "notes": "Inherits plate rights (unverified P0) or geography credits (cleared with attribution)."
+  },
+  "qa": [
+    "Trajectory hygiene: subpixel sampling, temporal supersampling, no freeze/duplicate frames (ffprobe+diff)",
+    "Disclosure switch on geo-to-plate; credits on geography",
+    "Independent QA on frozen clip; owner eye for lens grammar"
+  ],
+  "failure_modes": [
+    "label clipping during pan",
+    "slideshow feel >4-5s/shot"
+  ],
+  "dependencies": [
+    "geography",
+    "ai-imagery-video-hybrid",
+    "motion-design-science-typography"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "consolidation",
+      "scope": "DEM flyover, W11 plate camera, Blender hero camera pieces",
+      "evidence": "motionkit caps in code; geo_engine flyover; Blender camera benchmark."
+    },
+    "preview_validation": {
+      "level": "preview",
+      "scope": "camera-motion proofs",
+      "evidence": "Motion QA 7.4 for <=5-6s plate motion; DEM flyover strongest rights-cleared motion."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "inherits plate/geography asset quality",
+      "evidence": "Camera cannot fix invented plate mechanism/cartography or label clipping."
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "plate/geo camera moves within caps",
+      "evidence": "W11 <=5-6s/shot, dive <=1.50x, safe-margin pans."
+    },
+    "rights_readiness": {
+      "level": "conditional",
+      "scope": "inherits source rights",
+      "evidence": "Geography cleared with attribution; plates unverified P0."
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "documentary camera shots within caps",
+      "evidence": "Camera motion is not subject motion.",
+      "exceptions": [
+        {
+          "level": "not-ready",
+          "scope": "true subject/character motion",
+          "evidence": "Routed to character/AI-video dimensions; camera moves must not be presented as acting."
+        }
+      ]
+    }
+  },
+  "registry_id": "cinematic-camera"
+}

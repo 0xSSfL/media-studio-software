@@ -1,0 +1,322 @@
+{
+  "engine": "audio-darija",
+  "architecture": "creative-studio-v1",
+  "team": "C",
+  "date": "2026-12-23",
+  "status": "consolidation",
+  "summary": "Locked Badr documentary narration chain + Darija language/caption rules + -16 LUFS loudness. Helio/Youssef chain separate, never merged.",
+  "owns": [
+    "Badr locked narration splicing",
+    "Darija script/caption rules",
+    "loudnorm chain",
+    "synth bed ducking rules"
+  ],
+  "never_owns": [
+    "regenerating/modifying locked narration without owner exception",
+    "Helio/Yusuf voice in documentary (or Badr in Youssef)",
+    "fake voice fallback",
+    "TTS/generation in checks"
+  ],
+  "inputs": [
+    "owner-approved Darija master script",
+    "locked narration WAV",
+    "segment map",
+    "caption lines"
+  ],
+  "outputs": [
+    "sentence-complete spliced narration",
+    "captions.srt pattern",
+    "-16 LUFS TP-safe mix",
+    "segment/caption evidence"
+  ],
+  "interfaces": [
+    {
+      "name": "locked_narration",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/doc001-complete-narration-badr-eleven_v4-speed105.wav",
+      "kind": "locked-asset",
+      "invocation": "415.01s Ch0-8 master; splice sentence-complete only",
+      "safe_check": "existence + ffprobe duration (no decode scan)"
+    },
+    {
+      "name": "chapter_files",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice",
+      "kind": "locked-assets",
+      "invocation": "chapter{0-8}-badr-eleven_v4-{raw,speed105}.*",
+      "safe_check": "existence"
+    },
+    {
+      "name": "narration_qa",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/narration-QA.md",
+      "kind": "evidence",
+      "invocation": "Badr <VOICE_ID_FROM_CONFIG> eleven_v4, atempo=1.05, loudnorm, <credit-count-scrubbed> credits, 943/943 transcription",
+      "safe_check": "existence"
+    },
+    {
+      "name": "voice_sound",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/VOICE-SOUND.md",
+      "kind": "evidence",
+      "invocation": "Helio <VOICE_ID_FROM_CONFIG> speed 92 reserved for Yusuf, deliberately not used here",
+      "safe_check": "existence"
+    },
+    {
+      "name": "darija_guide",
+      "path": "${STUDIO_ROOT}/playbooks/darija-style-guide.md",
+      "kind": "reusable-method",
+      "invocation": "spoken Darija rules; Obsidian DRJ bank is canon (referenced, not copied)",
+      "safe_check": "existence"
+    },
+    {
+      "name": "captions_srt",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/captions.srt",
+      "kind": "data",
+      "invocation": "exact lines, storyboard-grade sync +-0.1-0.2s",
+      "safe_check": "SRT parse: cue count + timestamps"
+    },
+    {
+      "name": "qa_runner",
+      "path": "${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+      "kind": "reusable-cli",
+      "invocation": "python3 qa_runner.py <mp4> [--cuts ...] loudnorm/freeze/black JSON",
+      "safe_check": "--help only in adapter; full run is a QA decode job"
+    }
+  ],
+  "caps": [
+    "documentary_voice: {'name': 'Badr', 'id': '<VOICE_ID_FROM_CONFIG>', 'model': 'eleven_v4', 'takes_per_chapter': 1, 'atempo': 1.05, 'loudnorm': 'I=-16 TP=-1.5 LRA=11 two-pass linear measured', 'locked': True, 'splices': 'sentence-complete only'}",
+    "youssef_voice: {'name': 'Helio', 'id': '<VOICE_ID_FROM_CONFIG>', 'speed': 92, 'separate_track': True}",
+    "loudness_lufs: -16",
+    "loudness_tolerance_lufs: 0.5",
+    "true_peak_target_dbtp: -1.5",
+    "line_words: 4-11 (hard max 13 dated/legal)",
+    "caption_words_per_card: 5-7",
+    "caption_sync: storyboard-grade +-0.1-0.2s, no ASR; owner-ear final"
+  ],
+  "rights_credits": {
+    "status": "R2 CONDITIONAL/BLOCKED pending plan-at-generation proof; R3 music undecided (own synth beds only)",
+    "r2_evidence_needed": "owner invoice/account plan+dates covering 2026-12-22 generation + Badr voice terms; free plan cannot be relicensed by upgrade",
+    "credits_recorded": "<credit-count-scrubbed>"
+  },
+  "qa_acceptance": [
+    "locked source hash/duration/loudness unchanged",
+    "segment map complete, sentence-complete",
+    "-16 LUFS/TP measured on frozen MP4",
+    "caption exactness/RTL/tofu/390px",
+    "AI-voice credit present",
+    "owner ear: pronunciation, naturalness, caption sync (final)"
+  ],
+  "limitations": [
+    "no agent can listen; transcription != pronunciation",
+    "caption sync storyboard-grade, no ASR pass",
+    "plan/balance unknown; true cost unknown-not-zero",
+    "no local TTS on VM",
+    "DRJ canon in Obsidian, referenced not copied"
+  ],
+  "failure_modes": [
+    "regenerating locked audio to fit a cut",
+    "speeding voice instead of shortening line",
+    "fusha-corrected captions",
+    "crossing Badr/Helio identities",
+    "external music without licence note"
+  ],
+  "cost_time": {
+    "cash": "$0 in refinement gate; narration <credit-count-scrubbed> credits recorded, plan unknown",
+    "anchors": "B v2 -16.00 LUFS/-4.30 dBTP; C v2 -16.01/-4.35; complete narration WAV -16.04/-1.48"
+  },
+  "dependencies": [
+    "ElevenLabs connector (external, approval-gated; never in checks)",
+    "FFmpeg loudnorm",
+    "Pillow + libraqm for burned captions"
+  ],
+  "selector": {
+    "workflows": [
+      "W7",
+      "W8"
+    ],
+    "scene_types": [
+      "horizontal_minidoc",
+      "vertical_short"
+    ],
+    "methods": []
+  },
+  "evidence_file": "evidence.json",
+  "adapter": "adapter.py --check",
+  "adapter_checks": [
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/doc001-complete-narration-badr-eleven_v4-speed105.wav"
+    },
+    {
+      "type": "ffprobe_duration",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/doc001-complete-narration-badr-eleven_v4-speed105.wav",
+      "expect_s": [
+        410,
+        420
+      ]
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/chapter0-badr-eleven_v4-speed105.wav"
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/narration-QA.md"
+    },
+    {
+      "type": "path",
+      "path": "${STUDIO_ROOT}/playbooks/darija-style-guide.md"
+    },
+    {
+      "type": "srt_parse",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/captions.srt"
+    },
+    {
+      "type": "csv_header",
+      "path": "${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/narration-segments.csv",
+      "columns": [
+        "segment",
+        "master_in_s",
+        "master_out_s",
+        "output_in_s",
+        "output_out_s"
+      ]
+    },
+    {
+      "type": "subprocess",
+      "argv": [
+        "python3",
+        "${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+        "--help"
+      ],
+      "expect_contains": "usage: qa_runner.py"
+    }
+  ],
+  "global_rules": [
+    "Non-destructive: existing code/data stay in place; this folder only describes and checks them.",
+    "No moves, spending, installs, untrusted execution, generation, network fetch or heavy/full renders in adapter checks.",
+    "Generated imagery is illustration/reconstruction, never authentic; disclosure is a duty, not a licence.",
+    "Documentary and Youssef Kay3awed are separate tracks; identities, voices and anchors never cross.",
+    "Rights R1-R4 gate publishable in parallel; PASS internal != publishable != permission to scale.",
+    "Independent QA != builder; scores are diagnostics, never artistic approval; owner eye/ear final."
+  ],
+  "id": "audio-darija-music",
+  "folder": "audio-darija",
+  "name": "Audio: Darija voice, captions, loudnorm, music",
+  "kind": "engine",
+  "status_detail": "operational-locked_R2-R3-blocked_owner-ear-final",
+  "implementation_paths": [
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/doc001-complete-narration-badr-eleven_v4-speed105.wav",
+      "exists": null,
+      "role": "locked_narration",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice",
+      "exists": null,
+      "role": "chapter_files",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/narration-QA.md",
+      "exists": null,
+      "role": "narration_qa",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/cinematic-doc-v2/04-voice/VOICE-SOUND.md",
+      "exists": null,
+      "role": "voice_sound",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/playbooks/darija-style-guide.md",
+      "exists": null,
+      "role": "darija_guide",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/experiments/doc001-refinement-gate/team-b-horizontal/captions.srt",
+      "exists": null,
+      "role": "captions_srt",
+      "reuse": "consolidation",
+      "external": true
+    },
+    {
+      "path": "${STUDIO_ROOT}/${STUDIO_ROOT}/shared-assets/qa/qa_runner.py",
+      "exists": null,
+      "role": "qa_runner",
+      "reuse": "consolidation",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "owner-approved Darija master script",
+      "locked narration WAV",
+      "segment map",
+      "caption lines"
+    ],
+    "outputs": [
+      "sentence-complete spliced narration",
+      "captions.srt pattern",
+      "-16 LUFS TP-safe mix",
+      "segment/caption evidence"
+    ]
+  },
+  "rights": {
+    "status": "conditional",
+    "notes": "R2: ElevenLabs plan-at-generation unknown P0. R3: music licence TBD. Pronunciation owner-ear final."
+  },
+  "qa": [
+    "locked source hash/duration/loudness unchanged",
+    "segment map complete, sentence-complete",
+    "-16 LUFS/TP measured on frozen MP4",
+    "caption exactness/RTL/tofu/390px",
+    "AI-voice credit present",
+    "owner ear: pronunciation, naturalness, caption sync (final)"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "consolidation",
+      "scope": "locked documentary narration + Youssef voice chain pieces",
+      "evidence": "Badr/Eleven v4 chain locked; Helio speed-92 chain separate."
+    },
+    "preview_validation": {
+      "level": "conditional",
+      "scope": "narration/caption proofs",
+      "evidence": "DOC-001 narration 6:55 approved/locked, never regenerate; owner ear is final for pronunciation."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "voice assets locked; music unfinished",
+      "evidence": "Synth beds cleared by provenance but unfinished; music licence TBD."
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "audio mix/loudness rendering",
+      "evidence": "-16 LUFS / true-peak QA; caption sync storyboard-grade, no ASR yet."
+    },
+    "rights_readiness": {
+      "level": "conditional",
+      "scope": "voice/music rights",
+      "evidence": "R2 ElevenLabs plan-at-generation unknown; R3 music licence TBD.",
+      "exceptions": [
+        {
+          "level": "blocked",
+          "scope": "publishable music use until licence captured",
+          "evidence": "Music route scoped block; narration engineering remains available."
+        }
+      ]
+    },
+    "production_readiness": {
+      "level": "conditional",
+      "scope": "internal narration production",
+      "evidence": "Publishable use waits on R2/R3 evidence and owner ear gate."
+    }
+  },
+  "registry_id": "audio-darija-music"
+}

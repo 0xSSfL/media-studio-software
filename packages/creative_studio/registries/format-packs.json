@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-23",
+  "format_packs": [
+    {
+      "id": "documentary",
+      "name": "Moroccan curiosity documentary (منين جات هادي؟ — brand subject to owner approval)",
+      "status": "consolidation",
+      "identity": "No recurring presenter; Yusuf identity never enters. Generated imagery = صور توضيحية illustration, never evidence.",
+      "formats": [
+        {
+          "id": "horizontal-minidoc",
+          "spec": "1920x1080, 16:9, 30fps, 6-10min target, full-screen varied imagery, minimal text"
+        },
+        {
+          "id": "vertical-short",
+          "spec": "1080x1920 native, full-bleed, safe-zone, 390px legible, no dashboard/panels"
+        }
+      ],
+      "capabilities": [
+        "ai-imagery-video-hybrid",
+        "geography",
+        "motion-design-science-typography",
+        "cinematic-camera",
+        "audio-darija-music",
+        "rendering-compositing-editing",
+        "independent-qa"
+      ],
+      "voice": "Badr (ElevenLabs <VOICE_ID_FROM_CONFIG>) + Eleven v4, atempo 1.05, -16 LUFS; DOC-001 narration locked/frozen.",
+      "gates": [
+        "anchor QA before variants",
+        "per-plate fact gate",
+        "diagram <=7%/<=3s",
+        "independent QA PASS internal != publishable",
+        "rights R1-R4 + owner eye/ear + publish approval"
+      ],
+      "evidence": "Fog-water v2 B/C historical baseline evidence only — not universal target, Chapters 1-8 scaling not authorised.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "documentary plate/geography/hybrid method pieces",
+          "evidence": "Editorial/photoreal plates + real geography + hybrid Darija proven in proofs."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "fog-water B/C v2 internal proofs",
+          "evidence": "B 7.9 / C 8.0 internal PASS, FAIL publishable; historical evidence, not universal target."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "plates/geography/voice assets",
+          "evidence": "Geography cleared with attribution; plates unverified, recurring face conditional."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "1080p horizontal/vertical assembly",
+          "evidence": "Bespoke builders proven; shared-template integration untested."
+        },
+        "rights_readiness": {
+          "level": "blocked",
+          "scope": "publishable rights R1-R4",
+          "evidence": "Rights readiness 3.5/10 FAIL."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "publishable release and Chapters 1-8 scaling",
+          "evidence": "Owner eye/ear + rights + publish approval pending.",
+          "exceptions": [
+            {
+              "level": "conditional",
+              "scope": "internal segment proofs",
+              "evidence": "Proof production may proceed within gates; scaling/publishing may not."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "youssef",
+      "name": "Youssef Kay3awed Darija storytelling",
+      "status": "consolidation",
+      "identity": "Yusuf design B (~24, curly dark hair, light stubble, mustard-yellow hoodie, jeans, notebook) in-scene acting/talking every video; supporting cast clearly distinct; only Yusuf curly hair + yellow hoodie. Never crosses into documentary.",
+      "formats": [
+        {
+          "id": "what-if-episode",
+          "spec": "ماذا لو مع يوسف 8-12min what-ifs, Morocco angle, question titles"
+        },
+        {
+          "id": "heart-story",
+          "spec": "heart stories (e.g. الدارت with Mama Khadija)"
+        }
+      ],
+      "capabilities": [
+        "character-3d-animation",
+        "geometry-assets",
+        "materials-lighting-environments",
+        "audio-darija-music",
+        "rendering-compositing-editing",
+        "independent-qa"
+      ],
+      "voice": "Helio <VOICE_ID_FROM_CONFIG> speed 92; full AI voice only; one speaker, short line per clip.",
+      "gates": [
+        "hero frame gate before scale",
+        "distinct faces",
+        "Moroccan realism (no outdoor shoes on tapis, real bimetallic 10dh coin, wide framing)",
+        "owner verdict on movement/style"
+      ],
+      "evidence": "EP001 keepers 7A-7C/8, 1-6 rushed/cloned, route undecided. EP004 hero asset FAIL 4.7/10 (asset/production dimension only; rigging/preview engineering remains available).",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "preview",
+          "scope": "character rigging/acting + voice chain",
+          "evidence": "Taziri/Bob/Yusuf rigging available at preview tier; EP001 keepers 7A-7C/8 exist."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "preview clips/keepers only",
+          "evidence": "No owner-approved character motion; EP001 1-6 rushed/cloned."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "Yusuf/cast assets",
+          "evidence": "Design B locked; professional hero asset not proven.",
+          "exceptions": [
+            {
+              "level": "fail",
+              "scope": "EP004 hero v3 asset",
+              "evidence": "QA FAIL 4.7/10; scopes to that asset/production gate, not the pack or engine."
+            }
+          ]
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "preview genuine-3D renders",
+          "evidence": "Native 1080p Cycles character animation blocked on CPU."
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "character/voice route rights",
+          "evidence": "Ledger required before monetisation."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "episode scaling / EP004 production",
+          "evidence": "Hero gate + owner movement/style verdict pending; proof work may proceed."
+        }
+      }
+    },
+    {
+      "id": "future-format",
+      "name": "Future format pack (proposal template)",
+      "status": "proposal",
+      "identity": "New style bible + selector rows + assembly workflow + QA profile on same kernel; no new kernel per format; never merge existing identities.",
+      "formats": [],
+      "capabilities": [
+        "studio-kernel",
+        "independent-qa",
+        "knowledge-plane"
+      ],
+      "voice": "Defined per pack before production; rights captured at generation.",
+      "gates": [
+        "one proof segment",
+        "independent QA",
+        "owner gate",
+        "rights ledger before render"
+      ],
+      "evidence": "Roadmap Phase 6 only after publishable + reuse gates.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "proposal",
+          "scope": "template on existing kernel",
+          "evidence": "No format adopted yet."
+        },
+        "preview_validation": {
+          "level": "proposal",
+          "scope": "one proof segment required",
+          "evidence": "Roadmap Phase 6 only after publishable + reuse gates."
+        },
+        "asset_quality": {
+          "level": "proposal",
+          "scope": "style bible/assets undefined",
+          "evidence": "Defined per pack before production."
+        },
+        "rendering_capacity": {
+          "level": "proposal",
+          "scope": "selector/assembly profile undefined",
+          "evidence": "No new kernel per format."
+        },
+        "rights_readiness": {
+          "level": "proposal",
+          "scope": "rights captured at generation",
+          "evidence": "Ledger before render."
+        },
+        "production_readiness": {
+          "level": "proposal",
+          "scope": "future format production",
+          "evidence": "Owner topic choice + proof + QA + owner gate required."
+        }
+      }
+    }
+  ],
+  "dimensional_status_version": "1.1",
+  "status_model_ref": "registries/capabilities.json#status_model",
+  "example_registry": true,
+  "path_note": "Example/sanitised registry: package-relative paths ship in this package (exists=true). ${..._ROOT} paths are external to the package: exists=null means unverified in this checkout (not drift); set the root via environment/config and set exists true/false in your live copy to enable drift detection for them. Voice IDs and credit counts scrubbed."
+}
