@@ -1,0 +1,42 @@
+# Optional dependencies for media_intelligence.
+# The stdlib core (smi.py catalogue/comments, captions.py, merge_score.py,
+# qa_runner.py probe/scans/loudnorm, asr.py/design.py import + config) runs
+# with NO third-party packages: Python 3.10+ stdlib + ffmpeg/ffprobe on PATH.
+#
+# Install only what you need, e.g.:
+#   pip install -r requirements.lock.txt        # everything below
+# Pins are the relevant subset of the verified gate1-diy lockfile
+# (faster-whisper stack), minus opencv (not used by this package).
+# Pillow was not in that lockfile; pinned to the locally verified version.
+# System tools (not pip): ffmpeg/ffprobe; yt-dlp standalone release
+# 2026.12.12 (see README.md) for extract-scenes.sh.
+
+# --- design.py (slide rendering) ---
+Pillow==10.2.0
+
+# --- qa_runner.py motion metrics; asr.py WAV loading fast path ---
+numpy==2.2.6
+
+# --- asr.py (faster-whisper + transitive pins from gate1-diy lock) ---
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+onnxruntime==1.32.0
+av==19.1.0
+anyio==4.16.0
+click==8.5.1
+filelock==4.7.0
+flatbuffers==26.12.11
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore2==2.18.1
+httpx2==2.18.1
+idna==3.22
+packaging==26.4
+protobuf==7.37.1
+PyYAML==6.0.5
+tqdm==4.70.2
+truststore==0.10.5
+typing_extensions==4.16.0
