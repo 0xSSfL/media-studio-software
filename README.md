@@ -1,0 +1,56 @@
+# media-studio-software (private)
+
+Independently owned software for shared media intelligence, clipping and
+creative-studio production. Any authorised agent (Muse, Rally, future agents)
+or a human in a plain terminal can operate these tools: standard CLI,
+structured JSON in/out, documented interfaces, no platform dependency in
+core code.
+
+## Packages
+
+- `packages/media_intelligence/` — deterministic media analysis: catalogue
+  statistics, video forensics (cuts/silence/freeze/loudness), comment
+  coverage, scene extraction, ASR + RTL captions, shared QA. Evidence
+  envelope `smi/1`: measurements with provenance/confidence/limitations;
+  interpretation is a separate LLM layer, never baked into measurements.
+- `packages/clipping/` — moment-selection and clip-QA primitives, hybrid
+  long-form prefilter, editorial prompts. Source audio/voices/reactions are
+  preserved; no generated dialogue or synthetic substitution.
+- `packages/creative_studio/` — studio kernel (capability registries,
+  contracts, drift verification), documentary-graphics production template,
+  reusable production prompts and character specifications.
+
+`tools/` holds repo utilities (secret scanner). `prompts/` holds versioned
+agent workflows. Knowledge/research/decisions live in Obsidian; private
+assets/backups in Dropbox; this repo is software only.
+
+## Quick start
+
+Requirements: Python 3.12 (stdlib core), ffmpeg/ffprobe for media analysis.
+Optional pinned dependencies per package (`requirements.lock.txt`) enable
+ASR/caption rendering; nothing is installed automatically.
+
+```bash
+make test            # all package test suites, stdlib only
+make scan-secrets    # pre-commit secret/PII scan over tracked files
+```
+
+Each package README documents install, CLI usage, JSON contracts and agent
+invocation examples.
+
+## Boundaries
+
+- No credentials, operational databases, private research, third-party
+  media, model weights, binaries or PII in this repo — ever.
+- External tools (yt-dlp, ffmpeg, faster-whisper, Blender) are documented
+  pinned dependencies, never vendored. See `THIRD_PARTY_NOTICES.md`.
+- YouTube Data API access lives in the companion
+  `global-intelligence-engine` repo (portable adapter, env-var credential,
+  quota + retention policy) and is consumed via its documented interface,
+  not copied here.
+- Provenance of every extracted file: `docs/provenance.md` plus per-package
+  `PROVENANCE.md`.
+
+## Licence
+
+Proprietary, all rights reserved. See `LICENSE`.

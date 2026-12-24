@@ -1,0 +1,52 @@
+# credentials / environment
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*secret*
+!tools/scan_secrets.py
+!SECURITY.md
+
+# operational data
+*.db
+*.sqlite
+*.jsonl
+config.json
+state.json
+reports/
+exports/
+backups/
+cache/
+
+# media / assets / models / binaries
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.blend
+*.zip
+*.tar.*
+models/
+*.onnx
+*.bin
+yt-dlp
+blender*
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/
