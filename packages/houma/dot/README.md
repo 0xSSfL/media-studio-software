@@ -21,6 +21,15 @@ episode-neutral. Everything else is the handoff code as delivered.
 | `cafe_textures.py` / `cafe_projection.py` / `cafe_finish.py` / `cafe_export_meta.py` | café texture maps, camera projection/anchors, plate finish, stage metadata export |
 | `exterior_weather.py` | wet cobbles + registered planter overflow |
 | `config.py` / `job.py` / `audio_timing.py` / `proof.py` | new: env paths, deterministic job manifest/shard receipts/resume, hash-keyed stem timing, native H+V proof render |
+| `p3_acting.py` | two-carrier/seated/walk solver (Phase 3 import, path-only adaptation) |
+| `p3_props.py` + `p3_props_geometry.py` + `p3_props_raster.c` / `p3_cinema_strain_raster.c` | projected 3D props (sofa/dolly/cushion/receipt), C rasterizer, atlas fallback; locked strain-insert shader |
+| `p3_props_blender.py` | editable Blender furniture export from same mesh source (no round-trip) |
+| `p3_stair_world.py` / `p3_stair_render.py`, `p3_street_world.py` / `p3_street_finish.py` / `exterior_finish.py` | stairwell + street/alley Blender worlds, plate render/finish, aperture matte |
+| `director3.py` / `p3_cinema.py` | **EPISODE EXAMPLES** (Free Delivery director, illustrated inserts/cover) — not generic engines |
+| `ground.py` / `carry.py` / `prop_kit.py` / `staging.py` / `env_kit.py` / `execution.py` | generalized supports, N-carrier carrying/transfer, prop kinds/door/cart, native H/V staging, plate jobs/anchors, chunk/cache/checkpoint planning (asset-free) |
+| `grip_motion.py` | grip attachment to actual palm (0 detached), spring secondary motion, keyframe tracks, chair-spin state |
+| `barber_props.py` + `barber_props.json` | painted barber prop kinds (scissors/spray/comb/ticket/cape/chair) with grip anchors |
+| `barbershop_world.py` | procedural Blender barbershop set: 5 native plates (wide/medium/close/portrait/portrait_close) + projected anchors; run under `BLENDER_BIN` |
 
 Assets are **not in git**. `HOUMA_ASSETS` = cast tree
 (`houma-excellence/`: `production/renderer.py` + `assets-v2/`) or a root
@@ -31,4 +40,4 @@ plate-dependent paths fail honestly and the proof render uses a
 labelled Phase-1 substitute plate. Silent audio is never publishable.
 
 Entry point: `../cli.py render|proof|thumbnail|insert|plates|audio-timing|join|verify-native`.
-Status/limits: `../DOT-INTEGRATION.md`.
+Status/limits: `../DOT-INTEGRATION.md` + `../docs/FREE-DELIVERY-INTEGRATION.md`.

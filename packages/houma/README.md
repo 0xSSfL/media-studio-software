@@ -10,7 +10,11 @@ Dot integration (2026-12-25): production modules imported in `dot/`
 (performance/faces/look/props2/cinema2/insert/cover/join/verify/Blender
 builders/textures/projection/weather) behind `cli.py
 proof|thumbnail|insert|plates|audio-timing|join|verify-native`
-(`HOUMA_ASSETS`/`BLENDER_BIN`); contract/gate layer in `scene_config.py`
+(`HOUMA_ASSETS`/`BLENDER_BIN`); Phase-3 Free Delivery + barber-queue modules integrated 2026-12-25
+(generalized carry/ground/prop/staging/env/execution, grip motion,
+barber props, barbershop Blender world; `director3`/`p3_cinema` are
+labelled episode examples) — catalogue in
+`docs/FREE-DELIVERY-INTEGRATION.md`. Contract/gate layer in `scene_config.py`
 / `packaging_gate.py`. Native H+V proof executed on a labelled
 substitute Phase-1 plate (9 Blender plates missing, silent, not
 publishable); catalogue + blocked list in `DOT-INTEGRATION.md`.

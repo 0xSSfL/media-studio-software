@@ -73,3 +73,13 @@ director measured ≈0.19 s/frame with quantized poses.
   proportions/reach, V blocking, anti-locked-shot, thumbnail baseline),
   docs/BIBLE-CORRECTIONS.md (cast identity exact), docs/WALK-CYCLE-
   PROP-LIBRARY-GAP.md; `dot/walk.py` minimal gait helper (stance-pin).
+
+## Phase 3 + barber-queue integration (2026-12-25)
+
+Free Delivery staging copied per its director checklist, plus
+`grip_motion`/`barber_props` (character lane, 0px grips) and
+`barbershop_world` (env lane, 5 native plates + anchors). Full
+catalogue/status/limits: `docs/FREE-DELIVERY-INTEGRATION.md`.
+`director3.py`/`p3_cinema.py` are episode examples, not generic
+engines. CLI surface for free-delivery/plates not wired (episode
+director needs story/cues from assets root) — open decision.
