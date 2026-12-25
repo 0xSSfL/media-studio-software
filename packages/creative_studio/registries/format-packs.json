@@ -197,6 +197,69 @@
           "evidence": "Owner topic choice + proof + QA + owner gate required."
         }
       }
+    },
+    {
+      "id": "houma",
+      "name": "Houma (الحومة) GPI storytelling",
+      "status": "consolidation",
+      "identity": "Owner-approved Director cast, unchanged; never merge with Yusuf/documentary identities. Branding/channel profile proposed, handle unverified.",
+      "formats": [
+        {
+          "id": "horizontal-native",
+          "spec": "1920x1080 native plate+anchors, 24fps (Dot Phase2) / episode clock declared in scene config"
+        },
+        {
+          "id": "vertical-native",
+          "spec": "1080x1920 native plate+anchors, separately blocked, never a crop"
+        }
+      ],
+      "capabilities": [
+        "houma-layered-production",
+        "audio-darija-music",
+        "independent-qa",
+        "rendering-compositing-editing"
+      ],
+      "voice": "ElevenLabs selected; current Dot masters silent placeholders, replaceable by filename/slot.",
+      "gates": [
+        "scene-config valid",
+        "packaging gate PASS",
+        "independent QA",
+        "owner eye/ear",
+        "rights + publish approval"
+      ],
+      "evidence": "EP2/EP3 milestones not publishable; Phase1/Phase2 handoff 2026-12-25 owner-accepted visual benchmark, silent.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "layered production pieces",
+          "evidence": "renderer in repo; Dot code in handoff pending import"
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "silent native H/V masters",
+          "evidence": "Phase1/Phase2 benchmark acceptance"
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "cast/plates/props",
+          "evidence": "restore required; identity locked"
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "native H/V shard rendering",
+          "evidence": "measured in handoff environment only"
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "publish rights",
+          "evidence": "voice/music/branding open"
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "publishing",
+          "evidence": "owner ear + rights + publish approval pending"
+        }
+      }
     }
   ],
   "dimensional_status_version": "1.1",

@@ -18,11 +18,11 @@ import studio_v1 as k  # noqa: E402
 
 
 class TestRegistries(unittest.TestCase):
-    def test_nine_engines_plus_services(self):
+    def test_ten_engines_plus_services(self):
         caps = k.list_capabilities()
         engines = [c for c in caps if c["kind"] == "engine"]
         services = {c["id"] for c in caps if c["kind"] == "service"}
-        self.assertEqual(len(engines), 9)
+        self.assertEqual(len(engines), 10)  # + houma-layered-production 2026-12-25
         self.assertTrue({"studio-kernel", "independent-qa",
                          "knowledge-plane", "publishing-analytics"} <= services)
 

@@ -31,6 +31,12 @@ tools instead of re-fetching.
 - Documentary-graphics production template with scene schema validation.
 - Reusable production prompts and character specifications.
 
+## Houma production — packages/houma
+
+- `python3 packages/houma/cli.py validate-scene|validate-contract|validate-receipt <file.json>` — Dot contract validation, JSON envelope.
+- `python3 packages/houma/cli.py gate|package <master.mp4> --format H|V --fps 24 --expected-frames N --audio silent-slot` — ffprobe packaging gate; FAIL packages nothing.
+- Capability catalogue + handoff status: `packages/houma/DOT-INTEGRATION.md`. Rendering is not CLI-exposed until Dot assets/renderer are imported and proof-rendered.
+
 ## Interpretation layer
 
 Deterministic output carries `interpretation: null`. Agents fill that

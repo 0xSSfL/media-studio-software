@@ -1,6 +1,6 @@
 # Capability inventory — media-studio-software
 
-Honest status as of 2026-12-24 (sync audit Lane B update: language_bridge integrated, full suite 173 tests), from actual code in this repo.
+Honest status as of 2026-12-25 (Dot/Houma integration increment; baseline at dacbc6a was 191 tests, correcting the stale 173), from actual code in this repo. Handoff-only capabilities are labelled as such and never counted as in-repo proof.
 Classes: **implemented+tested** (code + passing tests + real invocation),
 **implemented-unverified** (code exists, not proven operationally),
 **partial**, **external dependency** (capability lives outside this repo),
@@ -21,11 +21,11 @@ before any commercial distribution.
 
 | Class | Count |
 |---|---|
-| implemented+tested | 13 |
-| implemented-unverified | 5 |
-| partial | 5 |
-| external dependency | 9 |
-| missing | 7 |
+| implemented+tested | 16 |
+| implemented-unverified | 8 |
+| partial | 8 |
+| external dependency | 10 |
+| missing | 8 |
 
 ## media_intelligence
 
@@ -52,6 +52,7 @@ before any commercial distribution.
 |---|---|---|---|
 | `clipmint_components.py` candidate/edit primitives (silences, local clips, edit cuts, caption groups, score caps, remap) | implemented+tested | 58 tests; clean-room components, not a pipeline | proprietary; Clipmint MIT attribution in PROVENANCE |
 | `hybrid.py` moment candidate selection over supplied signals/segments (arms comparison) | implemented+tested | 8 tests; clean-env JSON invocation; transcript arm honestly skipped without segments | proprietary; ffmpeg signal extraction external |
+| `quality_gate.py` + `package_clip.py` ffprobe-verified packaging gate (FAIL = nothing packaged) | implemented+tested | dacbc6a; fixture-render tests; cadence/CRF not ffprobe-measurable, no CI enforcement | proprietary; ffprobe external |
 | Moment-selection rubric + editing playbook prompts | partial | prompts exist; editorial judgement remains agent/owner, no autonomous quality proof | proprietary |
 | Autonomous livestream understanding (chat velocity, OCR, reactions) | missing | no chat/OCR/reaction runners | — |
 | Source↔clip alignment | missing | known SMI gap; no alignment code | — |
@@ -80,6 +81,20 @@ before any commercial distribution.
 | Channel profile contract `channel-profile/1` + validator CLI | implemented+tested | 13 tests; both examples validate; stdlib only | proprietary |
 | Example profiles (Youssef real, SAMPLE clipping) | implemented+tested | validated in tests; sample is not a brand commitment | proprietary |
 | Channel recommendation / portfolio planning | missing | agent + GIE evidence responsibility; deliberately not software here | — |
+
+## houma
+
+| Capability | Class | Evidence / limits | Licence |
+|---|---|---|---|
+| Scene-config / specialist-contract / receipt validators + JSON CLI (`scene_config.py`, `cli.py`) | implemented+tested | Dot contracts generalised 2026-12-25; native H/V, clock, solved-contact, silent-voice rules; shape only, no artistic judgement | proprietary |
+| Original-animation packaging gate (`packaging_gate.py`, CLI `gate`/`package`) | implemented+tested | ffprobe native raster/fps/frames/audio-slot; FAIL packages nothing; ffmpeg fixture tests; silence/quality/rights not measured | proprietary; ffprobe external |
+| EP2/EP3 layered raster renderer + 217-part rig (`production/`) | implemented-unverified | milestones, not publishable; media in D18, no renderer behaviour tests in git; vertical-only, hardcoded staging | proprietary; Pillow/numpy external |
+| Dot procedural Blender environments + native H/V plates/anchors | implemented-unverified | handoff code + owner-accepted silent Phase2 benchmark; NOT imported, assets absent from extracted handoff, not re-rendered here; Cycles CPU plate cost, no Eevee on VM | proprietary code; Blender GPL external |
+| Dot IK performance + material/face layer + SVG props/contacts + cinema compositor | implemented-unverified | handoff performance/character_look/props2/cinema2; pending import + asset restore + proof render; 2D cast, mouth is not lip-sync | proprietary; Pillow/NumPy/SciPy, librsvg/Cairo external |
+| Illustrated insert + thumbnail (Dot) | partial | handoff SVG insert/cover proven in benchmark; pose-specific, not a general thumbnail system; branding still proposed | proprietary |
+| Shard render/join/verify (Dot) | partial | shard-compat rules ported+tested in `scene_config.py`; join/verify scripts not yet ported; no job manifest/resume | proprietary; ffmpeg external |
+| Houma voice (ElevenLabs) | external dependency | selected provider; Dot masters silent placeholders, no approved takes yet | external service terms |
+| Publishable Houma episode path | missing | voice, rights, owner ear, renderer import + independent QA pending | — |
 
 ## Cross-cutting external dependencies
 
