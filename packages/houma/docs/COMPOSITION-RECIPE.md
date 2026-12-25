@@ -267,3 +267,12 @@ continuously-changing poses, handoff director ≈ 0.19 s/frame with
 quantized poses **[measured: DOT-INTEGRATION]**. Shard by process
 (`dot/job.py` manifest/resume, `join_chunks.py` stream-copy join exist)
 **[measured]**; quantize pose parameters to hit caches **[inferred]**.
+
+
+## C2 traps (2026-12-25)
+- `flip=True` swaps hand sides: mirror grip targets or IK silently clamps.
+- Souad cannot floor-pick (arm 0.16h); bounce/raise props to her hands.
+- Wide-prop side grips near top rim, not mid-height.
+- `exterior_*_front.png` = transparent FG occluder, plate is `.jpg`.
+- `cli.py join` needs picture-only chunks; mux silent slot after join.
+- Caption glyph check: `…`, `—` missing Noto Sans Arabic Bold; `؟` missing Noto Kufi Arabic Bold.

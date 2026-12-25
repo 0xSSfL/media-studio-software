@@ -72,6 +72,7 @@ def check_kit(dest,frames,fps):
 
 
 def compare_native(h,v,n,fps,board_path=None):
+    board_path=Path(board_path) if board_path else None
     # Three shorts require at least two informative, matching samples before flagging.
     chosen=sorted(set(min(n-1,max(0,int(n*x))) for x in (.08,.28,.51,.73,.91)))
     test=[]; thumbs=[]
