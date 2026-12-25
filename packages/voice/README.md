@@ -1,0 +1,88 @@
+# Voice providers — reusable, provider-neutral
+
+Character voice synthesis for Houma and future channels. **Both
+providers are maintained; neither is the single provider.** Quality was
+owner-approved for both routes on 2026-12-25; selection per character
+remains the owner's ear.
+
+| Provider | Default model | Cost basis (observed 2026-12-25) | Commercial use |
+|---|---|---|---|
+| ElevenLabs | `eleven_v4` | 1 credit/character (A1 auditions: 36 chars = 36 credits) | Verify plan terms + voice rights before publish |
+| Fish Audio | `fish-audio/s3-pro:free` via OpenRouter | $0 evaluation; paid equivalent $15 / million UTF-8 bytes | **Free route: non-commercial evaluation only**; community voice provenance unverified |
+
+Rates are configurable and are estimates only — confirm with the
+provider before any generation/spend. No generation happens in this
+package or its tests.
+
+## Design
+
+- `voice.py` — stdlib only, no network calls, no stored credentials.
+  - `VoiceProvider` protocol: `estimate()`, `prepare()`,
+    `synthesize(request, transport, credential)`.
+  - `prepare()` returns a credential-free `PreparedRequest` plan
+    (method, URL, credential header *name*, body, estimate, warnings)
+    that is safe to log, diff and unit-test offline.
+  - `synthesize()` hands the plan plus a caller-supplied credential to
+    a caller-supplied transport callable; the caller owns HTTP,
+    retries, redirect policy and credential retrieval (env var /
+    credential store / connector surrogate).
+  - Fish emotion directions use S3 `[bracket]` syntax
+    (`SynthesisRequest(emotion="dry, sarcastic")`); an existing bracket
+    direction in the text is not doubled.
+- `character-voice-catalogue.schema.json` (`character-voice-catalogue/1`)
+  + `validate_catalogue()` / `load_catalogue()` / `resolve_voice()`.
+  Per character, per provider: voice reference, label, model, status
+  (`candidate`/`selected`/`locked`/`retired`) and a mandatory rights
+  record (`commercial_use` true/false/null-verify + basis). At most one
+  selected/locked voice per character per provider. Credential fields
+  and unknown fields are rejected.
+- `timing-cues.schema.json` (`voice-timing-cues/1`) +
+  `validate_cues()` / `cues_from_timing()` — ordered, non-overlapping
+  dialogue lines with measured start/end seconds, the audio stem's
+  sha256, expression, and mouth cues for a renderer (Houma/Dot).
+  `mouth_cue_source` is mandatory with mouth cues
+  (`forced-alignment` / `provider-timestamps` / `manual` /
+  `placeholder`); placeholder movement is labelled, never passed off
+  as alignment. `cues_from_timing()` consumes the entries produced by
+  `packages/houma/dot/audio_timing.timing()`.
+- `config.example.json` (`voice-config/1`) — env-var **names** only,
+  per-provider defaults/rates and spend limits. Copy to a private,
+  gitignored `config.json`; `validate_config()` rejects literal
+  credential values.
+
+## Boundaries
+
+- Committed catalogues/examples carry placeholder voice references
+  only (`examples/houma-cast.example.json` records the 2026-12-25
+  audition pools by label). Real voice IDs live in a private,
+  uncommitted catalogue; a placeholder can never be
+  `selected`/`locked`, and `SynthesisRequest` refuses placeholders.
+- One speaker per synthesis call; record model/settings/pace per take;
+  never regenerate an approved/locked take (replace the stem and its
+  timing cues together — cues carry the stem sha256).
+- Normalize loudness in the mix; audition stems varied widely
+  (−27.7 to −14.3 LUFS in A1).
+
+## Use
+
+```python
+import sys; sys.path.insert(0, "packages/voice")
+from voice import SynthesisRequest, get_provider, load_catalogue, resolve_voice
+
+catalogue = load_catalogue("private/houma-cast.json")   # uncommitted
+entry = resolve_voice(catalogue, "amin", "elevenlabs")
+provider = get_provider("elevenlabs")
+request = SynthesisRequest(text="أنا شبعان.", voice_ref=entry["voice_ref"],
+                           character_id="amin", model=entry.get("model"))
+print(provider.estimate(request))   # credits, before any spend
+plan = provider.prepare(request)    # credential-free, safe to log
+# audio = provider.synthesize(request, my_transport, credential_from_env)
+```
+
+## Tests
+
+```bash
+(cd packages/voice && python3 -m unittest discover -s tests)
+```
+
+Offline, stdlib only, fake transport. Also covered by `make test`.

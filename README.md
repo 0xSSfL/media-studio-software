@@ -22,6 +22,11 @@ core code.
 - `packages/creative_studio/` — studio kernel (capability registries,
   contracts, drift verification), documentary-graphics production template,
   reusable production prompts and character specifications.
+- `packages/voice/` — provider-neutral character voice synthesis:
+  ElevenLabs (`eleven_v4`) and Fish Audio (`s3-pro`, free route is
+  non-commercial evaluation only) adapters behind one protocol,
+  character voice catalogue + timing/lip-sync cue contracts.
+  Credential-free request plans, offline tests, placeholders only.
 - `packages/houma/` — Houma (الحومة) own-code production: layered-raster
   renderer v2, 217-part character-asset pipeline, clean-plate environments,
   EP2/EP3 episode builders (development milestones, not publishable),
