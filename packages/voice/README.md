@@ -89,3 +89,16 @@ Offline, stdlib only, fake transport. Also covered by `make test`.
 
 ## Character Voice Bible gate
 Retrieve Obsidian `Knowledge/Domains/media-production/audio/Character Voice Bible.md` before dialogue. Character IDs houma-amin/souad/hassan/taher, doc-narrator. Candidates pending owner ear unless APPROVED-LOCKED in bible.
+
+## Native production layer (`production.py`)
+Voice-first: `DialogueLine` (original text preserved) ->
+`apply_pronunciation` (validated entries only, provider-specific never
+leaks across Fish/ElevenLabs, proposed/rejected never applied) ->
+`plan_lines` (catalogue resolution, cache key, selective regeneration:
+cached lines `reuse`, changed lines only `generate`) ->
+`voice_first_timeline` (shot timing from measured stem durations,
+expression/reaction pauses, mouth cues labelled `placeholder` until
+provider timestamps/forced alignment) -> `captions_srt`, `mix_plan`
+(ffmpeg stem delays + loudnorm, music/SFX slots), `usage_ledger`
+(usage/cost/licensing per line). Obsidian Character Voice Bible +
+Darija pronunciation knowledge are canonical inputs; Drive holds stems.
