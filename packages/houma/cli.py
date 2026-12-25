@@ -124,6 +124,36 @@ def _dot_command(args):
                     f"{' '.join(cmd)} failed: {proc.stderr[-800:]}"])
         result["art_dir"] = str(config.art_dir())
         return _emit(args.cmd, True, result=result)
+    if args.cmd == "light-tea":
+        # Integrated Light Tea reproduction: dot/director2.py shards in
+        # parallel + join_chunks verify. HOUMA_ASSETS = editable-project
+        # root (art/ + houma-excellence/). Silent, never publishable.
+        import os, time
+        out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
+        root = config.assets_root()
+        if not root or not (root / "art").is_dir():
+            raise FileNotFoundError("HOUMA_ASSETS must point at Light Tea editable-project root containing art/")
+        # extract locked inserts if needed
+        for fmt, src in (("H","cinema2_cuff-insert-H-locked.mkv"),("V","cinema2_cuff-insert-V.mp4")):
+            d = root / "art" / f"insert-{fmt}"
+            if not d.is_dir() or len(list(d.glob("*.png"))) < 72:
+                d.mkdir(parents=True, exist_ok=True)
+                sp.run(["ffmpeg","-v","error","-y","-i",str(root/"art"/src),str(d/"%03d.png")],check=True)
+        env = dict(os.environ); env["HOUMA_ASSETS"]=str(root); env["HOUMA_SOURCE"]=str(root/"houma-excellence")
+        jobs=[]; t0=time.time()
+        for fmt,vert in (("H",[]),("V",["--vertical"])):
+            for i,(s,e) in enumerate(((0,864),(864,1728))):
+                chunk=out/f"light-tea-{fmt}{i}.mp4"
+                jobs.append((fmt,chunk,sp.Popen([sys.executable,str(HERE/"dot"/"director2.py"),*vert,"--start",str(s),"--end",str(e),"--out",str(chunk)],env=env,stdout=sp.PIPE,stderr=sp.STDOUT,text=True)))
+        for fmt,chunk,proc in jobs:
+            o,_=proc.communicate()
+            if proc.returncode: raise RuntimeError(f"director2 {chunk} failed: {o[-800:]}")
+        import join_chunks
+        results={}
+        for fmt,profile,name in (("H","landscape","Light-Tea-1920x1080-integrated.mp4"),("V","portrait","Light-Tea-1080x1920-integrated.mp4")):
+            results[fmt]=join_chunks.join([str(out/f"light-tea-{fmt}0.mp4"),str(out/f"light-tea-{fmt}1.mp4")],str(out/name),profile,24,1728)
+        return _emit(args.cmd, all(r["ok"] for r in results.values()),
+                     result={"formats":results,"elapsed_s":round(time.time()-t0,1),"publishable":False,"audio":"silent-slot"})
     if args.cmd == "audio-timing":
         import audio_timing
         result = audio_timing.timing(args.stems, gap_seconds=args.gap)
@@ -181,6 +211,8 @@ def main(argv=None):
     p.add_argument("--textures-only", action="store_true")
     p.add_argument("--cameras", nargs="+",
                    default=["wide", "medium", "portrait", "up", "portrait_up"])
+    p = sub.add_parser("light-tea")
+    p.add_argument("--out-dir", required=True)
     p = sub.add_parser("audio-timing")
     p.add_argument("stems", nargs="+")
     p.add_argument("--gap", type=float, default=0.0)

@@ -194,3 +194,13 @@ class TestCastPipeline(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class WalkTest(unittest.TestCase):
+    def test_walk_stance_pinned_and_approach(self):
+        import walk
+        for i in range(24):
+            pose = walk.walk_pose(i / 24)
+            stances = [f for f in (pose["left"], pose["right"]) if f[2]]
+            self.assertEqual(len(stances), 1)
+            self.assertEqual(stances[0][1], 0.0)
+        self.assertGreaterEqual(walk.approach(0.5, "souad")["steps"], 4)

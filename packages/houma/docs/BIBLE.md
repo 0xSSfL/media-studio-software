@@ -1,3 +1,5 @@
+> **Cast identity correction (2026-12-25):** §2 look descriptions are stale. Canonical identity = docs/BIBLE-CORRECTIONS.md (Amin red cap/teal stripes, Souad magenta hijab/yellow dress, Hassan navy cap/orange, Taher glasses). Assets win over this text.
+
 # HOUMA — Series Bible
 
 **Working title:** الحومة / *L-Houma*

@@ -8,9 +8,9 @@ this increment imported the actual production modules into `dot/`
 Episode-specific code (`director2.py`, story cues) was **not** imported.
 
 Asset reality, unchanged: extracted handoff = 143 files code-only;
-395/466 Phase-2 manifest files missing, incl. the 9 Blender plates
-(`cafe_{wide,portrait,medium,up,portrait_up}.png`,
-`exterior_{street,terrace}_{H,V}.jpg`). Cast (252 files) is
+Archive restored 2026-12-25 from owner Google Drive Houma-Complete.zip
+(537,722,016 B, sha256 20439509…c64): Phase-2 manifest 466/466
+SHA-256 verified, incl. 9 Blender plates + 3 .blend + masters. Cast (252 files) is
 hash-identical in the local `houma-excellence` tree. Media is never in
 git: `HOUMA_ASSETS` points at the cast/art trees, `BLENDER_BIN` at
 Blender (`dot/config.py`).
@@ -61,3 +61,15 @@ look preset (not thread-safe — shards are processes), proof staging is
 generic (not an episode director), render cost here ≈0.8 s/frame/shard
 worker for continuously-changing poses (cache-defeating); handoff
 director measured ≈0.19 s/frame with quantized poses.
+
+
+## Archive completion increment (2026-12-25)
+- `dot/director2.py` imported (Light Tea director, HOUMA_ASSETS root),
+  CLI `light-tea --out-dir DIR`: parallel H+V shards + join/verify,
+  native 1920x1080 + 1080x1920, silent never publishable.
+- Test A original reproduction vs masters: PSNR 56.6 dB (H), SSIM
+  0.9996 (V), 1728f/72s both, join verify PASS.
+- Friction docs: docs/COMPOSITION-RECIPE.md (composition order,
+  proportions/reach, V blocking, anti-locked-shot, thumbnail baseline),
+  docs/BIBLE-CORRECTIONS.md (cast identity exact), docs/WALK-CYCLE-
+  PROP-LIBRARY-GAP.md; `dot/walk.py` minimal gait helper (stance-pin).
