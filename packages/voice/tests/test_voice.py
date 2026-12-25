@@ -144,10 +144,10 @@ class TestCatalogue(unittest.TestCase):
         catalogue = load_json("examples", "houma-cast.example.json")
         amin = catalogue["characters"][0]
         amin["voices"][0].update(voice_ref="real-ref", status="locked")
-        self.assertEqual(resolve_voice(catalogue, "amin", "elevenlabs")
+        self.assertEqual(resolve_voice(catalogue, "houma-amin", "elevenlabs")
                          ["voice_ref"], "real-ref")
         with self.assertRaises(ValueError):
-            resolve_voice(catalogue, "amin", "fish-audio")
+            resolve_voice(catalogue, "houma-amin", "fish-audio")
         with self.assertRaises(ValueError):
             resolve_voice(catalogue, "nobody", "elevenlabs")
 

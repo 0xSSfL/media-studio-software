@@ -86,3 +86,6 @@ plan = provider.prepare(request)    # credential-free, safe to log
 ```
 
 Offline, stdlib only, fake transport. Also covered by `make test`.
+
+## Character Voice Bible gate
+Retrieve Obsidian `Knowledge/Domains/media-production/audio/Character Voice Bible.md` before dialogue. Character IDs houma-amin/souad/hassan/taher, doc-narrator. Candidates pending owner ear unless APPROVED-LOCKED in bible.
