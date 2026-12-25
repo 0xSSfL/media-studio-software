@@ -6,9 +6,14 @@ Identity unchanged: owner-approved Director cast/visual language for the
 current GPI storytelling format (2026-12-24, `baseline/OWNER-APPROVAL.md`);
 do not redesign the characters.
 
-Dot integration (2026-12-25): contract/gate layer in `cli.py` /
-`scene_config.py` / `packaging_gate.py`; catalogue + honest handoff
-status in `DOT-INTEGRATION.md`. Rendering not yet CLI-exposed.
+Dot integration (2026-12-25): production modules imported in `dot/`
+(performance/faces/look/props2/cinema2/insert/cover/join/verify/Blender
+builders/textures/projection/weather) behind `cli.py
+proof|thumbnail|insert|plates|audio-timing|join|verify-native`
+(`HOUMA_ASSETS`/`BLENDER_BIN`); contract/gate layer in `scene_config.py`
+/ `packaging_gate.py`. Native H+V proof executed on a labelled
+substitute Phase-1 plate (9 Blender plates missing, silent, not
+publishable); catalogue + blocked list in `DOT-INTEGRATION.md`.
 
 ## Status (honest)
 

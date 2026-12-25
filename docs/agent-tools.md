@@ -35,7 +35,8 @@ tools instead of re-fetching.
 
 - `python3 packages/houma/cli.py validate-scene|validate-contract|validate-receipt <file.json>` — Dot contract validation, JSON envelope.
 - `python3 packages/houma/cli.py gate|package <master.mp4> --format H|V --fps 24 --expected-frames N --audio silent-slot` — ffprobe packaging gate; FAIL packages nothing.
-- Capability catalogue + handoff status: `packages/houma/DOT-INTEGRATION.md`. Rendering is not CLI-exposed until Dot assets/renderer are imported and proof-rendered.
+- Dot production (`packages/houma/dot/`, media via `HOUMA_ASSETS`, Blender via `BLENDER_BIN`): `cli.py proof --out-dir DIR [--seconds 4 --workers 4]` native H+V proof, labelled substitute plate + silent slot, shard-receipt resume; `thumbnail|insert --substitute|--plate P`; `plates [--textures-only]`; `audio-timing <stem...>` (hash-keyed, silent never publishable); `join`, `verify-native`.
+- Capability catalogue + honest blocked list: `packages/houma/DOT-INTEGRATION.md`; module map/provenance: `packages/houma/dot/README.md`.
 
 ## Interpretation layer
 

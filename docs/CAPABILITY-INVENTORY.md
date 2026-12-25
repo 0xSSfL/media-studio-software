@@ -1,6 +1,6 @@
 # Capability inventory — media-studio-software
 
-Honest status as of 2026-12-25 (Dot/Houma integration increment; baseline at dacbc6a was 191 tests, correcting the stale 173), from actual code in this repo. Handoff-only capabilities are labelled as such and never counted as in-repo proof.
+Honest status as of 2026-12-25 (Dot/Houma continuation: production modules imported into packages/houma/dot/ + native H/V substitute-plate proof render; baseline at dacbc6a was 191 tests), from actual code in this repo. Handoff-only capabilities are labelled as such and never counted as in-repo proof.
 Classes: **implemented+tested** (code + passing tests + real invocation),
 **implemented-unverified** (code exists, not proven operationally),
 **partial**, **external dependency** (capability lives outside this repo),
@@ -21,9 +21,9 @@ before any commercial distribution.
 
 | Class | Count |
 |---|---|
-| implemented+tested | 16 |
-| implemented-unverified | 8 |
-| partial | 8 |
+| implemented+tested | 19 |
+| implemented-unverified | 7 |
+| partial | 7 |
 | external dependency | 10 |
 | missing | 8 |
 
@@ -89,12 +89,13 @@ before any commercial distribution.
 | Scene-config / specialist-contract / receipt validators + JSON CLI (`scene_config.py`, `cli.py`) | implemented+tested | Dot contracts generalised 2026-12-25; native H/V, clock, solved-contact, silent-voice rules; shape only, no artistic judgement | proprietary |
 | Original-animation packaging gate (`packaging_gate.py`, CLI `gate`/`package`) | implemented+tested | ffprobe native raster/fps/frames/audio-slot; FAIL packages nothing; ffmpeg fixture tests; silence/quality/rights not measured | proprietary; ffprobe external |
 | EP2/EP3 layered raster renderer + 217-part rig (`production/`) | implemented-unverified | milestones, not publishable; media in D18, no renderer behaviour tests in git; vertical-only, hardcoded staging | proprietary; Pillow/numpy external |
-| Dot procedural Blender environments + native H/V plates/anchors | implemented-unverified | handoff code + owner-accepted silent Phase2 benchmark; NOT imported, assets absent from extracted handoff, not re-rendered here; Cycles CPU plate cost, no Eevee on VM | proprietary code; Blender GPL external |
-| Dot IK performance + material/face layer + SVG props/contacts + cinema compositor | implemented-unverified | handoff performance/character_look/props2/cinema2; pending import + asset restore + proof render; 2D cast, mouth is not lip-sync | proprietary; Pillow/NumPy/SciPy, librsvg/Cairo external |
-| Illustrated insert + thumbnail (Dot) | partial | handoff SVG insert/cover proven in benchmark; pose-specific, not a general thumbnail system; branding still proposed | proprietary |
-| Shard render/join/verify (Dot) | partial | shard-compat rules ported+tested in `scene_config.py`; join/verify scripts not yet ported; no job manifest/resume | proprietary; ffmpeg external |
+| Dot procedural Blender environments + native H/V plates/anchors | implemented-unverified | builders imported (dot/cafe_build.py, exterior_world.py) + cafe_textures regenerated 8/8; compile-tested only — no Blender on VM, 9 plates missing from handoff, exact Phase-2 look unverified; Cycles CPU, no Eevee headless | proprietary code; Blender GPL external |
+| Dot IK performance + material/face layer + SVG props/contacts + cinema compositor + weather | implemented+tested | imported dot/ modules; native H+V 4s/96f proof on registered cast w/ labelled substitute Phase-1 plate (audit+gate+compare_native pass); Phase-2 plate look NOT validated; 2D cast, mouth is not lip-sync | proprietary; Pillow/NumPy/SciPy, librsvg/Cairo external |
+| Illustrated insert + thumbnail (Dot) | partial | imported + executed: insert 72/72f decode-pass, cover/320px/mobile on substitute plate (cli.py insert/thumbnail); pose-specific art, not a general thumbnail system; branding still proposed | proprietary |
+| Shard render/join/verify + job manifest/resume (Dot) | implemented+tested | parallel shard proof (4 shards), deterministic job_id + hash-verified receipts (rerun 0 rendered/4 skipped), stream-copy join, native H/V verify; cli.py proof/join/verify-native | proprietary; ffmpeg external |
+| Audio stem timing, hash-keyed (Dot) | implemented+tested | ffprobe duration + volumedetect peak per stem, sha256 key (same-name new take invalidates), silent stem never publishable; cli.py audio-timing | proprietary; ffmpeg/ffprobe external |
 | Houma voice (ElevenLabs) | external dependency | selected provider; Dot masters silent placeholders, no approved takes yet | external service terms |
-| Publishable Houma episode path | missing | voice, rights, owner ear, renderer import + independent QA pending | — |
+| Publishable Houma episode path | missing | 9 Blender plates/voice/rights/owner eye+ear/independent QA pending; proof is silent substitute-plate only | — |
 
 ## Cross-cutting external dependencies
 

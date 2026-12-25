@@ -1,62 +1,63 @@
-# Houma Dot integration — capability catalogue (2026-12-25)
+# Houma Dot integration — capability catalogue (2026-12-25, continuation)
 
-Provenance: owner-supplied handoff 2026-12-25 (Phase 1 *One at a Time*
-96 s, Phase 2 *Light Tea* 72 s, knowledge transfer). Owner accepted
-Phase 2 as visual benchmark; masters are **silent**, not publishable.
-This increment integrates the *contract layer* only. The extracted
-handoff available to this lane contained source `.py`/JSON/docs but
-**no `.blend`, plates, cast PNGs or masters**, so rendering could not
-be re-run or verified here — Dot renderer code is therefore catalogued
-as handoff-present / implemented-unverified in this repo, not copied
-blindly. Episode-specific code (`director2.py`, story cues) is not
-reusable capability and stays out.
+Provenance: owner-supplied handoff 2026-12-25 (Phase 1 *One at a Time*,
+Phase 2 *Light Tea*). Owner accepted Phase 2 as visual benchmark;
+masters are **silent**, not publishable. Registration ≠ implementation:
+this increment imported the actual production modules into `dot/`
+(see `dot/README.md` for the module map) and proof-rendered them.
+Episode-specific code (`director2.py`, story cues) was **not** imported.
 
-Status key: **in-repo** = shipped + tested here · **handoff** = present
-in handoff code, proven there, pending import + asset restore + proof.
+Asset reality, unchanged: extracted handoff = 143 files code-only;
+395/466 Phase-2 manifest files missing, incl. the 9 Blender plates
+(`cafe_{wide,portrait,medium,up,portrait_up}.png`,
+`exterior_{street,terrace}_{H,V}.jpg`). Cast (252 files) is
+hash-identical in the local `houma-excellence` tree. Media is never in
+git: `HOUMA_ASSETS` points at the cast/art trees, `BLENDER_BIN` at
+Blender (`dot/config.py`).
 
-## In-repo now
+## Implemented + tested (executed here, 2026-12-25)
 
-### Scene config / specialist contract / receipt validators
-- Purpose: freeze interfaces before parallel work; native H/V, frame
-  clock, solved contacts, voice-slot honesty.
-- Inputs: `houma-scene-config/1`, `houma-specialist-contract/1`,
-  `houma-production-receipt/1` JSON. Outputs: error list / JSON envelope.
-- Deps: stdlib only. Example: `examples/scene-config.example.json`,
-  `python3 cli.py validate-scene examples/scene-config.example.json`.
-- Limitations: shape/rules only; no artistic or rights judgement.
+| Capability | Evidence |
+|---|---|
+| IK performance rig + faces + look (`dot/performance.py`, `character_faces.py`, `character_look.py`) | unit test draws Amin w/ grip+tracking expr (cast-gated); proof render below |
+| SVG props/contacts/drip (`dot/props2.py`), cinema compositor (`dot/cinema2.py`), wet cobbles (`dot/exterior_weather.py`) | unit tests (anchors, draw, shadow/wrap, weather pixels); proof render |
+| Native H+V proof render (`cli.py render\|proof`, `dot/proof.py`) | 4 s, 96 f @24 fps, 1920×1080 + 1080×1920, generic staging on registered cast, **labelled substitute Phase-1 plate**, silent 48 kHz slot; `houma_finish.audit` ok both, packaging gate PASS both, `verify_delivery.compare_native` ok (not a crop). Shards: 4 parallel, 76.4 s wall; total CLI 164 s incl. audits |
+| Job manifest/resume (`dot/job.py`) | deterministic job_id (canonical-JSON sha256, no timestamps); shard receipts hash-verified; rerun rendered 0 / skipped 4; tampered shard invalidates (unit test) |
+| Shard join + delivery verify (`dot/join_chunks.py`, `verify_delivery.py`, `houma_finish.py`) | stream-copy join in proof; CLI `join`, `verify-native` |
+| Illustrated insert (`cli.py insert`, `dot/cinema2_insert.py`) | 72/72 f native H on substitute plate, full decode pass (80 s here) |
+| Thumbnail/cover (`cli.py thumbnail`, `dot/cinema2_cover.py`) | cover + 320 px + mobile sheet on substitute plate (14 s); pose-specific art, branding/title still proposed |
+| Café textures (`dot/cafe_textures.py`, `cli.py plates --textures-only`) | 8/8 maps regenerated (unit test + CLI) |
+| Camera projection (`dot/cafe_projection.py`) | unit test vs synthetic stage JSON; real `cafe_stage.json` is in the missing assets |
+| Audio stem timing (`dot/audio_timing.py`, `cli.py audio-timing`) | ffprobe duration + volumedetect peak, sha256-keyed (same-name new take ⇒ new key, unit test); silent stem ⇒ `publishable: false` |
+| Contract layer + packaging gate (`scene_config.py`, `packaging_gate.py`, CLI validators) | previous increment; unchanged |
 
-### Packaging gate (`packaging_gate.py`, CLI `gate`/`package`)
-- Purpose: ffprobe-verified delivery shape for original animation;
-  FAIL packages nothing (modelled on clipping `package_clip.py`).
-- Inputs: master file + declared intent (format H/V, fps, frames,
-  duration, audio any/required/silent-slot). Outputs: measured facts,
-  issues, `packaging-gate.json` evidence on PASS.
-- Deps: ffprobe. Example: `python3 cli.py gate master.mp4 --format H
-  --fps 24 --expected-frames 1728 --audio silent-slot`.
-- Limitations: silence itself, cadence, quality, rights not measured.
+## Imported but blocked / unverified
 
-### JSON CLI (`cli.py`)
-- `validate-scene|validate-contract|validate-receipt|gate|package`,
-  `houma-cli/1` envelope, exit 0/1. Rendering deliberately not exposed
-  until assets + renderer are imported and proof-rendered.
+| Capability | Blocker |
+|---|---|
+| Blender plate builders (`dot/cafe_build.py`, `exterior_world.py`, + `cafe_finish.py`, `cafe_export_meta.py`) | Imported + compile-tested only. No Blender on this VM (`cli.py plates` fails honestly naming `BLENDER_BIN`); handoff used 4.3.2 Cycles, Eevee unavailable headless. Exact Phase-2 plates/masters remain blocked until assets restore or an approved Blender rebuild. |
+| Phase-2 visual claims (café interior, rain, light wrap on real plates, drip contact) | Unverifiable without the 9 plates; substitute-plate proof cannot validate them. |
+| Planter overflow (`exterior_weather.mint_overflow`) | Imported, windows parameterised; needs missing terrace anchor JSON to execute. |
+| Voice | ElevenLabs selected; no approved takes integrated. Silent slot is never publishable (`audio_timing`, scene config, gate all enforce). |
+| Publishable episode | Needs plates (or rebuild), voice, rights, owner eye/ear, independent QA. |
 
-## Handoff capabilities (pending import)
+## CLI
 
-| Capability | Purpose / inputs → outputs | Deps | Limitations |
-|---|---|---|---|
-| Procedural Blender environments (`cafe_build.py`, `exterior_world.py`, `cafe_textures.py`) | Parametric café/street/terrace geometry+materials+lights → packed `.blend`, native H/V Cycles plates | Blender 4.3.2 Cycles CPU, Pillow/NumPy | Static plates; ~100 s/plate at 20–30 spp in handoff env; Eevee unavailable on studio VM; distant view is painted map |
-| Camera/anchor contract (`cafe_projection.py`, `art/*_anchors.json`) | Real H/V cameras → normalized anchors, world points, FG mattes | Blender matrices | H anchor ≠ V anchor; new lens = new plate+anchors |
-| IK performance rig (`performance.py`, Phase 1) | Pose/grips/feet targets → solved palms/ankles, restamp | assets-v2 217 parts, Pillow/NumPy | 2D, hand kinds limited, targets may be unreachable — use solved pins |
-| Material/face layer (`character_look.py`, `character_faces.py`) | Lighting presets + 4 new expressions over locked cast | performance rig; mount-before-install order | Process-global preset, not thread-safe; mouth ≠ lip-sync |
-| SVG props + contacts (`props2.py`) | 9 prop variants, 93 raster states → transformed actual anchors | librsvg/Cairo or atlas | Contact must be solved; no physics |
-| Cinema compositor (`cinema2.py`) | Plate grade, alpha floor shadow, FG occlusion, captions → native frames | Pillow/NumPy/SciPy | Ground plane approximate; no per-pixel relight |
-| Water/weather (`director2` helpers, `exterior_weather.py`) | Drips/streams/overflow along projected paths | anchors | Downward-path QA ≠ fluid simulation |
-| Illustrated insert + thumbnail (`cinema2_insert.py`, `cinema2_cover.py`) | Hand-authored SVG acting insert, poster thumb H/V | local SVG rasteriser | Pose-specific art; locked H insert stream is benchmark, regen ≠ identical |
-| Shard render + join + verify (`join_chunks.py`, `verify_delivery.py`) | H/V frame shards → stream-copy master, decode/frame/caption QA | ffmpeg/ffprobe | Compat rules now in `scene_config.check_shard_compatibility`; full verify not yet ported |
+```bash
+export HOUMA_ASSETS=/path/to/houma-excellence   # cast tree (or root with art/)
+python3 cli.py proof --out-dir OUT --seconds 4 --workers 4   # resume-safe
+python3 cli.py thumbnail --out-dir OUT --substitute          # or --plate cafe_wide.png
+python3 cli.py insert --out-dir OUT --format H --substitute
+python3 cli.py plates --textures-only                        # full: needs BLENDER_BIN
+python3 cli.py audio-timing stem1.wav stem2.wav
+python3 cli.py join shard0.mp4 shard1.mp4 --format H --frames 96 --output master.mp4
+python3 cli.py verify-native --landscape H.mp4 --portrait V.mp4 --frames 96 --board sheet.jpg
+python3 cli.py validate-scene examples/scene-config.example.json
+python3 cli.py gate master.mp4 --format H --fps 24 --expected-frames 1728 --audio silent-slot
+```
 
-## Next increment (gated)
-Restore assets (D18/handoff bundle, hash-verified) → import renderer
-modules behind `cli.py render` with `HOUMA_ASSETS`/`BLENDER_BIN` env →
-6 s native H/V proof → independent QA → owner eye/ear → only then
-upgrade inventory classes. Voice: ElevenLabs slots replace silent
-placeholders; timing must key on stem hash.
+Limits: 2D cast, mouth ≠ lip-sync, hand kinds limited, process-global
+look preset (not thread-safe — shards are processes), proof staging is
+generic (not an episode director), render cost here ≈0.8 s/frame/shard
+worker for continuously-changing poses (cache-defeating); handoff
+director measured ≈0.19 s/frame with quantized poses.

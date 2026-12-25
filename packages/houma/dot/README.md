@@ -1,0 +1,34 @@
+# dot/ — imported Dot production modules (2026-12-25)
+
+Provenance: owner-supplied Dot handoff, Phase 2 *Light Tea*
+`02-Light-Tea/source/editable-project/source/` (performance rig lineage
+Phase 1 *One at a Time* `houma-premium`). Imported as production
+capability, not episode code: `director2.py` and story cues were
+**not** imported. Adaptations are path/config only (`config.py`:
+`HOUMA_ASSETS`, `BLENDER_BIN`, `HOUMA_STAGE_JSON`), plus
+`mint_overflow` windows parameterised and cover output renamed
+episode-neutral. Everything else is the handoff code as delivered.
+
+| Module | Capability |
+|---|---|
+| `performance.py` | 2D IK performance rig over registered cast (`Pose`, `draw_actor`, `floor_reach`) |
+| `character_faces.py` / `character_look.py` | new expressions (mount first) + material/light layer (`install`, `set_light`) |
+| `props2.py` | SVG props, solved anchors/contacts, drip/stream/puddle/rain, atlas prebake |
+| `cinema2.py` | plate grade, projected alpha shadows, light wrap compositor |
+| `cinema2_insert.py` / `cinema2_cover.py` | illustrated cuff insert (72 f) / cover-thumbnail art |
+| `join_chunks.py` / `verify_delivery.py` / `houma_finish.py` | stream-copy shard join, native H/V delivery QC, decode audit + silent VO kit |
+| `cafe_build.py` / `exterior_world.py` | procedural Blender café/street/terrace builders (Cycles plates + anchors) |
+| `cafe_textures.py` / `cafe_projection.py` / `cafe_finish.py` / `cafe_export_meta.py` | café texture maps, camera projection/anchors, plate finish, stage metadata export |
+| `exterior_weather.py` | wet cobbles + registered planter overflow |
+| `config.py` / `job.py` / `audio_timing.py` / `proof.py` | new: env paths, deterministic job manifest/shard receipts/resume, hash-keyed stem timing, native H+V proof render |
+
+Assets are **not in git**. `HOUMA_ASSETS` = cast tree
+(`houma-excellence/`: `production/renderer.py` + `assets-v2/`) or a root
+containing it plus `art/` (Phase-2 plates/anchors/atlas). The 9 Blender
+plates were missing from the extracted handoff (395/466 manifest files
+absent); until restored or rebuilt with Blender 4.3+ (`BLENDER_BIN`),
+plate-dependent paths fail honestly and the proof render uses a
+labelled Phase-1 substitute plate. Silent audio is never publishable.
+
+Entry point: `../cli.py render|proof|thumbnail|insert|plates|audio-timing|join|verify-native`.
+Status/limits: `../DOT-INTEGRATION.md`.
