@@ -49,3 +49,5 @@ is installed automatically.
   assets-v2 source-gen, environment raw plates) — own production
   assets preserved in D18, not git; disclosure (صور توضيحية) and
   provider-terms review required before publishing.
+
+- Director intervention/The Leak examples: Pillow+RAQM, numpy, ffmpeg (libx264 or OpenH264), Blender only for plate regeneration, librsvg/cc only for p3 props raster paths.

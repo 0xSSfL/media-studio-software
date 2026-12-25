@@ -107,3 +107,5 @@ before any commercial distribution.
 | Pillow (+libraqm for RTL) | external dependency | pinned 10.2.0 | HPND |
 | Scheduling/orchestration/delivery | external dependency | Muse cron today; Rally/terminal/cron can invoke CLIs; no harness in repo | operator-side |
 | Credential storage | external dependency | env vars / secure providers; never in repo | provider terms |
+
+- Houma director contract + shot_contract (75fed12): docs/DIRECTOR-CONTRACT.md in packages/houma, tests test_shot_contract.
