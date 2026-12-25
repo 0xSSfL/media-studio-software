@@ -102,3 +102,22 @@ provider timestamps/forced alignment) -> `captions_srt`, `mix_plan`
 (ffmpeg stem delays + loudnorm, music/SFX slots), `usage_ledger`
 (usage/cost/licensing per line). Obsidian Character Voice Bible +
 Darija pronunciation knowledge are canonical inputs; Drive holds stems.
+
+## Measured dialogue activity (no phoneme claim)
+
+`voice_dynamics.envelope(exact_stem_path, fps=24)` decodes local audio
+with FFmpeg and returns a stem SHA-256, measured duration, per-frame
+0..1 energy levels and the explicit source label
+`measured_rms_not_word_or_phoneme_alignment`.
+`level(cue, frame, start=voice_start_frame)` returns zero outside
+the take. Use only for broad graphic aperture and gesture accents, not
+an assertion of exact lip-sync. Derive precise word/phoneme cues from
+validated alignment. A different recording must recompute the envelope.
+Voice selection and cached takes do not establish commercial rights.
+
+The Halwa example used already recorded takes and the existing
+`production.voice_first_timeline` / usage ledger; the explicit picture
+end is intentionally independent from the last spoken cue. Its separate
+Fish S3 Pro free audition takes and voice IDs stay in the private
+production handoff and Obsidian, never in the repository. No provider
+credential is needed for this offline module or its test.

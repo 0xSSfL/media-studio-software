@@ -51,3 +51,44 @@ Fresh agent, new situation, 15–30s native H + independently composed V,
 reviewer explains gag without captions, exact-frame receipt. Technical
 tests alone fail. Remaining limits: no full side/back cast, cloth physics,
 true plate reflection, seated deformation, phoneme lip-sync.
+
+## Voice-first acting and editorial covers (Halwa Wahda, 2026-12-25)
+
+The owner-approved visual direction is now illustrated and story-led, not
+a screenshot. The editable example, both native 33s cuts, decoded-motion
+receipts and original stem timing are in the shared private Houma handoff;
+Obsidian is the canonical creative knowledge. Do not copy the example's
+episode-specific shot layout or substitute a different character identity.
+
+- Start with exact stem bytes, hash, measured start and duration, and
+  explicit picture-end/hold. Replacing a take invalidates its cues.
+  Use `packages/voice/voice_dynamics.py` to generate per-frame measured
+  RMS activity. Map its 0..1 level to `Pose.mouth`; the expression rig
+  quantizes it to 0..8. This is broad mouth aperture, **not** word or
+  phoneme alignment. Do not invent viseme timings. Keep true alignment,
+  owner/native-language listening, and per-stem commercial rights separate.
+- Use actual pose/prop contact and material lighting before compositing.
+  Macro insert hands need a matching arm and believable scale, not a
+  detached oversized sprite. `dot/insert_contact.py` transforms the
+  cuff around the existing fingertip anchor, with mirroring and angle;
+  draw the connected forearm before the hand sprite. Default silhouette
+  is Houma's thin brown limb; use a style-specific arm for other casts.
+  Inspect decoded approach, contact, pressure, release and aftermath.
+- Use asymmetric expressions and motivated shot changes. An episode is
+  a standalone joke with cumulative relationship callbacks. The
+  neighbourhood is a home base, not a geographical constraint: expand
+  to ordinary Moroccan school, football, social and family situations
+  when the story calls for them. Do not assume every character attends
+  each episode.
+- For editorial cover art, author a separate illustration with one
+  clear visual clue, contrasting character emotions, foreground depth,
+  selective warm/cool lighting, and a 320px/160px phone-size proof.
+  Text optional; never obscure the clue, copy a reference composition,
+  or use a deceptive oversized detached hand. Title and artwork must
+  promise the same joke.
+- The Halwa intervention produced independently composed 1920x1080 and
+  1080x1920 masters from the exact source base, with 792 decoded frames
+  each, owner-liked cover and perceived sync. This is evidence of one
+  successful intervention, not proof of universal lip-sync, fresh-agent
+  independence, native-language pronunciation, or publication rights.
+  Future episodes must pass a new blind creative and technical review.

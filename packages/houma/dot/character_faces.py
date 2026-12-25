@@ -111,10 +111,19 @@ def mount(P):
         elif e=='tracking':ar=_points((mx-W*.033,my+H*.001),(mx-W*.015,my-H*.007),(mx+W*.010,my-H*.008),(mx+W*.031,my+H*.001))
         elif e=='sheepish':ar=_points((mx-W*.05,my-H*.005),(mx-W*.02,my+H*.022),(mx+W*.040,my+H*.021),(mx+W*.066,my-H*.009))
         else:ar=_points((mx-W*.057,my+H*.015),(mx-W*.04,my-H*.019),(mx+W*.025,my-H*.020),(mx+W*.048,my+H*.008))
-        _stroke(d,ar,W*.009,ink)
-        if mouth>2:
-            # Graphic jaw aperture only (not an assertion of audio alignment).
-            _stroke(d,ar+np.array([0,mouth*.33]),W*.011+mouth*.65,ink)
+        if mouth>1:
+            # Expression-preserving graphic aperture. Values 0..8 are the
+            # existing Pose.mouth contract. Speech activity is not phonemes.
+            # The closed authored curve is retained during measured silence.
+            strength=min(1., max(0.,mouth/8.))
+            rx=W*(.032+.016*strength)
+            ry=H*(.005+.019*strength)
+            box=(mx-rx,my-ry,mx+rx,my+ry)
+            d.ellipse(box,fill=(79,31,25,255),outline=ink,width=max(1,round(W*.005)))
+            if strength>.58:
+                d.ellipse((mx-rx*.62,my+ry*.12,mx+rx*.62,my+ry*.78),fill=(181,65,54,255))
+        else:
+            _stroke(d,ar,W*.009,ink)
         return out
     for n in names:
         for e in EXPRESSIONS:P.R.PARTS[n,'head-'+e]={**P.R.PARTS[n,'head-neutral']}

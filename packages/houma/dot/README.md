@@ -29,6 +29,7 @@ episode-neutral. Everything else is the handoff code as delivered.
 | `ground.py` / `carry.py` / `prop_kit.py` / `staging.py` / `env_kit.py` / `execution.py` | generalized supports, N-carrier carrying/transfer, prop kinds/door/cart, native H/V staging, plate jobs/anchors, chunk/cache/checkpoint planning (asset-free) |
 | `grip_motion.py` | grip attachment to actual palm (0 detached), spring secondary motion, keyframe tracks, chair-spin state |
 | `barber_props.py` + `barber_props.json` | painted barber prop kinds (scissors/spray/comb/ticket/cape/chair) with grip anchors |
+| `insert_contact.py` | macro insert cuff transform and matching thin-forearm extension, preserving actual fingertip anchor; verify rendered continuity |
 | `shot_contract.py` | renderer-agnostic shot/event contract: purpose/focus, discrete expression holds, actual-alpha anchor, focus audit — read `../docs/DIRECTOR-CONTRACT.md` before directing |
 | `barbershop_world.py` | procedural Blender barbershop set: 5 native plates (wide/medium/close/portrait/portrait_close) + projected anchors; run under `BLENDER_BIN` |
 
@@ -42,3 +43,5 @@ labelled Phase-1 substitute plate. Silent audio is never publishable.
 
 Entry point: `../cli.py render|proof|thumbnail|insert|plates|audio-timing|join|verify-native`.
 Status/limits: `../DOT-INTEGRATION.md` + `../docs/FREE-DELIVERY-INTEGRATION.md`.
+
+For voice-driven graphic aperture, see `packages/voice/voice_dynamics.py` and the director contract. The material/rig updates retain measured silence and do not assert precise phoneme sync.
