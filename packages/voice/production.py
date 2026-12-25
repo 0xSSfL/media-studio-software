@@ -20,6 +20,8 @@ class DialogueLine:
     def __post_init__(self):
         if not self.original_text.strip(): raise ValueError("original_text empty")
         if self.kind not in ("dialogue","narration"): raise ValueError("kind")
+        if self.pause_after_s<0: raise ValueError("pause_after_s")
+        if not self.line_id or not self.character_id or not self.provider: raise ValueError("ids/provider required")
 
 def apply_pronunciation(text, dictionary, provider):
     """dictionary: [{original, corrected, provider: 'universal'|name,
@@ -36,7 +38,7 @@ def apply_pronunciation(text, dictionary, provider):
 
 def cache_key(line, provider_text, voice_ref, model, settings):
     payload=json.dumps({"line":line.line_id,"char":line.character_id,
-        "text":provider_text,"voice":voice_ref,"model":model,
+        "provider":line.provider,"text":provider_text,"voice":voice_ref,"model":model,
         "emotion":line.emotion,"settings":settings},ensure_ascii=False,sort_keys=True)
     return hashlib.sha256(payload.encode()).hexdigest()
 
@@ -56,7 +58,7 @@ def plan_lines(lines, catalogue_resolver, dictionary, cache=None):
             "original_text":line.original_text,"provider_text":ptext,
             "pronunciation_applied":applied,"emotion":line.emotion,
             "pause_after_s":line.pause_after_s,"cache_key":key,
-            "action":"reuse" if key in cache else "generate",
+            "action":("reuse" if key in cache else ("blocked-rights" if (entry.get("rights") or {}).get("commercial_use") is not True and entry.get("status") not in ("selected","locked") else "generate")),
             "stem":cache.get(key)})
     return plans
 
@@ -76,7 +78,7 @@ def voice_first_timeline(plans, stem_durations, start_s=0.0):
             "reaction_pause_after_s":p["pause_after_s"],
             "caption_text":p["original_text"]})
         t+=dur+p["pause_after_s"]
-    return {"schema_version":"voice-first-timeline/1","total_s":round(t,3),"cues":cues}
+    return {"schema_version":"voice-first-timeline/1","total_s":round(cues[-1]["end_s"] if cues else start_s,3),"cues":cues}
 
 def captions_srt(timeline):
     def ts(s):

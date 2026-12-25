@@ -8,7 +8,7 @@ DICT=[{"original":"كيكدب","corrected":"كيكدّب","provider":"fish-audio
  {"original":"الفتات","corrected":"لْفتات","provider":"universal","status":"validated"}]
 def resolver(cid,provider):
     return {"voice_ref":"ref-"+cid,"voice_label":cid,"model":"m1","status":"candidate",
-            "rights":{"commercial_use":None,"basis":"verify"},"settings":{}}
+            "rights":{"commercial_use":True,"basis":"test"},"settings":{}}
 LINES=[DialogueLine("L2","houma-amin","أنا شبعان","elevenlabs","playful","S2",0.5),
  DialogueLine("L6","houma-souad","اللي كيكدب على كرشو، الفتات","fish-audio","dry","S8",0.2)]
 
@@ -34,3 +34,8 @@ class T(unittest.TestCase):
         led=usage_ledger(plans,{"L2":{"credits":36},"L6":{"amount_usd":0.0}})
         self.assertEqual(led["total_new_credits"],36)
 if __name__=="__main__": unittest.main()
+
+class RightsGate(unittest.TestCase):
+    def test_candidate_unknown_rights_blocked(self):
+        def r(cid,provider): return {"voice_ref":"x","model":"m","status":"candidate","rights":{"commercial_use":None},"settings":{}}
+        self.assertEqual(plan_lines(LINES,r,DICT)[0]["action"],"blocked-rights")
