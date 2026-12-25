@@ -14,7 +14,7 @@ proof|thumbnail|insert|plates|audio-timing|join|verify-native`
 (generalized carry/ground/prop/staging/env/execution, grip motion,
 barber props, barbershop Blender world; `director3`/`p3_cinema` are
 labelled episode examples) — catalogue in
-`docs/FREE-DELIVERY-INTEGRATION.md`. Contract/gate layer in `scene_config.py`
+`docs/FREE-DELIVERY-INTEGRATION.md`. Director contract: `docs/DIRECTOR-CONTRACT.md` + `dot/shot_contract.py` (read before directing; blind silent-motion gate). Contract/gate layer in `scene_config.py`
 / `packaging_gate.py`. Native H+V proof executed on a labelled
 substitute Phase-1 plate (9 Blender plates missing, silent, not
 publishable); catalogue + blocked list in `DOT-INTEGRATION.md`.
