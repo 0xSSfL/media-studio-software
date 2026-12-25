@@ -103,12 +103,17 @@ does not authorize download or republication.
 ### `qa_runner.py` — technical QA (diagnostics, not quality scores)
 
 ```bash
-python3 qa_runner.py video.mp4 [--baseline other.mp4] [--cuts 0,4.05] [--fps 30]
+python3 qa_runner.py video.mp4 [--baseline other.mp4] [--cuts 0,4.05] [--fps N]
 ```
 
 JSON: sha256, probe, decode errors, black/freeze scans, loudnorm
 (`input_i`/`input_tp`), and per-segment motion metrics (frame-diff,
 duplicate frames, phase-correlation shift) when numpy is installed.
+Motion streams adjacent frames (memory O(frames), not O(frames×pixels))
+and timestamps use the probed `avg_frame_rate` unless `--fps` is
+explicitly declared (`fps_used`/`fps_source` in the output); failed
+ffmpeg scans report an `ERROR:` entry instead of looking like
+"no detections", and truncated hit lists are marked.
 
 ### `extract-scenes.sh` — scene frames + contact sheets
 
