@@ -1,0 +1,405 @@
+{
+  "episode": "الطابور ديال الحلاق",
+  "series": "الحومة / L-Houma",
+  "duration_s": 95,
+  "format": "native 1920x1080 and 1080x1920 from shared staging; story-determined length",
+  "cast": {
+    "Amin": "solid red cap worn backwards + teal-striped tee (stripes on tee, not cap)",
+    "Souad": "magenta hijab + mustard-yellow dress; bag/list as held prop",
+    "Hassan": "navy cap + orange top; small central moustache (does not read small — no gag depends on it except S13 note placement, keep note big)",
+    "Taher": "tall thin, green top + oversized round glasses (brows inseparable from glasses layer)",
+    "Barber": "supporting, muted colours, few words; mostly arms/cape/scissors",
+    "Cat": "ginger, unbothered, canon queue-jumper"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start_s": 0,
+      "dur": 4,
+      "camera": "ECU insert, scissors foreground, Amin reflected in mirror behind; slight push-in",
+      "characters": [
+        "Amin",
+        "Barber (O.S.)"
+      ],
+      "speaker": "الحلاق (خارج الكادر)",
+      "line": "اللي بعدو!",
+      "caption": "اللي بعدو!",
+      "action": "Scissors snip twice; Amin's mirror-eyes flinch on each snip (plant). Barber never fully introduced yet.",
+      "staging_h": "Scissors right third, Amin reflection left",
+      "staging_v": "Scissors top, reflection below; keep eyes in upper half"
+    },
+    {
+      "id": "S02",
+      "start_s": 4,
+      "dur": 4,
+      "camera": "Wide master, slow dolly right across waiting chairs",
+      "characters": [
+        "Amin",
+        "Hassan",
+        "Taher",
+        "Cat"
+      ],
+      "speaker": "أمين",
+      "line": "أنا! أنا اللي بعدو!",
+      "caption": "أنا اللي بعدو!",
+      "action": "Amin, Hassan and Taher all stand at once; chairs screech. Cat stays seated, unbothered. Queue established in one image.",
+      "staging_h": "All four in a row, barber chair far right",
+      "staging_v": "Diagonal queue receding up-frame; cat foreground bottom"
+    },
+    {
+      "id": "S03",
+      "start_s": 8,
+      "dur": 4,
+      "camera": "Medium two-shot, handheld-feel drift toward Hassan",
+      "characters": [
+        "Amin",
+        "Hassan"
+      ],
+      "speaker": "حسن",
+      "line": "أنا؟ أنا غير دخلت نسلّم أولدي.",
+      "caption": "أنا غير دخلت نسلّم",
+      "action": "Hassan already settled with tea, hair clippings dusted on his orange shoulders. Amin stares at the clippings, then at Hassan.",
+      "staging_h": "Amin left standing, Hassan right seated",
+      "staging_v": "Amin top, Hassan bottom; tea glass between them"
+    },
+    {
+      "id": "S04",
+      "start_s": 12,
+      "dur": 3,
+      "camera": "Reaction CU Amin, rack focus to clippings on Hassan's shoulder",
+      "characters": [
+        "Amin",
+        "Hassan"
+      ],
+      "speaker": "أمين",
+      "line": "[صمت] ...نسلّم؟",
+      "caption": "...نسلّم؟",
+      "action": "Beat. Hassan brushes clippings off, misses one. Amin's grin freezes into suspicion.",
+      "staging_h": "Shoulder foreground right",
+      "staging_v": "Clippings insert lower third, Amin face above"
+    },
+    {
+      "id": "S05",
+      "start_s": 15,
+      "dur": 5,
+      "camera": "Tracking shot following Souad entering with dossier folder, Amin crosses to her",
+      "characters": [
+        "Souad",
+        "Amin"
+      ],
+      "speaker": "سعاد",
+      "line": "أمين. التصويرة ديال الدوسيي مع الربعة. خاصّك تسالي دابا.",
+      "caption": "التصويرة مع الربعة!",
+      "action": "Deadline lands. Amin puffs up: first in queue — then glances at Hassan and Taher and deflates.",
+      "staging_h": "Door left, queue right; Souad crosses frame",
+      "staging_v": "Souad enters from bottom, dossier folder big in foreground"
+    },
+    {
+      "id": "S06",
+      "start_s": 20,
+      "dur": 5,
+      "camera": "Low angle along chair row, Taher labelling toward camera",
+      "characters": [
+        "Taher",
+        "Amin",
+        "Hassan"
+      ],
+      "speaker": "طاهر",
+      "line": "الطابور خاصّو نظام. كنبداو من الصفر.",
+      "caption": "كنبداو من الصفر",
+      "action": "Taher sticks numbered notes 1-2-3 on waiting chairs, then a 0 on the barber chair. Teacher logic, delivered as law.",
+      "staging_h": "Notes read left-to-right toward barber chair",
+      "staging_v": "Notes stacked vertically, 0 at top by barber chair"
+    },
+    {
+      "id": "S07",
+      "start_s": 25,
+      "dur": 4,
+      "camera": "Medium shot, chair-scoot gag in profile",
+      "characters": [
+        "Hassan",
+        "Taher"
+      ],
+      "speaker": "حسن",
+      "line": "أنا ما محسوبش. أنا غير ضيف.",
+      "caption": "أنا غير ضيف",
+      "action": "Hassan moves his number note onto his tea glass and scoots his whole chair one hop closer to the barber chair. Taher watches, pen frozen.",
+      "staging_h": "Scoot travels right, toward barber chair",
+      "staging_v": "Scoot travels up-frame; tea glass note readable"
+    },
+    {
+      "id": "S08",
+      "start_s": 29,
+      "dur": 4,
+      "camera": "OTS from barber chair; Amin places cap, exits to sink background",
+      "characters": [
+        "Amin",
+        "Souad"
+      ],
+      "speaker": "أمين",
+      "line": "غير دقيقة. بلاصتي محجوزة بالكاسكيطة.",
+      "caption": "بلاصتي محجوزة",
+      "action": "Amin sets his red cap on chair 1 like a reservation sign, pats it twice, goes to wash his face at the back sink. Souad does not look up from her phone.",
+      "staging_h": "Cap centre-frame on chair 1",
+      "staging_v": "Cap large in lower centre; Amin small at sink above"
+    },
+    {
+      "id": "S09",
+      "start_s": 33,
+      "dur": 4,
+      "camera": "Top-down-ish wide; barber sweeps through frame, chairs shuffle",
+      "characters": [
+        "Barber",
+        "Hassan",
+        "Taher",
+        "Cat"
+      ],
+      "speaker": "—",
+      "line": "[بلا حوار — موسيقى ومقشّة]",
+      "caption": "",
+      "action": "Barber sweeps; everyone lifts feet in a wave; chairs rotate and swap places; the red cap ends up on the cat's chair. Pure physical/env storytelling.",
+      "staging_h": "Sweep travels left-to-right, chair wave follows",
+      "staging_v": "Sweep travels bottom-to-top; feet wave vertical"
+    },
+    {
+      "id": "S10",
+      "start_s": 37,
+      "dur": 4,
+      "camera": "CU cat wearing red cap tilted; tilt up to Amin returning, wet face",
+      "characters": [
+        "Cat",
+        "Amin",
+        "Souad"
+      ],
+      "speaker": "سعاد",
+      "line": "حجز بالكاسكيطة. بحالك.",
+      "caption": "حجز بالكاسكيطة، بحالك",
+      "action": "Amin returns dripping, finds the cat wearing his cap on chair 1. Souad deadpan, still on phone. Amin negotiates with his own cap.",
+      "staging_h": "Cat left foreground, Amin right",
+      "staging_v": "Cat bottom big, Amin face top"
+    },
+    {
+      "id": "S11",
+      "start_s": 41,
+      "dur": 5,
+      "camera": "Medium group, slow push-in on Souad reading phone list",
+      "characters": [
+        "Souad",
+        "Hassan",
+        "Taher",
+        "Amin"
+      ],
+      "speaker": "سعاد / حسن",
+      "line": "سعاد: أول حاجة، اللائحة: حسن، طاهر، أمين... والقط. — حسن: أنا الأول؟ ما كنتش عارف راسي كنتسنّى!",
+      "caption": "اللائحة: حسن، طاهر، أمين... والقط",
+      "action": "Souad's list crowns Hassan first. Hassan, delighted, stands and straightens his navy cap like a winner. Amin mouths 'والقط؟'",
+      "staging_h": "Souad centre, reactions either side",
+      "staging_v": "Souad top, three reactions stacked below"
+    },
+    {
+      "id": "S12",
+      "start_s": 46,
+      "dur": 4,
+      "camera": "Insert fan gust; whip-pan following flying sticky notes",
+      "characters": [
+        "Taher",
+        "Hassan",
+        "Amin"
+      ],
+      "speaker": "طاهر",
+      "line": "لا. الترتيب بالأرقام، ماشي بالأسماء.",
+      "caption": "الترتيب بالأرقام",
+      "action": "Wall fan gust: number notes fly off chairs and stick to Hassan's moustache, Taher's glasses, Amin's cap brim. System literally on their faces.",
+      "staging_h": "Notes fly left-to-right across faces",
+      "staging_v": "Notes fly bottom-to-top; faces stacked"
+    },
+    {
+      "id": "S13",
+      "start_s": 50,
+      "dur": 4,
+      "camera": "ECU Hassan cross-eyed at note on his moustache",
+      "characters": [
+        "Hassan",
+        "Amin"
+      ],
+      "speaker": "حسن",
+      "line": "الرقم ديالي مخبّي... بحال الكريدي.",
+      "caption": "بحال الكريدي",
+      "action": "Hassan tries to read the note stuck under his nose, goes cross-eyed. Amin cracks up; Hassan plays wounded merchant, then winks.",
+      "staging_h": "Hassan face fills right, Amin edge left",
+      "staging_v": "Hassan face fills frame; Amin laugh O.S."
+    },
+    {
+      "id": "S14",
+      "start_s": 54,
+      "dur": 5,
+      "camera": "Wide, barber centre with cape; everyone stands, reveal cat in barber chair",
+      "characters": [
+        "Barber",
+        "Amin",
+        "Hassan",
+        "Taher",
+        "Souad",
+        "Cat"
+      ],
+      "speaker": "الحلاق",
+      "line": "رقم واحد!",
+      "caption": "رقم واحد!",
+      "action": "Barber calls number one. All four stand, chairs screech — cut reveal: cat already in the barber chair, note 1 on its forehead, waiting like a regular. Barber holds the cape, unsure.",
+      "staging_h": "Cat centre in barber chair, four standing around",
+      "staging_v": "Cat centre, four heads framing corners"
+    },
+    {
+      "id": "S15",
+      "start_s": 59,
+      "dur": 4,
+      "camera": "Reaction montage: three quick CUs + Souad blink; hold on Taher",
+      "characters": [
+        "Taher",
+        "Souad",
+        "Amin"
+      ],
+      "speaker": "طاهر",
+      "line": "[صمت] بالضبط. القط احترم النظام.",
+      "caption": "[صمت]",
+      "action": "Silence beat. Souad one blink. Taher pushes glasses up, genuinely proud of the cat. Amin betrayed by both.",
+      "staging_h": "CUs cut left-to-right",
+      "staging_v": "CUs cut top-to-bottom"
+    },
+    {
+      "id": "S16",
+      "start_s": 63,
+      "dur": 5,
+      "camera": "Eye-level two-shot Amin kneeling to cat; Hassan enters with sardine tin",
+      "characters": [
+        "Amin",
+        "Cat",
+        "Hassan"
+      ],
+      "speaker": "أمين / حسن",
+      "line": "أمين: خويا القط، غير اليوم... عندي تصويرة. — حسن: على حسابي هاد المرة.",
+      "caption": "خويا القط، غير اليوم",
+      "action": "Amin pleads at cat eye-level; slow blink. Hassan produces a sardine tin from his pocket — vendor magic — cat follows the tin off the chair. Kindness as transaction.",
+      "staging_h": "Kneeling Amin left, cat right, Hassan enters right",
+      "staging_v": "Cat top on chair, Amin kneeling below, tin foreground"
+    },
+    {
+      "id": "S17",
+      "start_s": 68,
+      "dur": 4,
+      "camera": "Low heroic angle, Amin sits, cape flourish fills frame then settles",
+      "characters": [
+        "Amin",
+        "Souad",
+        "Hassan",
+        "Taher"
+      ],
+      "speaker": "—",
+      "line": "[بلا حوار — تصفيق بطيء]",
+      "caption": "",
+      "action": "Amin sits like a champion; cape flourish; Hassan and Taher slow-clap from waiting chairs; Souad checks the time, unimpressed.",
+      "staging_h": "Amin centre, clappers either side",
+      "staging_v": "Amin centre tall, clappers bottom corners"
+    },
+    {
+      "id": "S18",
+      "start_s": 72,
+      "dur": 4,
+      "camera": "Insert phone photo, tilt up to Hassan touching his navy cap",
+      "characters": [
+        "Amin",
+        "Barber",
+        "Hassan"
+      ],
+      "speaker": "أمين",
+      "line": "بحال هادا... غير بلا كاسكيطة.",
+      "caption": "بحال هادا، بلا كاسكيطة",
+      "action": "Barber asks what he wants; Amin shows a phone photo — it is Hassan in his navy cap. Hassan touches his cap, proud. Barber looks between photo and Amin.",
+      "staging_h": "Phone foreground left, Hassan right",
+      "staging_v": "Phone bottom foreground, Hassan above"
+    },
+    {
+      "id": "S19",
+      "start_s": 76,
+      "dur": 4,
+      "camera": "ECU scissors approaching Amin's fringe; mirror reflection doubles the flinch",
+      "characters": [
+        "Amin",
+        "Barber"
+      ],
+      "speaker": "—",
+      "line": "[بلا حوار — مقصّ]",
+      "caption": "",
+      "action": "Cap tilted up (never removed — no cap-off close-up); scissors snip at the fringe; Amin flinches on every snip, exactly as planted in S01.",
+      "staging_h": "Scissors from right, Amin profile left",
+      "staging_v": "Scissors from top, Amin face below"
+    },
+    {
+      "id": "S20",
+      "start_s": 80,
+      "dur": 3,
+      "camera": "Slow-motion insert: one tiny tuft falls onto cape; hold silence",
+      "characters": [
+        "Amin",
+        "Barber"
+      ],
+      "speaker": "الحلاق",
+      "line": "صافي. سالينا.",
+      "caption": "صافي، سالينا",
+      "action": "One tiny tuft lands on the white cape. Longest silence of the episode. Barber already sweeping.",
+      "staging_h": "Tuft centre, cape fills frame",
+      "staging_v": "Tuft falls through frame top-to-bottom"
+    },
+    {
+      "id": "S21",
+      "start_s": 83,
+      "dur": 4,
+      "camera": "Mirror two-shot Amin + Hassan reflection",
+      "characters": [
+        "Amin",
+        "Hassan"
+      ],
+      "speaker": "أمين / حسن",
+      "line": "أمين: غير هادي؟ — حسن: الطابور كان أطول من شعرك أولدي.",
+      "caption": "الطابور كان أطول من شعرك",
+      "action": "Payoff line. Amin stares at the single tuft; Hassan delivers it warm, not cruel; Taher laughs once, surprised at himself.",
+      "staging_h": "Mirror left, real Hassan right",
+      "staging_v": "Mirror top, Hassan bottom"
+    },
+    {
+      "id": "S22",
+      "start_s": 87,
+      "dur": 4,
+      "camera": "Medium, Souad phone flash; Amin grins, cap back straight",
+      "characters": [
+        "Souad",
+        "Amin"
+      ],
+      "speaker": "سعاد",
+      "line": "التصويرة... بالكاسكيطة؟",
+      "caption": "التصويرة بالكاسكيطة؟",
+      "action": "Photo flash: Amin proud, red cap pulled back down covering the haircut completely. Souad lowers phone. Amin's grin freezes — the whole queue, hidden under the cap.",
+      "staging_h": "Souad left with phone, Amin right",
+      "staging_v": "Phone flash top, Amin below"
+    },
+    {
+      "id": "S23",
+      "start_s": 91,
+      "dur": 4,
+      "camera": "Wide final image, slow pull-back; cat on chair 1 wearing red cap",
+      "characters": [
+        "Cat",
+        "Amin",
+        "Hassan",
+        "Taher",
+        "Souad"
+      ],
+      "speaker": "أمين (خارج الكادر)",
+      "line": "دابا... شكون آخر واحد؟",
+      "caption": "شكون آخر واحد؟",
+      "action": "Amin places his red cap on the cat, seated on chair 1 with note 1; Taher labels the chair آخر واحد; everyone points at the cat. Cut on cat slow-blink. End on image, not explanation.",
+      "staging_h": "Pull-back reveals full queue, cat centre",
+      "staging_v": "Cat centre, queue receding up; caption bottom safe"
+    }
+  ]
+}
