@@ -313,10 +313,13 @@ def draw_actor_spec(frame, spec, fmt, t, shot_t, speaker):
     for side, key in (("right", "handR"), ("left", "handL")):
         hd = k.get(key)
         if hd:
-            tx, ty = x + hd[0] * h, ground + hd[1] * h
+            # seated squat compresses torso: chest/lap targets sit higher
+            # in h-units than standing; map dy accordingly
+            dy = hd[1] * 0.30 if k.get("seated") else hd[1]
+            tx, ty = x + hd[0] * h * (-1 if flip else 1), ground + dy * h
             # clamp into reachable disk around shoulder estimate
             sx = x + (0.085 if side == "right" else -0.085) * h * (-1 if flip else 1)
-            sy = ground - 0.76 * h
+            sy = ground - (0.76 - k.get('squat', 0.012) * 1.4) * h
             dx, dy = tx - sx, ty - sy; dist = math.hypot(dx, dy)
             maxr = ARM[name] * h * 0.98
             if dist > maxr:
@@ -519,8 +522,8 @@ def shot_actors(sid):
                     K(4, du=0.09, expr="happy", seated=True, squat=0.30, gaze=(-0.7, -0.1),
                       handR=(0.15, -0.64, "tea", -8))]),
                  A("taher", (0.30, 0.94, 0.68), (0.76, 0.78, 0.34),
-                   [K(0, expr="tracking", gaze=(0.85, 0.1), handR=(0.14, -0.78, "pen", 30)),
-                    K(4, expr="deadpan", gaze=(0.85, 0.1), handR=(0.14, -0.78, "pen", 30))])],
+                   [K(0, expr="tracking", gaze=(0.85, 0.1), handR=(0.17, -0.66, "pen", 30)),
+                    K(4, expr="deadpan", gaze=(0.85, 0.1), handR=(0.17, -0.66, "pen", 30))])],
                 None, "scoot_chair")
     if sid == "S08":
         return ([A("amin", (0.60, 0.86, 0.48), (0.52, 0.90, 0.38),
@@ -536,9 +539,9 @@ def shot_actors(sid):
                       flip=True, handR=(0.13, -0.66, None, 0), handL=(-0.13, -0.66, None, 0))]),
                  A("souad", (0.86, 0.82, 0.46), (0.80, 0.76, 0.30),
                    [K(0, expr="deadpan", seated=True, squat=0.30, gaze=(0.1, 0.55),
-                      handR=(0.175, -0.52, "phone-list", -8), handL=(-0.10, -0.58, None, 0)),
+                      handR=(0.19, -0.46, "phone-list", -8), handL=(-0.10, -0.58, None, 0)),
                     K(4, expr="deadpan", seated=True, squat=0.30, gaze=(0.1, 0.55),
-                      handR=(0.175, -0.52, "phone-list", -8), handL=(-0.10, -0.58, None, 0))])],
+                      handR=(0.19, -0.46, "phone-list", -8), handL=(-0.10, -0.58, None, 0))])],
                 {"H": (0.44, 0.74, 0.19), "V": (0.28, 0.80, 0.16), "cap": False}, "cap_chair1")
     if sid == "S09":
         wave = lambda ph, du: [K(0, expr="tracking", seated=True, squat=0.30, gaze=(-0.6, 0.3)),
@@ -560,20 +563,20 @@ def shot_actors(sid):
                       handR=(0.15, -0.62, None, 0), handL=(-0.14, -0.62, None, 0))]),
                  A("souad", (0.92, 0.86, 0.54), (0.86, 0.70, 0.30),
                    [K(0, expr="deadpan", seated=True, squat=0.30, gaze=(-0.3, 0.4),
-                      handR=(0.175, -0.52, "phone-list", -8)),
+                      handR=(0.19, -0.46, "phone-list", -8)),
                     K(1.6, expr="deadpan", seated=True, squat=0.30, gaze=(-0.7, 0.1), mouth=True,
-                      handR=(0.175, -0.52, "phone-list", -8)),
+                      handR=(0.19, -0.46, "phone-list", -8)),
                     K(4, expr="deadpan", seated=True, squat=0.30, gaze=(-0.3, 0.4),
-                      handR=(0.175, -0.52, "phone-list", -8))])],
+                      handR=(0.19, -0.46, "phone-list", -8))])],
                 {"H": (0.34, 0.90, 0.34), "V": (0.34, 0.98, 0.30), "cap": True}, "wet")
     if sid == "S11":
         return ([A("souad", (0.46, 0.96, 0.70), (0.50, 0.88, 0.42),
                    [K(0, expr="deadpan", gaze=(0.1, 0.5), mouth=True,
-                      handR=(0.175, -0.54, "phone-list", -8), handL=(-0.11, -0.60, None, 0)),
+                      handR=(0.19, -0.46, "phone-list", -8), handL=(-0.11, -0.60, None, 0)),
                     K(2.6, expr="deadpan", gaze=(0.5, 0.1), mouth=True,
-                      handR=(0.175, -0.54, "phone-list", -8), handL=(-0.11, -0.60, None, 0)),
+                      handR=(0.19, -0.46, "phone-list", -8), handL=(-0.11, -0.60, None, 0)),
                     K(5, expr="deadpan", gaze=(0.5, 0.1),
-                      handR=(0.175, -0.54, "phone-list", -8), handL=(-0.11, -0.60, None, 0))]),
+                      handR=(0.19, -0.46, "phone-list", -8), handL=(-0.11, -0.60, None, 0))]),
                  A("hassan", (0.74, 0.90, 0.64), (0.78, 0.74, 0.33),
                    [K(0, expr="tracking", seated=True, squat=0.30, gaze=(-0.8, -0.1),
                       handR=(0.15, -0.62, "tea", -8)),
@@ -597,9 +600,9 @@ def shot_actors(sid):
                              K(4, expr=e, gaze=g, lean=2)]
         return ([A("taher", (0.30, 0.94, 0.68), (0.36, 0.92, 0.40),
                    [K(0, expr="deadpan", gaze=(0.7, -0.1), mouth=True,
-                      handR=(0.15, -0.80, "pen", 30)),
+                      handR=(0.17, -0.66, "pen", 30)),
                     K(1.3, expr="shocked", gaze=(0.7, -0.1), lean=9, head=8, mouth=True,
-                      handR=(0.15, -0.80, "pen", 30)),
+                      handR=(0.17, -0.66, "pen", 30)),
                     K(4, expr="deadpan", gaze=(0.7, -0.1), lean=2,
                       handR=(0.15, -0.72, "pen", 30))]),
                  A("hassan", (0.58, 0.92, 0.64), (0.70, 0.76, 0.34), lean("tracking", (-0.6, 0.0))),
@@ -637,13 +640,13 @@ def shot_actors(sid):
                     K(4, du=0.55, expr="deadpan", gaze=(0.8, 0.1))]),
                  A("souad", (0.62, 1.00, 0.80), (0.66, 0.82, 0.42),
                    [K(0, expr="deadpan", gaze=(-0.5, 0.1),
-                      handR=(0.175, -0.52, "phone-list", -8)),
+                      handR=(0.19, -0.46, "phone-list", -8)),
                     K(1.3, expr="deadpan", gaze=(-0.5, 0.1),
-                      handR=(0.175, -0.52, "phone-list", -8)),
+                      handR=(0.19, -0.46, "phone-list", -8)),
                     K(2.4, du=-0.42, expr="deadpan", gaze=(-0.5, 0.1),
-                      handR=(0.175, -0.52, "phone-list", -8)),
+                      handR=(0.19, -0.46, "phone-list", -8)),
                     K(4, du=-0.42, expr="deadpan", gaze=(-0.5, 0.1),
-                      handR=(0.175, -0.52, "phone-list", -8))]),
+                      handR=(0.19, -0.46, "phone-list", -8))]),
                  A("taher", (0.86, 1.02, 0.86), (0.50, 0.70, 0.36),
                    [K(0, expr="tracking", gaze=(-0.8, 0.1)),
                     K(2.4, expr="tracking", gaze=(-0.8, 0.1)),
@@ -690,9 +693,9 @@ def shot_actors(sid):
                  A("taher", (0.90, 0.88, 0.64), (0.18, 0.74, 0.30), clap("deadpan")),
                  A("souad", (0.14, 0.92, 0.62), (0.52, 0.64, 0.27),
                    [K(0, expr="deadpan", gaze=(0.2, 0.5),
-                      handR=(0.175, -0.52, "phone-clock", -8)),
+                      handR=(0.19, -0.46, "phone-clock", -8)),
                     K(4, expr="deadpan", gaze=(0.2, 0.5),
-                      handR=(0.175, -0.52, "phone-clock", -8))])],
+                      handR=(0.19, -0.46, "phone-clock", -8))])],
                 None, "spin_chair")
     if sid == "S18":
         return ([A("amin", (0.44, 1.12, 1.00), (0.44, 0.98, 0.54),
@@ -744,9 +747,9 @@ def shot_actors(sid):
                     K(1.2, expr="deadpan", gaze=(0.8, -0.1),
                       handR=(0.175, -0.60, "phone-list", -8), handL=(-0.11, -0.58, None, 0)),
                     K(2.2, expr="deadpan", gaze=(0.8, -0.1), mouth=True,
-                      handR=(0.175, -0.52, "phone-list", -8), handL=(-0.11, -0.58, None, 0)),
+                      handR=(0.19, -0.46, "phone-list", -8), handL=(-0.11, -0.58, None, 0)),
                     K(4, expr="deadpan", gaze=(0.8, -0.1),
-                      handR=(0.175, -0.52, "phone-list", -8), handL=(-0.11, -0.58, None, 0))]),
+                      handR=(0.19, -0.46, "phone-list", -8), handL=(-0.11, -0.58, None, 0))]),
                  A("amin", (0.68, 0.92, 0.66), (0.70, 0.84, 0.38),
                    [K(0, expr="happy", gaze=(-0.8, -0.1), handR=(0.10, -0.94, None, 0)),
                     K(1.2, expr="happy", gaze=(-0.8, -0.1), handR=(0.10, -0.96, None, 0)),
@@ -841,7 +844,7 @@ def draw_fx(frame, fx, fmt, t, dur, actors_by_name):
         if hs:
             cx, gy = hs["x"], hs["ground"]
             hop = -abs(math.sin(clamp((t - 1.7) / 0.65) * math.pi)) * H * 0.03 if 1.7 < t < 2.35 else 0
-            w, seat = hs["h"] * 0.52, gy - hs["h"] * 0.30 + hop
+            w, seat = hs["h"] * 0.52, gy - hs["h"] * 0.15 + hop
             d.rounded_rectangle([cx-w/2, seat, cx+w/2, seat + hs["h"]*0.07],
                                 radius=10, fill=(140, 84, 50, 255), outline=INK, width=3)
             for sgn in (-1, 1):
@@ -970,7 +973,7 @@ def draw_fx(frame, fx, fmt, t, dur, actors_by_name):
 SPEAKER_COLOR = {"أمين": (204, 48, 44), "سعاد": (176, 38, 104), "حسن": (232, 118, 44),
                  "طاهر": (52, 140, 84), "الحلاق": (44, 92, 96)}
 def draw_caption(frame, shot, t, dur):
-    cap = shot.get("caption", "").strip()
+    cap = shot.get("caption", "").strip().replace("...", "،").replace("…", "،")
     if not cap or t < 0.25 or t > dur - 0.15:
         return
     W, H = frame.size
@@ -1047,6 +1050,7 @@ def render_frame(shot, fmt, t):
 # ------------------------------------------------------------------ output
 def render_shard(args):
     fmt, shot_id, outdir = args
+    METRICS["reach_residual_px"].clear(); METRICS["grip_detached_px"].clear()
     shot = next(s for s in SHOTS if s["id"] == shot_id)
     W, H = FMT[fmt]; n = round(shot["dur"] * FPS)
     out = Path(outdir) / f"shard-{fmt}-{shot_id}.mp4"
