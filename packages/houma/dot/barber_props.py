@@ -283,7 +283,7 @@ def make_ticket(width=120, number="07"):
 
 
 # ---------------------------------------------------------------- cape
-def draw_cape(frame, collar_xy, width, height, sway=0.0, flare=0.0):
+def draw_cape(frame, collar_xy, width, height, sway=0.0, flare=0.0, style="white"):
     """Barber cape draped from the collar: pinstripes follow the drape,
     fold shading bands, hem displaced by ``sway`` (spring secondary),
     ``flare`` widens the hem during the chair spin. Drawn in place;
@@ -304,8 +304,9 @@ def draw_cape(frame, collar_xy, width, height, sway=0.0, flare=0.0):
             oy + h * (0.98 + 0.035 * math.sin(u * math.pi * 3 + sway * 0.02)))
            for u in np.linspace(0, 1, 13)]
     outline = left + hem[1:] + right[::-1][1:]
-    im.alpha_composite(_vgrad_poly(im.size, outline, (44, 122, 124, 255),
-                                   (20, 66, 76, 255)))
+    top, bot = ((252, 248, 238, 255), (214, 204, 182, 255)) if style == "white" \
+        else ((44, 122, 124, 255), (20, 66, 76, 255))
+    im.alpha_composite(_vgrad_poly(im.size, outline, top, bot))
     d = ImageDraw.Draw(im)
     # pinstripes following drape curves, clipped by re-stroking inside only
     clip = Image.new("L", im.size, 0)
@@ -315,7 +316,7 @@ def draw_cape(frame, collar_xy, width, height, sway=0.0, flare=0.0):
     for i, u in enumerate(np.linspace(-0.85, 0.85, 11)):
         top_x = ox + u * w * 0.15
         hem_x = ox + sway + u * hem_w * 0.92
-        col = (246, 232, 196, 150) if i % 2 == 0 else (206, 84, 64, 140)
+        col = ((44, 122, 124, 120) if i % 2 == 0 else (206, 84, 64, 110)) if style == "white" else ((246, 232, 196, 150) if i % 2 == 0 else (206, 84, 64, 140))
         pts = [(lerp_x, oy + h * v) for v, lerp_x in
                [(v, top_x + (hem_x - top_x) * v ** 1.25 + math.sin(v * 5 + u * 4) * w * 0.012)
                 for v in np.linspace(0.04, 0.97, 16)]]
@@ -325,10 +326,10 @@ def draw_cape(frame, collar_xy, width, height, sway=0.0, flare=0.0):
     im.alpha_composite(Image.fromarray(arr))
     d = ImageDraw.Draw(im)
     # fold shadow bands + warm key light on the left drape
-    for u, alpha in ((-0.45, 70), (0.0, 90), (0.45, 70)):
+    for u, alpha in ((-0.45, 45), (0.0, 55), (0.45, 45)) if style == "white" else ((-0.45, 70), (0.0, 90), (0.45, 70)):
         pts = [(ox + u * w * (0.15 + 0.35 * v) + sway * v, oy + h * v)
                for v in np.linspace(0.05, 0.96, 12)]
-        _line(d, pts, (10, 40, 48, alpha), w * 0.030)
+        _line(d, pts, (120, 104, 84, alpha) if style == "white" else (10, 40, 48, alpha), w * 0.030)
     _line(d, [(ox - w * 0.20, oy + h * 0.10), (ox - hem_w * 0.8 + sway * 0.7,
               oy + h * 0.85)], (190, 230, 220, 75), w * 0.028)
     _poly(d, outline, None, INK, 2.6)

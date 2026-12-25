@@ -3,7 +3,7 @@
 
 One-command reproduction (Blender 4.2.8 portable, Cycles CPU):
   $BLENDER_BIN -b -P barbershop_world.py -- wide medium close portrait portrait_close
-Options: --samples=N (default 64) --pct=N (default 100) --out=DIR --no-render (build+save .blend only)
+Options: --samples=N (default 24, locked <=24; no OIDN) --pct=N (default 100) --out=DIR --no-render (build+save .blend only)
 Textures are generated procedurally (PIL, system python3) into maps/ on first run if missing;
 force regeneration with:  python3 barbershop_world.py --textures
 All geometry/materials/paint are original for Houma. Technique studied from Dot cafe builders
@@ -252,7 +252,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-SAMPLES = int(next((a[10:] for a in ARGS if a.startswith("--samples=")), "64"))
+SAMPLES = min(24, int(next((a[10:] for a in ARGS if a.startswith("--samples=")), "24")))
 PCT = int(next((a[6:] for a in ARGS if a.startswith("--pct=")), "100"))
 OUT = Path(next((a[6:] for a in ARGS if a.startswith("--out=")), str(HERE)))
 PLATES = [a for a in ARGS if not a.startswith("--")] or ["wide", "medium", "close", "portrait", "portrait_close"]
@@ -264,8 +264,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 cy = scene.cycles
-cy.samples = SAMPLES; cy.use_denoising = True
-try: cy.denoiser = "OPENIMAGEDENOISE"
+cy.samples = SAMPLES; cy.use_denoising = False  # locked: no OIDN (Dot recipe)
+try: cy.denoiser = "OPENIMAGEDENOISE"  # unused: denoising off
 except Exception: pass
 cy.max_bounces = 5; cy.diffuse_bounces = 4; cy.glossy_bounces = 4; cy.transmission_bounces = 2
 cy.sample_clamp_indirect = 3.0; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.02
@@ -862,7 +862,7 @@ if "--no-render" not in ARGS:
         scene.render.filepath = str(OUT / f"barbershop_{name}.png")
         t0 = time.time(); bpy.ops.render.render(write_still=True); dt = time.time() - t0
         log[name] = {"seconds": round(dt, 1), "samples": SAMPLES, "pct": PCT,
-                     "resolution": list(VIEWS[name][3]), "denoiser": "OpenImageDenoise"}
+                     "resolution": list(VIEWS[name][3]), "denoiser": None}
         print(f"PLATE {name} {VIEWS[name][3]} samples={SAMPLES} pct={PCT} {dt:.1f}s")
     (OUT / "render_log.json").write_text(json.dumps(log, indent=1))
 print("DONE")
