@@ -13,10 +13,11 @@ class BodyPose:
  wrists:tuple[tuple[float,float],tuple[float,float]]
  shoe_angles:tuple[float,float];head_tilt:float;gaze:tuple[float,float];expr:str
  grip_open:tuple[float,float]=(1.,1.);plants:tuple[bool,bool]=(True,True)
- direction:int=1;scale:float=.74;face_controls:dict|None=None
+ direction:int=1;scale:float=.74;face_controls:dict|None=None;arm_poles:tuple[int,int]=(1,-1);leg_poles:tuple[int,int]=(-1,-1)
  def __post_init__(self):
   if self.direction not in (-1,1) or not math.isfinite(self.scale) or self.scale<=0:raise ValueError("invalid direction or scale")
-  if any(len(v)!=2 for v in (self.feet,self.wrists,self.shoe_angles,self.grip_open,self.plants)):raise ValueError("two limb slots required")
+  if any(len(v)!=2 for v in (self.feet,self.wrists,self.shoe_angles,self.grip_open,self.plants,self.arm_poles,self.leg_poles)):raise ValueError("two limb slots required")
+  if any(v not in (-1,1) for v in (*self.arm_poles,*self.leg_poles)):raise ValueError("limb poles must be -1 or +1")
 
 @dataclass(frozen=True)
 class BodyDimensions:
@@ -44,8 +45,8 @@ def geometry(p,dims=BodyDimensions()):
  for i in range(2):
   fx=(p.feet[i][0]-p.pelvis[0])/(p.scale*p.direction);fy=(p.feet[i][1]-p.pelvis[1])/p.scale
   local=(fx,fy);localfeet.append(local);ank=add(local,rot((0,-dims.ankle_height),p.shoe_angles[i]*p.direction))
-  knee=solve_joint(hip[i],ank,dims.leg_upper,dims.leg_lower,-1)
+  knee=solve_joint(hip[i],ank,dims.leg_upper,dims.leg_lower,p.leg_poles[i])
   # wrist key relative to actual shoulder; branch explicit and stable
-  wr=add(shoulders[i],p.wrists[i]);el=solve_joint(shoulders[i],wr,dims.arm_upper,dims.arm_lower,-1 if i==1 else 1)
+  wr=add(shoulders[i],p.wrists[i]);el=solve_joint(shoulders[i],wr,dims.arm_upper,dims.arm_lower,p.arm_poles[i])
   legs.append((hip[i],knee,ank));arms.append((shoulders[i],el,wr))
  return hip,chest,shoulders,neck,head,legs,arms,localfeet

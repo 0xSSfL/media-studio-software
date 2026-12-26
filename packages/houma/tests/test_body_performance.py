@@ -26,4 +26,8 @@ class BodyPerformanceTests(unittest.TestCase):
   d=BodyDimensions(leg_upper=130,leg_lower=125,arm_upper=111,arm_lower=110,torso=165)
   g=geometry(self.p,d);self.assertAlmostEqual(math.dist(g[5][0][0],g[5][0][1]),130);self.assertAlmostEqual(math.dist(g[6][0][1],g[6][0][2]),110);self.assertNotEqual(g[1],geometry(self.p)[1])
   with self.assertRaises(ValueError):BodyDimensions(leg_upper=0)
+ def test_director_can_choose_independent_limb_branches(self):
+  a=geometry(self.p);b=geometry(replace(self.p,arm_poles=(1,1),leg_poles=(1,-1)))
+  self.assertNotEqual(a[6][1][1],b[6][1][1]);self.assertEqual(a[6][1][2],b[6][1][2]);self.assertNotEqual(a[5][0][1],b[5][0][1]);self.assertEqual(a[5][0][2],b[5][0][2]);self.assertEqual(a[-1],b[-1])
+  with self.assertRaises(ValueError):replace(self.p,leg_poles=(0,1))
 if __name__=='__main__':unittest.main()
