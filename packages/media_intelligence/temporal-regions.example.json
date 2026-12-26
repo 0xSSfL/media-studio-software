@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "cuts_seconds": [],
+  "regions": [
+    {
+      "id": "illustrated-rider-lower-body",
+      "roi": [800, 630, 350, 250],
+      "frame_range": [0, 156],
+      "downsample": 2,
+      "block_size": 16,
+      "search_radius": 8
+    }
+  ]
+}
