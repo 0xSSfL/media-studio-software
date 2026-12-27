@@ -1,0 +1,54 @@
+{
+  "finger5-3.L": [
+    {
+      "vertex": 643,
+      "weight": 0.002099999925121665,
+      "nearest_largest_island_vertex_distance_m": 0.007519659212632959,
+      "other_weights": {
+        "finger5-1.L": 0.9675999879837036,
+        "finger5-2.L": 0.030300000682473183
+      }
+    }
+  ],
+  "finger5-1.L": [
+    {
+      "vertex": 704,
+      "weight": 0.011699999682605267,
+      "nearest_largest_island_vertex_distance_m": 0.01348074440261944,
+      "other_weights": {
+        "finger5-3.L": 0.9883000254631042
+      }
+    },
+    {
+      "vertex": 728,
+      "weight": 0.007899999618530273,
+      "nearest_largest_island_vertex_distance_m": 0.012114035250321634,
+      "other_weights": {
+        "finger5-3.L": 0.9921000003814697
+      }
+    }
+  ],
+  "finger4-3.L": [
+    {
+      "vertex": 349,
+      "weight": 0.02070000022649765,
+      "nearest_largest_island_vertex_distance_m": 0.025457327219517212,
+      "other_weights": {
+        "finger3-3.L": 0.9793000221252441
+      }
+    }
+  ],
+  "finger2-1.L": [
+    {
+      "vertex": 1401,
+      "weight": 0.0210999995470047,
+      "nearest_largest_island_vertex_distance_m": 0.043449104113810394,
+      "other_weights": {
+        "finger4-1.L": 0.007699999958276749,
+        "finger5-1.L": 0.9452000260353088,
+        "finger5-2.L": 0.01769999973475933,
+        "metacarpal4.L": 0.008299999870359898
+      }
+    }
+  ]
+}
