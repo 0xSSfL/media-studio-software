@@ -1,0 +1,4 @@
+[
+  {"name": "example-twitch", "platform": "twitch", "slug": "example"},
+  {"name": "example-kick", "platform": "kick", "slug": "example"}
+]
