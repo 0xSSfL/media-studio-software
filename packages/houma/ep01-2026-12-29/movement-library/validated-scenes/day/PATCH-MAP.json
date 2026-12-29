@@ -1,0 +1,118 @@
+{
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "original_frame_counts": {
+    "2": 2098,
+    "3": 728,
+    "4": 2005,
+    "5": 1237,
+    "6": 1188
+  },
+  "patches": [
+    {
+      "scene": 2,
+      "start": 0,
+      "end_exclusive": 78,
+      "frames": 78,
+      "clip": "S02-PATCH-00000-00078.mp4",
+      "receipt": "S02-PATCH-00000-00078.json"
+    },
+    {
+      "scene": 2,
+      "start": 319,
+      "end_exclusive": 376,
+      "frames": 57,
+      "clip": "S02-PATCH-00319-00376.mp4",
+      "receipt": "S02-PATCH-00319-00376.json"
+    },
+    {
+      "scene": 2,
+      "start": 607,
+      "end_exclusive": 696,
+      "frames": 89,
+      "clip": "S02-PATCH-00607-00696.mp4",
+      "receipt": "S02-PATCH-00607-00696.json"
+    },
+    {
+      "scene": 2,
+      "start": 1983,
+      "end_exclusive": 2098,
+      "frames": 115,
+      "clip": "S02-PATCH-01983-02098.mp4",
+      "receipt": "S02-PATCH-01983-02098.json"
+    },
+    {
+      "scene": 3,
+      "start": 0,
+      "end_exclusive": 102,
+      "frames": 102,
+      "clip": "S03-PATCH-00000-00102.mp4",
+      "receipt": "S03-PATCH-00000-00102.json"
+    },
+    {
+      "scene": 3,
+      "start": 487,
+      "end_exclusive": 571,
+      "frames": 84,
+      "clip": "S03-PATCH-00487-00571.mp4",
+      "receipt": "S03-PATCH-00487-00571.json"
+    },
+    {
+      "scene": 3,
+      "start": 656,
+      "end_exclusive": 728,
+      "frames": 72,
+      "clip": "S03-PATCH-00656-00728.mp4",
+      "receipt": "S03-PATCH-00656-00728.json"
+    },
+    {
+      "scene": 4,
+      "start": 0,
+      "end_exclusive": 48,
+      "frames": 48,
+      "clip": "S04-PATCH-00000-00048.mp4",
+      "receipt": "S04-PATCH-00000-00048.json"
+    },
+    {
+      "scene": 4,
+      "start": 1303,
+      "end_exclusive": 1424,
+      "frames": 121,
+      "clip": "S04-PATCH-01303-01424.mp4",
+      "receipt": "S04-PATCH-01303-01424.json"
+    },
+    {
+      "scene": 4,
+      "start": 1797,
+      "end_exclusive": 1874,
+      "frames": 77,
+      "clip": "S04-PATCH-01797-01874.mp4",
+      "receipt": "S04-PATCH-01797-01874.json"
+    },
+    {
+      "scene": 5,
+      "start": 992,
+      "end_exclusive": 1237,
+      "frames": 245,
+      "clip": "S05-PATCH-00992-01237.mp4",
+      "receipt": "S05-PATCH-00992-01237.json"
+    },
+    {
+      "scene": 6,
+      "start": 898,
+      "end_exclusive": 958,
+      "frames": 60,
+      "clip": "S06-PATCH-00898-00958.mp4",
+      "receipt": "S06-PATCH-00898-00958.json"
+    },
+    {
+      "scene": 6,
+      "start": 994,
+      "end_exclusive": 1188,
+      "frames": 194,
+      "clip": "S06-PATCH-00994-01188.mp4",
+      "receipt": "S06-PATCH-00994-01188.json"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "owner_decision": "2026-12-29 16:28 UTC; progressive library developed inside current Houma production",
+  "scope": "private, no additional spending, no new engine",
+  "sources": {
+    "Ilyas & Rachid EP001": {
+      "editable": "https://drive.google.com/file/d/1WQdx97gK2tQFIbTUsZtWDSdiDgXHUilD/view",
+      "film": "https://drive.google.com/file/d/1DcdRYF9BKkiBPliNospRjYtVluzn4MOe/view",
+      "sha256": "a8ecc85cfaab3a6e402f832ccd4b2be251fd650255e6de8ef585a398113758ec"
+    },
+    "Light Tea": {
+      "editable": "https://drive.google.com/file/d/1akmOCooONDarH0kH82Ve1a5MWgQ1-5OK/view",
+      "film": "https://drive.google.com/file/d/1MELyyM7UmqzVaewGzOg-52_xeJZtq9Db/view",
+      "sha256": "14af4703a5bee4f3b2ce33fde9a2d16cfd781313e8460a6a6761cf2f6fe475ba"
+    },
+    "Free Delivery": {
+      "editable_manifest": "https://drive.google.com/file/d/18edRBY3m0LAzITlwT_I29yg_jLYCpgwC/view",
+      "film": "https://drive.google.com/file/d/1V3drL2t5vEghTsK7EM_a4R0Ng9DPSm2i/view",
+      "sha256": "459beed5077c50d5003eb0a654671f4f74de59a628fa82e5ad750f4409980dd7"
+    },
+    "Houma EP01": {
+      "editable_baseline": "https://drive.google.com/file/d/1biMJb-k5m_DM3U179W1zPYmqETxJn7x2/view",
+      "evening_delta": "https://drive.google.com/file/d/1Ng2FpIFEUBoRLXG0JIQdIvP_mRDwIvmv/view",
+      "day_delta": "https://drive.google.com/file/d/1fvNX0vwy-usd-_o77_WjVViFEIrF4xcQ/view",
+      "morning_base": "https://drive.google.com/file/d/1Jb3HbqgtuHSHsgGGszI67A0gSd_93u0X/view"
+    }
+  },
+  "actions": [
+    {
+      "id": "walk.grounded",
+      "status": "historical-and-current-scene-evidence",
+      "implementation": [
+        "recovered/ilyas-rachid/episode.py:walk",
+        "validated-scenes/evening/studio_actions.py:planted_progress",
+        "validated-scenes/day/action_library.py:finite_walk",
+        "validated-scenes/morning/gait.py:track"
+      ],
+      "evidence": [
+        "S07 real corrected footage",
+        "evening/gait-qa.json"
+      ],
+      "limitation": "achieved stance slip 0.64–8.85 px in sample; no universal rig guarantee"
+    },
+    {
+      "id": "walk.stairs",
+      "status": "historical-evidence",
+      "implementation": [
+        "recovered/free-delivery/p3_acting.py:foot_plan,_fit"
+      ],
+      "evidence": [
+        "Free Delivery staircase 95–99s"
+      ],
+      "limitation": "revalidate on each staircase; running not tested"
+    },
+    {
+      "id": "movement.run_turn",
+      "status": "pending-scene-validation",
+      "implementation": []
+    },
+    {
+      "id": "sleep.wake.dress",
+      "status": "scene-tested",
+      "implementation": [
+        "validated-scenes/morning/scene01-v2.py:dressing",
+        "validated-scenes/morning/wardrobe.py"
+      ],
+      "evidence": [
+        "S01 actual decoded picture, 2280 frames, capless wake, shirt, each shoe, key, cap donning and projected doorway",
+        "morning/gait-actual-qa.json: 63 stable support pairs zero drift; exit 33 pairs max .701px"
+      ]
+    },
+    {
+      "id": "physical.carry.transfer",
+      "status": "historical-and-current-scene-evidence",
+      "implementation": [
+        "recovered/free-delivery/p3_acting.py:_fit",
+        "validated-scenes/day/action_library.py:ownership"
+      ],
+      "evidence": [
+        "S04/S06 parcel grip exact; S05 cap and bottle contact corrected"
+      ]
+    },
+    {
+      "id": "contact.bicycle.support.release",
+      "status": "scene-tested",
+      "implementation": [
+        "validated-scenes/evening/scene_director.py:cycle_stage"
+      ],
+      "evidence": [
+        "S08 and S10 decoded sampled actual frames"
+      ]
+    },
+    {
+      "id": "contact.phone.lift.return",
+      "status": "scene-tested",
+      "implementation": [
+        "validated-scenes/evening/scene_director.py",
+        "validated-scenes/evening/performance.py"
+      ],
+      "evidence": [
+        "S11 actual 66–73s, 07:00→06:15→06:20"
+      ]
+    },
+    {
+      "id": "contact.tea.sip.pour",
+      "status": "scene-tested sip, historical pour",
+      "implementation": [
+        "recovered/light-tea/props2.py",
+        "validated-scenes/evening/scene_director.py"
+      ],
+      "evidence": [
+        "S11 actual 43–45.5s cup lift and return"
+      ]
+    },
+    {
+      "id": "door.open.close",
+      "status": "scene-tested",
+      "implementation": [
+        "validated-scenes/day/action_library.py:finite_depth_walk"
+      ],
+      "evidence": [
+        "day/PATCH-QA.json; 13 patches 1342 frames, full decode; 1184 gait checks no crossed foot ordering"
+      ]
+    },
+    {
+      "id": "acting.react.listen.talk",
+      "status": "historical-and-current-scene-evidence",
+      "implementation": [
+        "recovered/light-tea/director2.py",
+        "recovered/light-tea/performance.py",
+        "validated-scenes/evening/performance.py"
+      ],
+      "limitation": "expressiveness needs shot review; no phoneme lip sync certification"
+    },
+    {
+      "id": "background.people",
+      "status": "needs continued scene-specific validation",
+      "implementation": [
+        "validated-scenes/day/action_library.py:finite_walk"
+      ]
+    }
+  ],
+  "independent_review": "Actual revised sampled footage S01–S11 targeted windows: corrections accepted for private owner review; not publication approval or full native AV review."
+}
