@@ -1,0 +1,25 @@
+{
+  "bike_first_frame": 632,
+  "bike_stop_frame": 696,
+  "bike_hold_frames": 1466,
+  "max_real_handle_grip_error_px": 0.0,
+  "max_active_gait_error_px": 0.0,
+  "crossed_gait_flags": [],
+  "front_tire_contact_at_stop": [
+    873.0,
+    503.0
+  ],
+  "rear_tire_contact_at_stop": [
+    1008.5,
+    462.5
+  ],
+  "road_clearance_min_px": 14.899999999999977,
+  "road_clearance_max_px": 15.050000000000011,
+  "curb_parallel_travel_px": 420,
+  "wheel_angle_at_stop_rad": 9.781089892873778,
+  "render_worker_seconds": [
+    191.4890215359992,
+    178.283029901002,
+    182.86707070600096
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "contacts": [
+    {
+      "actual_tire_contact": [
+        873.0,
+        503.0
+      ],
+      "curb_road_edge_y": 488.1,
+      "distance_road_side_px": 14.899999999999977
+    },
+    {
+      "actual_tire_contact": [
+        1008.5,
+        462.5
+      ],
+      "curb_road_edge_y": 447.45,
+      "distance_road_side_px": 15.050000000000011
+    }
+  ],
+  "grip": [
+    882.0533436474027,
+    312.2567383621018
+  ],
+  "shift_y": 50
+}

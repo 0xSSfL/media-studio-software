@@ -1,0 +1,219 @@
+{
+  "scene": 2,
+  "global_start_sample": 4560000,
+  "samples": 4196000,
+  "premix": "/tmp/houma-ep01-production/integration/day-premix/S02",
+  "original_whole_mix_gain": 1.0,
+  "mix_reconstruction_max_error": 2.9802322387695312e-08,
+  "original_aac_correlation": 0.9996554251719847,
+  "before": {
+    "peak_dbfs": -2.255,
+    "rms_dbfs": -24.214
+  },
+  "cues": [
+    {
+      "id": "D019",
+      "speaker": "سي حسن",
+      "global_start_sample": 4716000,
+      "global_end_sample_exclusive": 4806984,
+      "before_active_dbfs": -17.793,
+      "after_active_dbfs": -17.793,
+      "gain_db": 0,
+      "peak_after_dbfs": -6.354
+    },
+    {
+      "id": "D020",
+      "speaker": "أمين",
+      "global_start_sample": 4826000,
+      "global_end_sample_exclusive": 4995198,
+      "before_active_dbfs": -17.813,
+      "after_active_dbfs": -17.813,
+      "gain_db": 0,
+      "peak_after_dbfs": -4.138
+    },
+    {
+      "id": "D021",
+      "speaker": "سي حسن",
+      "global_start_sample": 5014000,
+      "global_end_sample_exclusive": 5196896,
+      "before_active_dbfs": -18.577,
+      "after_active_dbfs": -18.577,
+      "gain_db": 0,
+      "peak_after_dbfs": -6.218
+    },
+    {
+      "id": "D022",
+      "speaker": "أمين",
+      "global_start_sample": 5312000,
+      "global_end_sample_exclusive": 5462501,
+      "before_active_dbfs": -22.915,
+      "after_active_dbfs": -22.915,
+      "gain_db": 0,
+      "peak_after_dbfs": -5.166
+    },
+    {
+      "id": "D023",
+      "speaker": "سي حسن",
+      "global_start_sample": 5482000,
+      "global_end_sample_exclusive": 5628923,
+      "before_active_dbfs": -19.304,
+      "after_active_dbfs": -19.304,
+      "gain_db": 0,
+      "peak_after_dbfs": -5.425
+    },
+    {
+      "id": "D024",
+      "speaker": "أمين",
+      "global_start_sample": 5648000,
+      "global_end_sample_exclusive": 5772166,
+      "before_active_dbfs": -21.214,
+      "after_active_dbfs": -21.214,
+      "gain_db": 0,
+      "peak_after_dbfs": -2.255
+    },
+    {
+      "id": "D025",
+      "speaker": "أمين",
+      "global_start_sample": 5952000,
+      "global_end_sample_exclusive": 6107301,
+      "before_active_dbfs": -16.547,
+      "after_active_dbfs": -16.547,
+      "gain_db": 0,
+      "peak_after_dbfs": -3.061
+    },
+    {
+      "id": "D026",
+      "speaker": "سي الطاهر",
+      "global_start_sample": 6126000,
+      "global_end_sample_exclusive": 6328672,
+      "before_active_dbfs": -30.413,
+      "after_active_dbfs": -21.365,
+      "gain_db": 9.413,
+      "peak_after_dbfs": -4.231
+    },
+    {
+      "id": "D027",
+      "speaker": "أمين",
+      "global_start_sample": 6348000,
+      "global_end_sample_exclusive": 6596725,
+      "before_active_dbfs": -22.809,
+      "after_active_dbfs": -22.809,
+      "gain_db": 0,
+      "peak_after_dbfs": -6.31
+    },
+    {
+      "id": "D028",
+      "speaker": "سي الطاهر",
+      "global_start_sample": 6616000,
+      "global_end_sample_exclusive": 6828117,
+      "before_active_dbfs": -27.821,
+      "after_active_dbfs": -21.0,
+      "gain_db": 6.821,
+      "peak_after_dbfs": -6.908
+    },
+    {
+      "id": "D029",
+      "speaker": "أمين",
+      "global_start_sample": 6862000,
+      "global_end_sample_exclusive": 6956909,
+      "before_active_dbfs": -21.951,
+      "after_active_dbfs": -21.951,
+      "gain_db": 0,
+      "peak_after_dbfs": -5.585
+    },
+    {
+      "id": "D030",
+      "speaker": "سي الطاهر",
+      "global_start_sample": 6976000,
+      "global_end_sample_exclusive": 7124666,
+      "before_active_dbfs": -28.643,
+      "after_active_dbfs": -21.288,
+      "gain_db": 7.643,
+      "peak_after_dbfs": -6.985
+    },
+    {
+      "id": "D031",
+      "speaker": "أمين",
+      "global_start_sample": 7144000,
+      "global_end_sample_exclusive": 7310883,
+      "before_active_dbfs": -21.509,
+      "after_active_dbfs": -21.509,
+      "gain_db": 0,
+      "peak_after_dbfs": -5.754
+    },
+    {
+      "id": "D032",
+      "speaker": "سي الطاهر",
+      "global_start_sample": 7330000,
+      "global_end_sample_exclusive": 7612024,
+      "before_active_dbfs": -30.909,
+      "after_active_dbfs": -21.54,
+      "gain_db": 9.909,
+      "peak_after_dbfs": -4.47
+    },
+    {
+      "id": "D033",
+      "speaker": "أمين",
+      "global_start_sample": 7642000,
+      "global_end_sample_exclusive": 7751088,
+      "before_active_dbfs": -18.878,
+      "after_active_dbfs": -18.878,
+      "gain_db": 0,
+      "peak_after_dbfs": -5.259
+    },
+    {
+      "id": "D034",
+      "speaker": "سي الطاهر",
+      "global_start_sample": 7770000,
+      "global_end_sample_exclusive": 7986093,
+      "before_active_dbfs": -28.328,
+      "after_active_dbfs": -21.124,
+      "gain_db": 7.328,
+      "peak_after_dbfs": -7.117
+    },
+    {
+      "id": "D035",
+      "speaker": "أمين",
+      "global_start_sample": 8046000,
+      "global_end_sample_exclusive": 8210282,
+      "before_active_dbfs": -22.77,
+      "after_active_dbfs": -22.77,
+      "gain_db": 0,
+      "peak_after_dbfs": -5.395
+    },
+    {
+      "id": "D036",
+      "speaker": "سي الطاهر",
+      "global_start_sample": 8230000,
+      "global_end_sample_exclusive": 8318237,
+      "before_active_dbfs": -29.698,
+      "after_active_dbfs": -22.994,
+      "gain_db": 8.698,
+      "peak_after_dbfs": -6.961
+    },
+    {
+      "id": "D037",
+      "speaker": "سي حسن",
+      "global_start_sample": 8338000,
+      "global_end_sample_exclusive": 8507774,
+      "before_active_dbfs": -17.055,
+      "after_active_dbfs": -17.055,
+      "gain_db": 0,
+      "peak_after_dbfs": -5.525
+    },
+    {
+      "id": "D038",
+      "speaker": "أمين",
+      "global_start_sample": 8526000,
+      "global_end_sample_exclusive": 8654065,
+      "before_active_dbfs": -21.084,
+      "after_active_dbfs": -21.084,
+      "gain_db": 0,
+      "peak_after_dbfs": -6.168
+    }
+  ],
+  "after": {
+    "peak_dbfs": -2.255,
+    "rms_dbfs": -23.324
+  }
+}

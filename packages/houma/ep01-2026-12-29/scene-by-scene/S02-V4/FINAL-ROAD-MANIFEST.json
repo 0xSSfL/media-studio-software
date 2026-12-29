@@ -1,0 +1,57 @@
+{
+  "sha256": "7fce48dc1acabcc56da2843dfab9e14b2b0ad65d7866f6ca84a4b017366250e9",
+  "bytes": 43526948,
+  "frames": 2098,
+  "resolution": "1280x720",
+  "fps": 24,
+  "duration": 87.41666666666667,
+  "picture_only": true,
+  "original_prearrival_packet_hash_and_pts_identical": [
+    0,
+    632
+  ],
+  "changed_source_render_frames": [
+    632,
+    2098
+  ],
+  "full_decode": "PASS",
+  "seek_count": 18,
+  "seeks": "PASS",
+  "prior_V3_sha": "b1a2a48fce6c6931fd06b53363c25660cbc29dec29c40a9106fb461b34c04cde",
+  "source_zip_prior_sha": "11521cfccebfdf49896a60d489a24483b7f10e0181a6694f858b4889152df055",
+  "restored_exact_dependency_matches": 351,
+  "restored_dependency_mismatches": 0,
+  "irrelevant_missing_dependencies": 6,
+  "source_intentional_diff": "bike_stage.py target y449 ->499 for whole curb-parallel road path; no other scene source changes",
+  "previous_bike_stage_sha": "c8f403d4cd625dc2b010762b4748046d90b67a3d0a50fd41e629685dfffd5b75",
+  "new_bike_stage_sha": "f6cdfa63ef263bbb4b46f9caa575f5ac24bf5e62428c7ee4112d0ba150f39cbe",
+  "prior_approved_D031_dry_reconstructed_sha": "6d4e3a4b181f0ffa156376fd3e2bb8ae9191fc4701850ec634c34b3e659c2c8d",
+  "prior_D031_exact_cue_sha": "1731ac0665a1b4fc52379546a4bea64db28a9a97751b149471473ed9b0e1ca70",
+  "motion": {
+    "bike_first_frame": 632,
+    "bike_stop_frame": 696,
+    "bike_hold_frames": 1466,
+    "max_real_handle_grip_error_px": 0.0,
+    "max_active_gait_error_px": 0.0,
+    "crossed_gait_flags": [],
+    "front_tire_contact_at_stop": [
+      873.0,
+      503.0
+    ],
+    "rear_tire_contact_at_stop": [
+      1008.5,
+      462.5
+    ],
+    "road_clearance_min_px": 14.899999999999977,
+    "road_clearance_max_px": 15.050000000000011,
+    "curb_parallel_travel_px": 420,
+    "wheel_angle_at_stop_rad": 9.781089892873778,
+    "render_worker_seconds": [
+      191.4890215359992,
+      178.283029901002,
+      182.86707070600096
+    ]
+  },
+  "sampled_actual_decoded_frames": 76,
+  "owner_review_status": "independent review pending; picture only, root muxes approved audio"
+}

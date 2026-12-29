@@ -1,0 +1,42 @@
+{
+  "text": "واش فيها شي مشكل؟ الفرانات، ولا رويد البكالا؟",
+  "model": "fish-audio/s3-pro:free",
+  "voice_id": "d514f7a515e442b6bdeb7f6844f472f4",
+  "paid_fallbacks": false,
+  "generation_id": "gen-tts-1798574347-3vfmeDmZYA6y7TLOzypH",
+  "raw_mp3_sha256": "864f9580271ceb6c559839917cbd4f13efe9c2c6daa889263f45f61527628220",
+  "original_generated_duration_s": 3.7093958333333332,
+  "trim_after_s": 3.476729166666667,
+  "discarded_tail_rms_dbfs": -90.37493553668273,
+  "original_local_cue_samples_half_open": [
+    2584000,
+    2750883
+  ],
+  "original_local_cue_frames_half_open": [
+    1292,
+    1376
+  ],
+  "global_cue_samples_half_open": [
+    7144000,
+    7310883
+  ],
+  "voice_level_before_dbfs": -21.508745110080852,
+  "new_voice_source_level_dbfs": -18.255392444636854,
+  "gain_db": -3.253352665443998,
+  "corrected_voice_level_dbfs": -21.508745110080852,
+  "scene_samples": 4196000,
+  "scene_duration_s": 87.41666666666667,
+  "other_cue_ambience_foley_decoded_pcm_exact": true,
+  "no_timing_speed_pitch_change": true,
+  "dry_cue_sha256": "1731ac0665a1b4fc52379546a4bea64db28a9a97751b149471473ed9b0e1ca70",
+  "dry_scene_sha256": "6d4e3a4b181f0ffa156376fd3e2bb8ae9191fc4701850ec634c34b3e659c2c8d",
+  "scene_flac_sha256": "2949372ced496f5ddecdbf6b10945a2fae94db80b210de60511eadad78275054",
+  "scene_aac_sha256": "7bb3e2cee0ce9f0507448688623f585689752b394c635ddd234124bf9ea7429e",
+  "scene_peak_dbfs": -2.255025066007645,
+  "native_listening_certification": false,
+  "decoded_slot_original_sha256": "fc1211654d937d7ab9c16ef359509585cfcf8e07b03cfb6f9565100ccd4c2480",
+  "decoded_slot_corrected_sha256": "87d765298327aace8716e71e935bb9f16464cd278e263350ec2dc4a959e06ab1",
+  "replacement_delta_max_error": 1.1897570502362662e-07,
+  "recovered_dialogue_new_cue_correlation": 0.9999999999998628,
+  "recovered_dialogue_old_cue_correlation": 0.01115231438697089
+}

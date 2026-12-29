@@ -1,0 +1,12 @@
+{
+  "picture_sha256": "7fce48dc1acabcc56da2843dfab9e14b2b0ad65d7866f6ca84a4b017366250e9",
+  "audio_sha256": "893bb1980b79dcf4987a1f1d7e7a6b652d4953d53837bb94e494941543ce97c7",
+  "review_sha256": "eb44f63af7422c491ef6e87069543945fe92617bf0db904f7d6dd6b3a23741f8",
+  "frames": 2098,
+  "audio_packets": 4099,
+  "video_duration": 87.416667,
+  "packet_copy_verified": true,
+  "full_decode_pass": true,
+  "owner_approval": "pending",
+  "v3_input_drive": "13QnlEvGvZ3eLqN3uGsXRAhvgvH1Zq1nb"
+}
