@@ -1,0 +1,309 @@
+{
+  "scene": 4,
+  "frames": 2005,
+  "fps": 24,
+  "duration_s": 83.54166666666667,
+  "samples": 4010000,
+  "global_samples_half_open": [
+    10212000,
+    14222000
+  ],
+  "source_archive_sha256": "12ec5debfb74c5cd3d01e10cb19af0bc5f4b982d37a383a3280a011ec9578e48",
+  "source_archived_mix_aac_sha256": "657e31bd6051c220d67c6625d023fd078ff5e34e2e9fa7efcb3e2f2d071bdaa5",
+  "source_day_archive_sha256": "70c708980b526fdc463d29a687b679560bcb046cbbf4b098b3646b00a1542729",
+  "source_dry_wav_sha256": "2e456623b9c011728dcb547c7674f4408318938de9fd34d19fb820afe88e49e4",
+  "source_integration_kit_sha256": "f1a150c27012db80883e36a093198f20b3b2bf192d644416a58e3d19f90ccb7c",
+  "source_foley_wav_sha256": "8d9d2b3ee0373bf7afb4d4f4d19e636e4660be3b0779fe0d72b3362dc5ac7c4b",
+  "approved_cues": [
+    {
+      "id": "D045",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        96000,
+        153759
+      ],
+      "active_speech_dbfs": -19.76233756476826,
+      "mixed_dry_correlation": 0.9972962606763422,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D046",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        172000,
+        402894
+      ],
+      "active_speech_dbfs": -17.792427039121943,
+      "mixed_dry_correlation": 0.9995422503183146,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D047",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        422000,
+        624588
+      ],
+      "active_speech_dbfs": -19.79183887175523,
+      "mixed_dry_correlation": 0.9979513008719608,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D048",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        644000,
+        800241
+      ],
+      "active_speech_dbfs": -19.54257449800005,
+      "mixed_dry_correlation": 0.9971900726100639,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D049",
+      "speaker": "أمين",
+      "direction": "أمين، كيضحك",
+      "samples_half_open": [
+        820000,
+        956562
+      ],
+      "active_speech_dbfs": -19.449370616253894,
+      "mixed_dry_correlation": 0.994709594134557,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D050",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        976000,
+        1083326
+      ],
+      "active_speech_dbfs": -19.12001845666767,
+      "mixed_dry_correlation": 0.9684459656205038,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D051",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        1232000,
+        1340374
+      ],
+      "active_speech_dbfs": -20.723575316370866,
+      "mixed_dry_correlation": 0.9946454649420086,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D052",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        1360000,
+        1572214
+      ],
+      "active_speech_dbfs": -17.630769071961787,
+      "mixed_dry_correlation": 0.9987977501064005,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D053",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        1592000,
+        1719688
+      ],
+      "active_speech_dbfs": -19.519406388724725,
+      "mixed_dry_correlation": 0.996633881897743,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D054",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        1800000,
+        2021961
+      ],
+      "active_speech_dbfs": -18.020104034779727,
+      "mixed_dry_correlation": 0.9960746841834258,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D055",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        2040000,
+        2229768
+      ],
+      "active_speech_dbfs": -21.842683086600214,
+      "mixed_dry_correlation": 0.9660661448421926,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D056",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        2248000,
+        2418309
+      ],
+      "active_speech_dbfs": -17.783468011778595,
+      "mixed_dry_correlation": 0.9881184316448999,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D057",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        2438000,
+        2587017
+      ],
+      "active_speech_dbfs": -22.749483721428447,
+      "mixed_dry_correlation": 0.9713907426999661,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D058",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        2606000,
+        2722066
+      ],
+      "active_speech_dbfs": -18.970671070764865,
+      "mixed_dry_correlation": 0.9960324139396247,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D059",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        2848000,
+        3005321
+      ],
+      "active_speech_dbfs": -19.068577306593312,
+      "mixed_dry_correlation": 0.9975766839472672,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D060",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        3024000,
+        3167170
+      ],
+      "active_speech_dbfs": -17.643140091498857,
+      "mixed_dry_correlation": 0.9985491508861835,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D061",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        3186000,
+        3335818
+      ],
+      "active_speech_dbfs": -22.868661770561477,
+      "mixed_dry_correlation": 0.9959879218889361,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D062",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "samples_half_open": [
+        3354000,
+        3592008
+      ],
+      "active_speech_dbfs": -17.12461295423211,
+      "mixed_dry_correlation": 0.9986683989113752,
+      "gain_change_db": 0
+    },
+    {
+      "id": "D063",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "samples_half_open": [
+        3748000,
+        3922352
+      ],
+      "active_speech_dbfs": -20.067280481937676,
+      "mixed_dry_correlation": 0.9978421268175588,
+      "gain_change_db": 0
+    }
+  ],
+  "amin_conversational_median_dbfs": -19.929559676846452,
+  "hamza_conversational_median_dbfs": -17.792427039121943,
+  "actor_active_level_gap_db": 2.137132637724509,
+  "baseline_mix_rms_dbfs": -22.30600617597618,
+  "mix_peak_dbfs": -3.3602851241400202,
+  "residual_estimated_ambience_rms_dbfs": -42.55049676092301,
+  "original_ambience_rms_dbfs": -42.58465937482181,
+  "original_ambience_sources": [
+    {
+      "source": "medina-calm",
+      "dbfs": -40,
+      "bandpass": [
+        180,
+        950
+      ],
+      "offset": 53
+    }
+  ],
+  "original_foley": {
+    "scene": 4,
+    "samples": 4010000,
+    "peak_dbfs": -29.330917358398438,
+    "events": [
+      {
+        "action": "prepare-box-labels",
+        "start": 22.583333333333332,
+        "end": 25.666666666666668,
+        "kind": "original procedural nonmusical Foley"
+      },
+      {
+        "action": "sticker-mixup",
+        "start": 35.833333333333336,
+        "end": 37.5,
+        "kind": "original procedural nonmusical Foley"
+      },
+      {
+        "action": "peel-sticker",
+        "start": 56.75,
+        "end": 59.333333333333336,
+        "kind": "original procedural nonmusical Foley"
+      },
+      {
+        "action": "carry-box-out",
+        "start": 74.875,
+        "end": 78.08333333333333,
+        "kind": "original procedural nonmusical Foley"
+      },
+      {
+        "action": "finished-orders",
+        "start": 81.75,
+        "end": 83.54166666666667,
+        "kind": "original procedural nonmusical Foley"
+      }
+    ]
+  },
+  "foley_rms_dbfs": -60.63509649889554,
+  "no_generation_or_level_changes": true,
+  "wav_decoded_exact_archived_aac_excerpt": true,
+  "decoded_aac_correlation": 0.9999234871041781,
+  "wav_sha256": "62a72c51d286d4b3de4272aa48748618ef82124b6ca6794f5c8f5c8ad4021eca",
+  "aac_sha256": "fa3431eb985a26db0c0bc4e58dd7328b31b928e2289fb61c87ffa7588c75e4c9",
+  "native_listening_certification": false
+}

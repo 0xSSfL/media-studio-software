@@ -1,0 +1,3942 @@
+{
+  "elapsed": 36.312676718996954,
+  "frames": 96,
+  "records": [
+    {
+      "f": 0,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 1,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 2,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 3,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 4,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 5,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 6,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 7,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 8,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 9,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 10,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 11,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 12,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 13,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 14,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 15,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 16,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 17,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 18,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 19,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 20,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 21,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 22,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 23,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 24,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 25,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 26,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 27,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 28,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 29,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 30,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 31,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 32,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 33,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 34,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 35,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 36,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 37,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 38,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 39,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 40,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 41,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 42,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 43,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 44,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 45,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 46,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 47,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 48,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 49,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 50,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 51,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 52,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 53,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 54,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 55,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 56,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 57,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 58,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 59,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 60,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 61,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 62,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 63,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 64,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 65,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 66,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 67,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 68,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 69,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 70,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 71,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 72,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 73,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 74,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 75,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 76,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 77,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 78,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 79,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 80,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 81,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 82,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 83,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 84,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 85,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D045",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 86,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 87,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 88,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 89,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 90,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 91,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 92,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 93,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 94,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 95,
+      "shot": "greeting, seated reply, purposeful bag placement",
+      "cue": "D046",
+      "chair": "seated",
+      "backpack": "shoulder",
+      "amin_root": [
+        588.0,
+        552,
+        320
+      ],
+      "gait": [
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              564.0776699029126,
+              544.5436893203884
+            ],
+            "right": [
+              611.4563106796116,
+              544.5436893203884
+            ]
+          },
+          "actual": {
+            "right": [
+              611.4584065677608,
+              544.4676385218327
+            ],
+            "left": [
+              564.0753821220306,
+              544.4707663047758
+            ]
+          },
+          "target_error": 0.07607967342260989,
+          "screen_crossed": false
+        }
+      ]
+    }
+  ]
+}
