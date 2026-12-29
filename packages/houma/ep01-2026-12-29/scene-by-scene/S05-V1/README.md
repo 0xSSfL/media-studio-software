@@ -1,0 +1,9 @@
+# Houma EP01 Scene 05 – lunch, private owner review candidate
+
+Exact picture 1237 frames, 1280×720, 24 fps (51.5416667 s), global [7111,8348). The approved soundtrack remains unchanged. No additional speech/music generated, no spending. Scene 04 approved end bag remains at original workshop chair, completed orders / elapsed lunch time intentionally established by a distinct lunch medium composition before shared two-shot; no repeated greeting or new story.
+
+Source uses existing original cartoon character rig, lighting, physical table matte and chair asset from approved S04. Both actors seated on actual chairs; Hamza's visible knees and feet supported, Amin lies behind actual foreground table. No redundant miniature doorway extras. Bread is same size throughout, two physical loaves; Amin gives one to Hamza, then it stays on table. Bottle is upright with cap, held and transferred, cap removed and separately placed on tabletop, then bottle returned. No drink inserted because exact dialogue asks to open, not necessarily drink. Soft expressions and existing dry waveform drive mouths; directed gaze rather than synchronized static closed-eye grins.
+
+Replay from extracted folder with Python/Pillow/numpy/scipy and FFmpeg as on original runner:
+`bash replay_picture.sh`
+The first 144 frames were independently revised (plus 32 identical-source frames to the next actual keyframe, f176) for a less tight lunch cut and shared bread grip. Remaining packets were retained from the initial render, whose exact source is included to reproduce the original encode. The exact original S05 dry/timeline and asset files are included. Verification of packet timestamps, full decode, arbitrary seeks, raw source replay and actual chronological samples is technical evidence, not final subjective approval. Independent reviewer, then owner approval required. No full episode assembly.

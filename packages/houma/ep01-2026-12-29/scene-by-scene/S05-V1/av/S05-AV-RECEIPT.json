@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "frames": 1237,
+  "duration_seconds": 51.541666666666664,
+  "audio_samples": 2474000,
+  "picture_decoded_hashes_exact": true,
+  "audio_packets_exact": true,
+  "picture_packets_exact": true,
+  "seeks_passed": 18,
+  "input_sha256": {
+    "picture": "9477cf41eca9cddbd838dd3af27dadbbe002a339da8ef954745f9ca49dac5a60",
+    "audio": "27e555c2a93a490e492f9a7dc4e305dbaebb4e8ecbb118c9464802366e9a7c96"
+  },
+  "final_sha256": "259471b32909faa07b3e095f9247fc72e3a46f6f02764a3236ac8d3310c83a81",
+  "size": 12189764
+}
