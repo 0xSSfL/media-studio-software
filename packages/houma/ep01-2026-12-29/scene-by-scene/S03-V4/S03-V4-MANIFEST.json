@@ -1,0 +1,91 @@
+{
+  "picture_sha256": "3fe72143604dd6ea68bb13eff9e6caeab349b3ba61a479febcd041acbb2a17de",
+  "bytes": 9131078,
+  "range": [
+    0,
+    656
+  ],
+  "native": [
+    1280,
+    720
+  ],
+  "stage": [
+    2560,
+    1440
+  ],
+  "fps": 24,
+  "duration": 27.333333333333332,
+  "full_decode": "PASS",
+  "packet_pts_exact": true,
+  "exact_retained_original_ranges": [
+    [
+      0,
+      102
+    ],
+    [
+      572,
+      612
+    ]
+  ],
+  "sample_frames": [
+    0,
+    48,
+    101,
+    102,
+    120,
+    146,
+    155,
+    166,
+    170,
+    173,
+    175,
+    179,
+    182,
+    185,
+    188,
+    191,
+    194,
+    197,
+    205,
+    230,
+    285,
+    294,
+    320,
+    360,
+    408,
+    418,
+    450,
+    486,
+    500,
+    540,
+    570,
+    572,
+    584,
+    611,
+    612,
+    640,
+    655
+  ],
+  "max_phone_grip_px": 0.0,
+  "seated_frames": 514,
+  "initial_forward_hold": [
+    102,
+    174
+  ],
+  "eyes_lead": [
+    166,
+    175
+  ],
+  "continuous_head_turn": [
+    173,
+    197
+  ],
+  "held_window_direction": [
+    197,
+    656
+  ],
+  "interior": "plain teal upholstery and neutral wall trim; original rails and exterior preserved; V3 POV preserved bit-exact",
+  "parcel": "removed entirely, no prop or assistance",
+  "audio": "unchanged external",
+  "arrival": "owned by other source; untouched"
+}
