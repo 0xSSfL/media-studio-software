@@ -1,0 +1,104 @@
+{
+  "unchanged_scene": 7,
+  "audio_untouched": true,
+  "ranges_half_open": true,
+  "scenes": [
+    {
+      "scene": 8,
+      "picture": "/workspace/scratch/f3eba998e26f/houma-ep01-production/dot-qa-repair/evening/output/S08-QA-picture.mp4",
+      "sha256": "16cedd744e2e903082657180055f650332ae5524c23ed2ab002b9099584f3a66",
+      "scene_frames": 1320,
+      "local_ranges": [
+        [
+          0,
+          1320
+        ]
+      ],
+      "global_ranges": [
+        [
+          10856,
+          12176
+        ]
+      ],
+      "decode_pass": true,
+      "nested_corrections": []
+    },
+    {
+      "scene": 9,
+      "picture": "/workspace/scratch/f3eba998e26f/houma-ep01-production/dot-qa-repair/evening/output/S09-QA-picture.mp4",
+      "sha256": "b9b858d1e45eb6684ebd194d416c54efea8a67ef728c3c20063f2808760bde34",
+      "scene_frames": 2160,
+      "local_ranges": [
+        [
+          0,
+          2160
+        ]
+      ],
+      "global_ranges": [
+        [
+          12176,
+          14336
+        ]
+      ],
+      "decode_pass": true,
+      "nested_corrections": []
+    },
+    {
+      "scene": 10,
+      "picture": "/workspace/scratch/f3eba998e26f/houma-ep01-production/dot-qa-repair/evening/output/S10-QA-final-picture.mp4",
+      "sha256": "5df0a7e608ce68d768646bea7032bcb2ca83446d50678909cdf8d68ebf5dace0",
+      "scene_frames": 2880,
+      "local_ranges": [
+        [
+          0,
+          1872
+        ],
+        [
+          2869,
+          2880
+        ]
+      ],
+      "global_ranges": [
+        [
+          14336,
+          16208
+        ],
+        [
+          17205,
+          17216
+        ]
+      ],
+      "decode_pass": true,
+      "nested_corrections": [
+        [
+          340,
+          430
+        ],
+        [
+          1195,
+          1260
+        ]
+      ]
+    },
+    {
+      "scene": 11,
+      "picture": "/workspace/scratch/f3eba998e26f/houma-ep01-production/dot-qa-repair/evening/output/S11-QA-picture.mp4",
+      "sha256": "545945f9e5388878d943b5725c7ab757ad95612b1cfa334da2b9d452b04ef8f5",
+      "scene_frames": 2040,
+      "local_ranges": [
+        [
+          0,
+          528
+        ]
+      ],
+      "global_ranges": [
+        [
+          17216,
+          17744
+        ]
+      ],
+      "decode_pass": true,
+      "nested_corrections": []
+    }
+  ]
+}

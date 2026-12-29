@@ -1,0 +1,122 @@
+{
+  "scope": "S01 only, picture-only repair, unchanged 95.000s at native 1280x720/24fps",
+  "baseline_master_sha256": "979edf00f88cf7439716439dbd3fc81d6ba18aff3931a4257123fc3ceecc9240",
+  "baseline_master": "../../phone-day-fix/Houma-EP01-Monday-Master.mp4",
+  "preserved_prefix": {
+    "start_frame": 0,
+    "end_exclusive": 474,
+    "start_seconds": 0,
+    "end_seconds": 19.75,
+    "method": "lossless re-encode of native decoded YUV with verified exact frame hashes"
+  },
+  "revised_range": {
+    "start_frame": 474,
+    "end_exclusive": 2280,
+    "start_seconds": 19.75,
+    "end_seconds": 95,
+    "method": "903 source-authored 12fps drawings exposed twice; no new speech or music"
+  },
+  "actions": [
+    {
+      "frames": [
+        474,
+        626
+      ],
+      "seconds": [
+        19.75,
+        26.0833
+      ],
+      "action": "cap supported behind shirt on same chair post; tee removed, cap grasped by right hand"
+    },
+    {
+      "frames": [
+        626,
+        665
+      ],
+      "seconds": [
+        26.0833,
+        27.7083
+      ],
+      "action": "two-hand cap handoff, left brim registered to bowed head, cap worn from 26.91"
+    },
+    {
+      "frames": [
+        847,
+        914
+      ],
+      "seconds": [
+        35.2917,
+        38.0833
+      ],
+      "action": "bedroom path crosses blue hallway sill; graduated x/y/scale, turn, chair and jamb occlusion"
+    },
+    {
+      "frames": [
+        914,
+        2280
+      ],
+      "seconds": [
+        38.0833,
+        95
+      ],
+      "action": "kitchen uses cap already worn; tableware and packed paper bag present from initial shot, one prop per ownership state"
+    },
+    {
+      "frames": [
+        1453,
+        1586
+      ],
+      "seconds": [
+        60.5417,
+        66.0833
+      ],
+      "action": "bread and tea reach, held-contact, sip, glass returned at same table anchor"
+    },
+    {
+      "frames": [
+        1806,
+        1949
+      ],
+      "seconds": [
+        75.25,
+        81.2083
+      ],
+      "action": "Souad retrieves existing packet, steps closer, actual hand-to-hand transfer, packet settles into bag"
+    },
+    {
+      "frames": [
+        1959,
+        2024
+      ],
+      "seconds": [
+        81.625,
+        84.3333
+      ],
+      "action": "rise and visible near-table walking, low bag/feet match-action insert then doorway approach, short travel ellipsis"
+    },
+    {
+      "frames": [
+        2192,
+        2280
+      ],
+      "seconds": [
+        91.3333,
+        95
+      ],
+      "action": "kitchen departure moves through actual open blue corridor with decreasing scale and door leaf occlusion"
+    }
+  ],
+  "audio": "picture-only file contains no streams other than video. Original Monday Master audio and D001-D018 timing must remain untouched in full integration.",
+  "seam_fix": {
+    "range": [
+      474,
+      522
+    ],
+    "seconds": [
+      19.75,
+      21.75
+    ],
+    "visual": "cap completely occluded by shirt until 21.08; stationary post cap progressively exposed as green garment moves left, fully exposed from 21.50; pickup unchanged",
+    "verification": "frameMD5 comparison 2280 vs prior repair, exclusively 48 frames 474\u2013521 differ; all others decoded-pixel identical"
+  }
+}

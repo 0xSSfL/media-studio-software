@@ -1,0 +1,104 @@
+[
+  {
+    "start": 474,
+    "end": 2280,
+    "file": "S01-revised-tail-v2.mp4",
+    "sha256": "007686a68647a4fee3c14f2a5796174325f0eb89fe0d3a117a0f461ca77f589c"
+  },
+  {
+    "start": 2280,
+    "end": 4378,
+    "file": "../street-bus/day/2-0000.mp4",
+    "sha256": "9d3d601b1125f55924a0884f4702bbcc2d4624d76a398fe76e090bdefb13c9eb"
+  },
+  {
+    "start": 4378,
+    "end": 5106,
+    "file": "../street-bus/day/3-0000.mp4",
+    "sha256": "72cc1594537ff54b91f2987cae48ddf2312950e2593b1f1197c619a2a86d20b4"
+  },
+  {
+    "start": 5106,
+    "end": 5256,
+    "file": "../workplace/output/S04-PATCH-00000-00150.mp4",
+    "sha256": "2b08e33e6fe76032aadecf3cd2d17c031054020981e3326592eae3295d64aa77"
+  },
+  {
+    "start": 5648,
+    "end": 5956,
+    "file": "../workplace/output/S04-PATCH-00542-00850.mp4",
+    "sha256": "e92a50ad1831ce997695c225a676ab2bea405d97460bc38becd2c05d03bc1da5"
+  },
+  {
+    "start": 5956,
+    "end": 6256,
+    "file": "../workplace/output/S04-PATCH-00850-01150.mp4",
+    "sha256": "2215632679e43c8ec5f81f15606f00e292b7de88683a267c4696634df5915a22"
+  },
+  {
+    "start": 6256,
+    "end": 6530,
+    "file": "../workplace/output/S04-PATCH-01150-01424.mp4",
+    "sha256": "8231c0092886e9e534bf3e10ad82ddd6f04df3d6623cb89b9e555dfe1ff6620b"
+  },
+  {
+    "start": 6530,
+    "end": 6783,
+    "file": "../workplace/output/S04-PATCH-01424-01677.mp4",
+    "sha256": "e9d2646561cfb8aa1d0903fa1869e59e799332ef5695dec301de0388b7e2ea25"
+  },
+  {
+    "start": 6783,
+    "end": 6980,
+    "file": "../workplace/output/S04-PATCH-01677-01874.mp4",
+    "sha256": "8dbb7553992d1b6d199b0d14c49d3c103d87a9db0a19620649ac49f8f3bb7fca"
+  },
+  {
+    "start": 6980,
+    "end": 7111,
+    "file": "../workplace/output/S04-PATCH-01874-02005.mp4",
+    "sha256": "2b3d4a49aa9a7eaf5eb1b0ecfc73c482b147ea306d65a64ebab9a2ed130d2ffa"
+  },
+  {
+    "start": 8348,
+    "end": 8408,
+    "file": "../workplace/output/S06-PATCH-00000-00060.mp4",
+    "sha256": "b14109fb5d6309ccc3ea3e26473da76ba07c8af7b94a1457d696bba1fdac8653"
+  },
+  {
+    "start": 9159,
+    "end": 9306,
+    "file": "../workplace/output/S06-PATCH-00811-00958.mp4",
+    "sha256": "89feb333211243d699099d18c3c7e0939092e3d8d88c97592c61c65fbd445953"
+  },
+  {
+    "start": 10856,
+    "end": 12176,
+    "file": "../evening/output/S08-QA-picture.mp4",
+    "sha256": "16cedd744e2e903082657180055f650332ae5524c23ed2ab002b9099584f3a66"
+  },
+  {
+    "start": 12176,
+    "end": 14336,
+    "file": "../evening/output/S09-QA-picture.mp4",
+    "sha256": "b9b858d1e45eb6684ebd194d416c54efea8a67ef728c3c20063f2808760bde34"
+  },
+  {
+    "start": 14336,
+    "end": 16208,
+    "file": "S10-first-1872.mp4",
+    "sha256": "d9d0b1c88c07eef2e57d90416b05e1e538276853ea475a1405c3b0db3ded3be1"
+  },
+  {
+    "start": 17205,
+    "end": 17216,
+    "file": "S10-final-11.mp4",
+    "sha256": "9f0804c342c168bb001a9c54ea6a9ba8f83c5c5725b38b2a2f75c4de0bbfbcc2"
+  },
+  {
+    "start": 17216,
+    "end": 17744,
+    "file": "S11-first-528.mp4",
+    "sha256": "33db37be46047a3b9856c7bc28a6bb41631ffbabd6cda83f6f5de483b211a446"
+  }
+]

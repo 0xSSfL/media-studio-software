@@ -1,0 +1,14 @@
+# Houma EP01 — evening QA targeted picture delta
+Source base: archived evening source + action repair delta, then CORRECTED scene picture normalization. Original audio and cue map unchanged.
+- S07 untouched.
+- S08: clean two tiny non-cartoon baked extras in arch via bounded masked fill only; no environment redesign. Child riding uses open tracking gaze forward (happy original expression at stop); original supported/solo cycle preserved other than face.
+- S09: move Taher to pavement beyond front wheel while Amin supports actual rack; use original source art/rig, timed confessional posture, gaze, hand movement at D108/112/114/116/117–119; wide framing where both actors react, focused frame at revelation; final bicycle setup detail bridges a deliberate cut to lesson.
+- S10: distinct pedal-foot lift and settle on existing saddle with center correction, no change to crank formula or existing independent ride (78–119.54s from baseline picture). End 11 frames fade to dark for explicit time ellipsis into tea.
+- S11: first 9 frames wide fade-in to establish sitting tea moment; original pour begins at .4s; former tiny extra moved to actual paving at y536 and scaled to 200px; crosses at 65 px/s from offscreen and exits. Preserve tea/phone action and final laugh beyond scoped window.
+- No voices, music or sounds generated, no cost, no publication.
+## Rebuild
+Copy `scene_director.py`, `clean_school.py`, `render_qa.py`, `ranges.json`, `SCHOOL-CARTOON-CLEAN.png`, and `render_scene.py` into a fresh copy of the exact archived evening production source; link original dry WAVs and existing CORRECTED/pictures (paths currently in render_qa.py). `python render_qa.py 8`, then 9, 10, 11. Existing assets and originals are not modified.
+The rendered scene pictures are 720p24. Global master frame offsets S08=10856, S09=12176, S10=14336, S11=17216. The baseline S10 and S11 sections outside patch ranges are decoded from exact current corrected picture, then reencoded; not pixel-identical due to coding.
+These corrections retain illustration/pelvis/pedal approximations and are not a claim of perfect perspective/anatomy or audience approval. Independent actual playback review required.
+
+Final dense S10 contact gate: correction [340,430), [1195,1260) inside initial range [0,1872), using actual hip/leg reach to accommodate near-pedal arc; 1872 frame receipts merged. Near max 4.231px, p95 4.231px, far foot/rider grip/coach rack 0px. The first saddle-only render had max near 16.696px so it is superseded by S10-QA-final-picture.mp4. `pedal_delta.py` preserves historical intermediate picture and applies only those extra scoped patches. A full rebuild using current source renders the same correction directly, with codec-generation differences possible. Tea extra now scales 200px at y536 and passes behind the cast, actual decoded evidence in comparison.

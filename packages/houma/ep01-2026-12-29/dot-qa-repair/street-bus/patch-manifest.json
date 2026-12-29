@@ -1,0 +1,87 @@
+{
+  "baseline": "phone-day-fix/Houma-EP01-Monday-Master.mp4",
+  "frames": {
+    "scene02": [
+      2280,
+      4378
+    ],
+    "scene03": [
+      4378,
+      5106
+    ]
+  },
+  "picture_only": true,
+  "fps": 24,
+  "changes": [
+    {
+      "scope": "S02",
+      "local": [
+        319,
+        376
+      ],
+      "global": [
+        2599,
+        2656
+      ],
+      "type": "bus-only receding cutaway, no Amin pursuit"
+    },
+    {
+      "scope": "S02",
+      "local": [
+        0,
+        2098
+      ],
+      "type": "directional moving extras; stylized rear vendor, retain location"
+    },
+    {
+      "scope": "S03",
+      "local": [
+        0,
+        102
+      ],
+      "type": "whole Amin on clear curb; no broad occlusion; motivated cut when near entrance"
+    },
+    {
+      "scope": "S03",
+      "local": [
+        102,
+        656
+      ],
+      "type": "cartoon rear passengers, seated parcel holder, lap/hand contact and transfer"
+    },
+    {
+      "scope": "S03",
+      "local": [
+        656,
+        728
+      ],
+      "type": "actual approach on floor left of counter, finish x588/g620/h340; S04 team coordinated"
+    },
+    {
+      "scope": "S02",
+      "local": [
+        509,
+        592
+      ],
+      "global": [
+        2789,
+        2872
+      ],
+      "type": "door jamb/leaf true depth occlusion only on background blue-scarf walking layer; exact localized render splice"
+    }
+  ],
+  "audio": "preserve master audio exactly; no audio in replacement tracks",
+  "verification": "verification.json",
+  "editable": "source/ and render.py; original art/output links needed",
+  "interior_decoded_md5": "0784e887d0748781666b8bb7dd195cbb",
+  "sha256": {
+    "2": "9d3d601b1125f55924a0884f4702bbcc2d4624d76a398fe76e090bdefb13c9eb",
+    "3": "72cc1594537ff54b91f2987cae48ddf2312950e2593b1f1197c619a2a86d20b4"
+  },
+  "scene2_outside_patch_decoded_md5": "0d927a32b2d3105913205c71963a4bc3",
+  "door_evidence": [
+    "door-compare-546.jpg",
+    "door-compare-570.jpg",
+    "door-compare-588.jpg"
+  ]
+}
