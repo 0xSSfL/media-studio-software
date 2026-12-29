@@ -1,0 +1,2 @@
+set -eu
+ffmpeg -nostdin -v error -i "$1" -i "$2" -filter_complex "[0:v]trim=end_frame=$4,scale=768:432,setsar=1[b];[1:v]scale=768:432,setsar=1[a];[b][a]hstack=shortest=1,pad=1536:482:0:50:0x211f19,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='PREVIOUS':fontsize=20:fontcolor=white:x=20:y=12,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='REVISED':fontsize=20:fontcolor=0x80efcc:x=795:y=12[v]" -map "[v]" -map 1:a -c:a copy -r 24 -c:v libx264 -preset veryfast -threads 4 -crf 16 -pix_fmt yuv420p -movflags +faststart "$3"
