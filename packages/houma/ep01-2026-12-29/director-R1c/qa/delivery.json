@@ -1,0 +1,163 @@
+{
+ "out/S01-R1.mp4": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "start_time": "0.000000",
+    "duration": "95.000000",
+    "nb_frames": "2280"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "start_time": "0.000000",
+    "duration": "95.000000",
+    "nb_frames": "4455"
+   }
+  ],
+  "hash": "88eb6fa9c349c178fea2b5e48c905b3ec9d4bd1778d8934481c3c8ffa9945c2c",
+  "max_timing_error": 3.333333342681044e-07
+ },
+ "out/S02-R1.mp4": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "start_time": "0.000000",
+    "duration": "87.416667",
+    "nb_frames": "2098"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "start_time": "0.000000",
+    "duration": "87.416667",
+    "nb_frames": "4099"
+   }
+  ],
+  "hash": "d3c779231eb90d43cc4e03dbea9ec52ff837126af884f1da0ba525c47cb653d7",
+  "max_timing_error": 3.333333342681044e-07
+ },
+ "out/S03-R1b.mp4": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "start_time": "0.000000",
+    "duration": "30.333333",
+    "nb_frames": "728"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "start_time": "0.000000",
+    "duration": "30.333333",
+    "nb_frames": "1423"
+   }
+  ],
+  "hash": "11a8da5e444997fc6977bbec8204637986aa1a0fb275ac84b48b0073e9f0238b",
+  "max_timing_error": 3.333333342681044e-07
+ },
+ "out/S04-R1c.mp4": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "start_time": "0.000000",
+    "duration": "83.541667",
+    "nb_frames": "2005"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "start_time": "0.000000",
+    "duration": "83.541667",
+    "nb_frames": "3918"
+   }
+  ],
+  "hash": "c5cf3f3fa897f98606170cf4b90b0b3d51e47ff9616f3428138f90d32c1b8eec",
+  "max_timing_error": 3.333333342681044e-07
+ },
+ "out/S05-R1.mp4": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "start_time": "0.000000",
+    "duration": "46.625000",
+    "nb_frames": "1119"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "start_time": "0.000000",
+    "duration": "46.625000",
+    "nb_frames": "2187"
+   }
+  ],
+  "hash": "759a17d281d2b8de9c61dd3dc9303284beae2e4578c5deb9fabc96f8ba4b14e7",
+  "max_timing_error": 3.333333342681044e-07
+ },
+ "out/S06-R1.mp4": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "start_time": "0.000000",
+    "duration": "58.750000",
+    "nb_frames": "1410"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "start_time": "0.000000",
+    "duration": "58.750000",
+    "nb_frames": "2755"
+   }
+  ],
+  "hash": "13ac62bff8d027d0cad0cdeb795b0008d78e596ce8d867bb896ccc2990560592",
+  "max_timing_error": 3.333333342681044e-07
+ },
+ "out/Houma-EP01-S01-S06-R1c-HQ.mp4": {
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "start_time": "0.000000",
+    "duration": "401.666667",
+    "nb_frames": "9640"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "start_time": "0.000000",
+    "duration": "401.666667",
+    "nb_frames": "18830"
+   }
+  ],
+  "hash": "5bb77d3d5bbdf64b9ed73b9694c74bc7d27e8bb18356d90df7618bd5d7e129e2",
+  "max_timing_error": 3.333333342681044e-07
+ }
+}
