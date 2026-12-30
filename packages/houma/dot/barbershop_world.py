@@ -600,7 +600,7 @@ def bottle(x, y, z, s=1.0, col=None, label=True):
     cyl("bottle cap", (x, y, z + 0.225 * s), 0.021 * s, 0.035 * s, R.choice([BRASS, IRON, RED]))
     if label: cyl("bottle label", (x, y, z + 0.075 * s), 0.0475 * s, 0.07 * s, WHITE)
 def jar(x, y, z, s=1.0, col=None):
-    lathe("pomade jar", x, y, z, [(0.001, 0), (0.05 * s, 0), (0.055 * s, 0.03 * s), (0.055 * s, 0.085 * s)], 
+    lathe("pomade jar", x, y, z, [(0.001, 0), (0.05 * s, 0), (0.055 * s, 0.03 * s), (0.055 * s, 0.085 * s)],
           mat("jar glass", col or R.choice(BOTTLE_COLS), .22))
     cyl("jar lid", (x, y, z + 0.095 * s), 0.056 * s, 0.022 * s, R.choice([BRASS, WOODD, RED]))
 def spray(x, y, z, s=1.0):

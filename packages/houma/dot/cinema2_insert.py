@@ -128,7 +128,7 @@ def run(plate,out,orientation='H'):
             q+=C.P(f'M{ux} {uy:.1f}q51 -11 118 -14t78 -10','none',rr.choice(['#cf8d56','#5a3b30','#d8a472']),rr.uniform(.9,2.1),rr.uniform(.09,.32))
         svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="292" viewBox="0 1628 1080 292">'+C.title_art()+q+'</svg>'
         foreground=P2._convert(svg.encode(),1080,292).filter(ImageFilter.GaussianBlur(2.3))
-    render=out/f'cinema2_cuff-insert-{orientation}.mp4' 
+    render=out/f'cinema2_cuff-insert-{orientation}.mp4'
     proc=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-an','-threads','2','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p',str(render)],stdin=subprocess.PIPE)
     t0=time.perf_counter();proofs=[]
     for i in range(N):

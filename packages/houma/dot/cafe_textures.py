@@ -74,7 +74,7 @@ def tile():
             for rad,col in [(39,'#c7aa75'),(35,'#234e59'),(23,'#297877'),(16,'#cfac69'),(9,'#3e625c')]:
                 d.polygon(star(x,y,rad,rad*.67,8,math.pi/8),fill=col)
             d.line([(x-29,y-14),(x-20,y-17),(x-18,y-27)],fill=(248,234,190,145),width=2)
-            for i in range(18): 
+            for i in range(18):
                 sx=x+r.randrange(-63,64);sy=y+r.randrange(-63,64);d.line([(sx,sy),(sx+3,sy-1)],fill=(248,225,166,70))
     grain(im,24,2.2).save(OUT/'zellige.jpg',quality=96)
 def signs():
