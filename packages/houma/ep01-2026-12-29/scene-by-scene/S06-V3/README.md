@@ -1,0 +1,9 @@
+# Houma EP01 Scene 06 V3 — owner-corrected storage, exit order and paced ending
+
+Exact native picture 1410 frames 1280×720 at 24fps, 58.75s. Owner rejected the ending pace, the parcel set on floor, and Hamza appearing outside first. Preserve V2 exact first 811 decoded frames and packets (approved-style phone, label, lunch and call). No new voices, music, software or expense.
+
+Native reauthoring, not slow-motion: lift and jointly carry the same labelled carton right to the actual empty cabinet surface x1028–1160, bottom y282 on visible top plane, place at f942 and release f944. Clear motivated left aisle cut while Amin walks to original bag on chair, physically grasps at f1000 and wears at f1028 with standing ankles planted. Amin crosses actual doorway ahead of Hamza, while Hamza waits at stored order then follows. Exterior at f1116 shows Amin already pavement, Hamza still inside then steps down, closes actual door edge f1136–1176. D084 starts f1180, D085 f1254, both original cue audio shifted +186f (7.75s) without time stretch; original D075–D083 retained. Last reaction f1324–1336, calm upright walk f1336–1402 then settle to f1410. Actual exit foot contact cadence 9–10f, door step contacts approximately 9–12f, destination-oriented gaze and actual support.
+
+Replay in extracted folder:
+`mkdir -p output-render actual; python render_hd.py 811 1000; python render_hd.py 1000 1200; python render_hd.py 1200 1410; python assemble_verify.py`
+Exact V2 picture baseline included for prefix, all final source dependencies and original dry voice timing, independently extracted raw source replay and actual chronology evidence; exact native picture only, root prepares retimed original approved audio. Technical QA is not a substitute for independent viewing or owner approval. No new story, music, publication, S07 or whole assembly.

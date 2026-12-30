@@ -1,0 +1,337 @@
+{
+  "frames": 1410,
+  "fps": 24,
+  "duration_seconds": 58.75,
+  "voice_shift_frames": 186,
+  "D084": [
+    1180,
+    1245
+  ],
+  "D085": [
+    1254,
+    1324
+  ],
+  "contacts": [
+    {
+      "frame": 877,
+      "kind": "step",
+      "pan": 0.655,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 879,
+      "kind": "step",
+      "pan": 0.254,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 884,
+      "kind": "step",
+      "pan": 0.564,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 886,
+      "kind": "step",
+      "pan": 0.162,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 891,
+      "kind": "step",
+      "pan": 0.78,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 893,
+      "kind": "step",
+      "pan": 0.397,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 898,
+      "kind": "step",
+      "pan": 0.696,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 899,
+      "kind": "step",
+      "pan": 0.311,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 905,
+      "kind": "step",
+      "pan": 0.906,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 906,
+      "kind": "step",
+      "pan": 0.54,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 920,
+      "kind": "step",
+      "pan": 0.828,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "final trailing foot contact"
+    },
+    {
+      "frame": 920,
+      "kind": "step",
+      "pan": 0.46,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "final trailing foot contact"
+    },
+    {
+      "frame": 942,
+      "kind": "setdown",
+      "pan": 0.695,
+      "detail": "carton meets raised cabinet top y282"
+    },
+    {
+      "frame": 956,
+      "kind": "step",
+      "pan": 0.737,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 976,
+      "kind": "step",
+      "pan": -0.21,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 982,
+      "kind": "step",
+      "pan": -0.119,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 989,
+      "kind": "step",
+      "pan": -0.313,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1000,
+      "kind": "cloth",
+      "pan": -0.484,
+      "detail": "bag handle grasp"
+    },
+    {
+      "frame": 1000,
+      "kind": "step",
+      "pan": -0.219,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "final trailing foot contact"
+    },
+    {
+      "frame": 1028,
+      "kind": "cloth",
+      "pan": -0.373,
+      "detail": "bag strap settled on shoulder"
+    },
+    {
+      "frame": 1044,
+      "kind": "step",
+      "pan": -0.134,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1054,
+      "kind": "step",
+      "pan": -0.218,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1063,
+      "kind": "step",
+      "pan": -0.049,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1073,
+      "kind": "step",
+      "pan": -0.124,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1082,
+      "kind": "step",
+      "pan": 0.037,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1084,
+      "kind": "step",
+      "pan": 0.348,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1091,
+      "kind": "step",
+      "pan": -0.029,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1094,
+      "kind": "step",
+      "pan": 0.425,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1101,
+      "kind": "step",
+      "pan": 0.122,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1103,
+      "kind": "step",
+      "pan": 0.237,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1127,
+      "kind": "step",
+      "pan": 0.143,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1136,
+      "kind": "step",
+      "pan": 0.063,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "final trailing foot contact"
+    },
+    {
+      "frame": 1148,
+      "kind": "step",
+      "pan": 0.228,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1157,
+      "kind": "step",
+      "pan": 0.148,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1165,
+      "kind": "step",
+      "pan": 0.313,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1176,
+      "kind": "door",
+      "pan": 0.173,
+      "detail": "door closes on actual jamb"
+    },
+    {
+      "frame": 1176,
+      "kind": "step",
+      "pan": 0.233,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "final trailing foot contact"
+    },
+    {
+      "frame": 1358,
+      "kind": "step",
+      "pan": -0.321,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1369,
+      "kind": "step",
+      "pan": -0.231,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1381,
+      "kind": "step",
+      "pan": -0.413,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition"
+    },
+    {
+      "frame": 1402,
+      "kind": "step",
+      "pan": -0.323,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "final trailing foot contact"
+    }
+  ],
+  "status": "source-derived exact trajectory events; actual native TRACE confirmation follows"
+}
