@@ -1,0 +1,4183 @@
+{
+  "elapsed": 115.23275829700287,
+  "frames": 300,
+  "records": [
+    {
+      "f": 559,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 560,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 561,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 562,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 563,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 564,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 565,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 566,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 567,
+      "shot": "Amin responds",
+      "cue": "D079",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 568,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 569,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 570,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 571,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 572,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 573,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 574,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 575,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 576,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 577,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 578,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 579,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 580,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 581,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 582,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 583,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 584,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 585,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 586,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 587,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 588,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 589,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 590,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 591,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 592,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 593,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 594,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 595,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 596,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 597,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 598,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 599,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 600,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 601,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 602,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 603,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 604,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 605,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 606,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 607,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 608,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 609,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 610,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 611,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 612,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 613,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 614,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 615,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 616,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 617,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 618,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 619,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 620,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 621,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 622,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 623,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 624,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 625,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 626,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 627,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 628,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 629,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 630,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 631,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 632,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 633,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 634,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 635,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 636,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 637,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 638,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 639,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 640,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 641,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 642,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 643,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 644,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 645,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 646,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 647,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 648,
+      "shot": "Amin phone reply, mouth unobstructed",
+      "cue": "D080",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 649,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 650,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 651,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 652,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "amin-right",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 653,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 654,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 655,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 656,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 657,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 658,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 659,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 660,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 661,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 662,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 663,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 664,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 665,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 666,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 667,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 668,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 669,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 670,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 671,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 672,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 673,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 674,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 675,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 676,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 677,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 678,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 679,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 680,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 681,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 682,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 683,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 684,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 685,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 686,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 687,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 688,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 689,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 690,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 691,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 692,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 693,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 694,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 695,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 696,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 697,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 698,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 699,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 700,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 701,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 702,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 703,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 704,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 705,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 706,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 707,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 708,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 709,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 710,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 711,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 712,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 713,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 714,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 715,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 716,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 717,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 718,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 719,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 720,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 721,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 722,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 723,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 724,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 725,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 726,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 727,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 728,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 729,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 730,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 731,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 732,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 733,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 734,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 735,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 736,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 737,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 738,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 739,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 740,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 741,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 742,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 743,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 744,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 745,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 746,
+      "shot": "Hamza reacts",
+      "cue": "D081",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 747,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 748,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 749,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 750,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 751,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 752,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 753,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 754,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 755,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 756,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 757,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 758,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 759,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 760,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 761,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 762,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 763,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 764,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 765,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 766,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 767,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 768,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 769,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 770,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 771,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 772,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 773,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 774,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 775,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 776,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 777,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 778,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 779,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "table",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 780,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 781,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 782,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 783,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 784,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 785,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 786,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 787,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 788,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 789,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 790,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 791,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 792,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 793,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 794,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 795,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 796,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 797,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 798,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 799,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 800,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 801,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 802,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 803,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 804,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 805,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 806,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 807,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 808,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 809,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 810,
+      "shot": "Amin responds",
+      "cue": "D082",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 811,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-right",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 812,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 813,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 814,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 815,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 816,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 817,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 818,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 819,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 820,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 821,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 822,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 823,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 824,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 825,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 826,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 827,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 828,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 829,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 830,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 831,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 832,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 833,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 834,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 835,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 836,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 837,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 838,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 839,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 840,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 841,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "amin-left",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {
+        "amin_left": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 842,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 843,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 363.8890625,
+      "support": "table",
+      "contacts": {},
+      "gait": []
+    },
+    {
+      "f": 844,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 363.8890625,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 845,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 363.37666580578514,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 846,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 361.9717071280992,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 847,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 359.8725335743802,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 848,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 357.27749225206617,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 849,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 354.38493026859504,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 850,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 351.393194731405,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 851,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 348.5006327479339,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 852,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 345.90559142561983,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 853,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 343.80641787190086,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 854,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 342.4014591942149,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": []
+    },
+    {
+      "f": 855,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 341.8890625,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": [
+        {
+          "actor": "hamza",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              648.078640776699,
+              500.0504854368932
+            ],
+            "right": [
+              711.2995145631068,
+              500.0504854368932
+            ]
+          },
+          "actual": {
+            "right": [
+              711.3023112638558,
+              499.9490051525704
+            ],
+            "left": [
+              648.0755880190846,
+              499.95317878793514
+            ]
+          },
+          "target_error": 0.10151881422335922,
+          "screen_crossed": false
+        },
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": false,
+          "targets": {
+            "left": [
+              916.2281553398059,
+              481.09708737864077
+            ],
+            "right": [
+              979.1529126213592,
+              481.09708737864077
+            ]
+          },
+          "actual": {
+            "right": [
+              979.1556962228073,
+              480.99608241180897
+            ],
+            "left": [
+              916.225116880822,
+              481.00023649853034
+            ]
+          },
+          "target_error": 0.1010433162644302,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 856,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 341.95366635000005,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": [
+        {
+          "actor": "hamza",
+          "support": "right",
+          "active": true,
+          "targets": {
+            "left": [
+              648.067553549506,
+              500.0455323470714
+            ],
+            "right": [
+              711.2995145631068,
+              500.0504854368932
+            ]
+          },
+          "actual": {
+            "right": [
+              711.2995145631068,
+              500.0504854368932
+            ],
+            "left": [
+              648.067553549506,
+              500.0455323470714
+            ]
+          },
+          "target_error": 0.0,
+          "screen_crossed": false
+        },
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": true,
+          "targets": {
+            "left": [
+              916.2071674527546,
+              481.0878625287279
+            ],
+            "right": [
+              979.1529126213592,
+              481.09708737864077
+            ]
+          },
+          "actual": {
+            "right": [
+              979.1529126213592,
+              481.09708737864077
+            ],
+            "left": [
+              916.2071674527546,
+              481.0878625287279
+            ]
+          },
+          "target_error": 0.0,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 857,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 342.1439858,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 5.684341886080802e-14,
+        "hamza_right": 0.0
+      },
+      "gait": [
+        {
+          "actor": "hamza",
+          "support": "right",
+          "active": true,
+          "targets": {
+            "left": [
+              647.9084272677928,
+              499.96802780575575
+            ],
+            "right": [
+              711.2995145631068,
+              500.0504854368932
+            ]
+          },
+          "actual": {
+            "right": [
+              711.2995145631068,
+              500.0504854368932
+            ],
+            "left": [
+              647.9084272677928,
+              499.96802780575575
+            ]
+          },
+          "target_error": 0.0,
+          "screen_crossed": false
+        },
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": true,
+          "targets": {
+            "left": [
+              915.9074814953817,
+              480.95002214378076
+            ],
+            "right": [
+              979.1529126213592,
+              481.09708737864077
+            ]
+          },
+          "actual": {
+            "right": [
+              979.1529126213592,
+              481.09708737864077
+            ],
+            "left": [
+              915.9074814953817,
+              480.95002214378076
+            ]
+          },
+          "target_error": 0.0,
+          "screen_crossed": false
+        }
+      ]
+    },
+    {
+      "f": 858,
+      "shot": "last order wide and cooperative lift",
+      "cue": "D083",
+      "bag": "chair",
+      "phone": "pocket",
+      "label": "box",
+      "box_bottom": 342.4547827,
+      "support": "hands",
+      "contacts": {
+        "amin_left": 0.0,
+        "hamza_right": 0.0
+      },
+      "gait": [
+        {
+          "actor": "hamza",
+          "support": "right",
+          "active": true,
+          "targets": {
+            "left": [
+              647.2598441823242,
+              499.6484343936793
+            ],
+            "right": [
+              711.2995145631068,
+              500.0504854368932
+            ]
+          },
+          "actual": {
+            "right": [
+              711.2995145631068,
+              500.0504854368932
+            ],
+            "left": [
+              647.2598441823242,
+              499.6484343936793
+            ]
+          },
+          "target_error": 0.0,
+          "screen_crossed": false
+        },
+        {
+          "actor": "amin",
+          "support": "right",
+          "active": true,
+          "targets": {
+            "left": [
+              914.6981175229809,
+              480.390846650067
+            ],
+            "right": [
+              979.1529126213592,
+              481.09708737864077
+            ]
+          },
+          "actual": {
+            "right": [
+              979.1529126213592,
+              481.09708737864077
+            ],
+            "left": [
+              914.6981175229809,
+              480.390846650067
+            ]
+          },
+          "target_error": 0.0,
+          "screen_crossed": false
+        }
+      ]
+    }
+  ]
+}
