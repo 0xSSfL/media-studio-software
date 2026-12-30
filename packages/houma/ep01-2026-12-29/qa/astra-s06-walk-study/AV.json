@@ -1,0 +1,17 @@
+{
+  "output_frames": 120,
+  "rate": 24,
+  "study_start_source_frame": 1290,
+  "rendered_range": [
+    1324,
+    1410
+  ],
+  "changed_range": [
+    1325,
+    1410
+  ],
+  "zero_lag_pcm_r": 0.9999498672090859,
+  "samples_per_channel": 240000,
+  "source_sha256": "216bb2363d546945cadad65bba68890e713b16f296591642a864cf634bd3b44b",
+  "source_zip_sha256": "deeb4f5cae4871ddd5e667a8d404fdb256cf5c4d5f84b58c7710cce951692eb0"
+}

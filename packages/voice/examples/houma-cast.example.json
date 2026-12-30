@@ -1,0 +1,124 @@
+{
+ "catalogue_id": "houma-cast-example",
+ "characters": [
+  {
+   "character_id": "houma-amin",
+   "display_name": "Amin",
+   "language": "ar-MA",
+   "role_notes": "Young, expressive; lying speed.",
+   "voices": [
+    {
+     "model": "eleven_v4",
+     "provider": "elevenlabs",
+     "rights": {
+      "basis": "Plan/commercial rights to verify before publish.",
+      "commercial_use": null
+     },
+     "status": "candidate",
+     "voice_label": "A1 candidate pool (Houssam / Oussama), selection pending owner ear",
+     "voice_ref": "<ELEVENLABS_VOICE_REF>"
+    },
+    {
+     "model": "fish-audio/s3-pro:free",
+     "provider": "fish-audio",
+     "rights": {
+      "basis": "Free route is non-commercial evaluation; community voice provenance unverified.",
+      "commercial_use": false
+     },
+     "status": "candidate",
+     "voice_label": "Fish library candidate, Moroccan Arabic claim",
+     "voice_ref": "<FISH_REFERENCE_ID>"
+    }
+   ]
+  },
+  {
+   "character_id": "houma-souad",
+   "display_name": "Souad",
+   "language": "ar-MA",
+   "role_notes": "Distinctive Moroccan female, deadpan warm authority.",
+   "voices": [
+    {
+     "model": "eleven_v4",
+     "provider": "elevenlabs",
+     "rights": {
+      "basis": "Plan/commercial rights to verify before publish.",
+      "commercial_use": null
+     },
+     "status": "candidate",
+     "voice_label": "A1 candidate pool (Ghalia / Zineb), selection pending owner ear",
+     "voice_ref": "<ELEVENLABS_VOICE_REF>"
+    },
+    {
+     "model": "fish-audio/s3-pro:free",
+     "provider": "fish-audio",
+     "rights": {
+      "basis": "Free route is non-commercial evaluation; community voice provenance unverified.",
+      "commercial_use": false
+     },
+     "status": "candidate",
+     "voice_label": "Fish library candidate, Darija claim",
+     "voice_ref": "<FISH_REFERENCE_ID>"
+    }
+   ]
+  },
+  {
+   "character_id": "houma-hassan",
+   "display_name": "Hassan",
+   "language": "ar-MA",
+   "role_notes": "Vendor, warm.",
+   "voices": [
+    {
+     "model": "eleven_v4",
+     "provider": "elevenlabs",
+     "rights": {
+      "basis": "Plan/commercial rights to verify before publish.",
+      "commercial_use": null
+     },
+     "status": "candidate",
+     "voice_label": "A1 candidate pool (Jawad / Mohamed), selection pending owner ear",
+     "voice_ref": "<ELEVENLABS_VOICE_REF>"
+    }
+   ]
+  },
+  {
+   "character_id": "houma-taher",
+   "display_name": "Taher",
+   "language": "ar-MA",
+   "role_notes": "Dry, precise.",
+   "voices": [
+    {
+     "model": "eleven_v4",
+     "provider": "elevenlabs",
+     "rights": {
+      "basis": "Plan/commercial rights to verify before publish.",
+      "commercial_use": null
+     },
+     "status": "candidate",
+     "voice_label": "A1 candidate pool (Saad / Riffi), selection pending owner ear",
+     "voice_ref": "<ELEVENLABS_VOICE_REF>"
+    }
+   ]
+  },
+  {
+   "character_id": "doc-narrator",
+   "display_name": "Moroccan Curiosity narrator (Badr)",
+   "language": "ar-MA",
+   "role_notes": "APPROVED-LOCKED documentary voice; DOC-001 never regenerate. Real ref private catalogue.",
+   "voices": [
+    {
+     "model": "eleven_v4",
+     "provider": "elevenlabs",
+     "rights": {
+      "basis": "Plan-at-generation rights to verify before publish.",
+      "commercial_use": null
+     },
+     "status": "candidate",
+     "voice_label": "Badr locked (placeholder ref cannot be locked in example)",
+     "voice_ref": "<ELEVENLABS_VOICE_REF>"
+    }
+   ]
+  }
+ ],
+ "notes": "EXAMPLE with placeholder voice_ref values only. Both providers are maintained; neither is the single provider. Real refs, audition outcomes and the owner's selection live in a private uncommitted catalogue. Candidate labels below record the 2026-12-25 audition pools without committing real voice IDs. Character IDs match Obsidian Character Voice Bible (audio/Character Voice Bible.md); retrieve bible before dialogue; never random-change recurring voice or share one voice across mains. Yusuf/Helio bible-only pending rights (provider not in executable catalogue).",
+ "schema_version": "character-voice-catalogue/1"
+}

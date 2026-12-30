@@ -1,6 +1,12 @@
 # Capability inventory — media-studio-software
 
-Honest status as of 2026-12-24 (sync audit Lane B update: language_bridge integrated, full suite 173 tests), from actual code in this repo.
+## Current consolidation (30 December 2026)
+
+The dated inventory below is a historical baseline, not the current full feature count. The active code retains Houma movement/voice tooling and Director R1c, contact-first body/arm/view/scale helpers, Clip Studio scripts, clipping quality and candidate-boundary fixes, streaming AV QA plus regional temporal/audio diagnostics, dual-ASR development router, and the separate [frozen archive](ARCHIVE.md) for exact scene history and historical optimization proofs. See [Studio workflow](STUDIO-PRODUCTION.md) and [current Houma](../packages/houma/ep01-2026-12-29/README.md). These do not turn historical/experimental capabilities into production-certified or deployed features.
+
+## Historical inventory (25 December 2026)
+
+Honest status as of 2026-12-25 (Dot/Houma continuation: production modules imported into packages/houma/dot/ + native H/V substitute-plate proof render; baseline at dacbc6a was 191 tests), from actual code in this repo. Handoff-only capabilities are labelled as such and never counted as in-repo proof.
 Classes: **implemented+tested** (code + passing tests + real invocation),
 **implemented-unverified** (code exists, not proven operationally),
 **partial**, **external dependency** (capability lives outside this repo),
@@ -21,11 +27,11 @@ before any commercial distribution.
 
 | Class | Count |
 |---|---|
-| implemented+tested | 13 |
-| implemented-unverified | 5 |
-| partial | 5 |
-| external dependency | 9 |
-| missing | 7 |
+| implemented+tested | 19 |
+| implemented-unverified | 7 |
+| partial | 7 |
+| external dependency | 10 |
+| missing | 8 |
 
 ## media_intelligence
 
@@ -52,6 +58,7 @@ before any commercial distribution.
 |---|---|---|---|
 | `clipmint_components.py` candidate/edit primitives (silences, local clips, edit cuts, caption groups, score caps, remap) | implemented+tested | 58 tests; clean-room components, not a pipeline | proprietary; Clipmint MIT attribution in PROVENANCE |
 | `hybrid.py` moment candidate selection over supplied signals/segments (arms comparison) | implemented+tested | 8 tests; clean-env JSON invocation; transcript arm honestly skipped without segments | proprietary; ffmpeg signal extraction external |
+| `quality_gate.py` + `package_clip.py` ffprobe-verified packaging gate (FAIL = nothing packaged) | implemented+tested | dacbc6a; fixture-render tests; cadence/CRF not ffprobe-measurable, no CI enforcement | proprietary; ffprobe external |
 | Moment-selection rubric + editing playbook prompts | partial | prompts exist; editorial judgement remains agent/owner, no autonomous quality proof | proprietary |
 | Autonomous livestream understanding (chat velocity, OCR, reactions) | missing | no chat/OCR/reaction runners | — |
 | Source↔clip alignment | missing | known SMI gap; no alignment code | — |
@@ -81,6 +88,21 @@ before any commercial distribution.
 | Example profiles (Youssef real, SAMPLE clipping) | implemented+tested | validated in tests; sample is not a brand commitment | proprietary |
 | Channel recommendation / portfolio planning | missing | agent + GIE evidence responsibility; deliberately not software here | — |
 
+## houma
+
+| Capability | Class | Evidence / limits | Licence |
+|---|---|---|---|
+| Scene-config / specialist-contract / receipt validators + JSON CLI (`scene_config.py`, `cli.py`) | implemented+tested | Dot contracts generalised 2026-12-25; native H/V, clock, solved-contact, silent-voice rules; shape only, no artistic judgement | proprietary |
+| Original-animation packaging gate (`packaging_gate.py`, CLI `gate`/`package`) | implemented+tested | ffprobe native raster/fps/frames/audio-slot; FAIL packages nothing; ffmpeg fixture tests; silence/quality/rights not measured | proprietary; ffprobe external |
+| EP2/EP3 layered raster renderer + 217-part rig (`production/`) | implemented-unverified | milestones, not publishable; media in D18, no renderer behaviour tests in git; vertical-only, hardcoded staging | proprietary; Pillow/numpy external |
+| Dot procedural Blender environments + native H/V plates/anchors | implemented-unverified | builders imported (dot/cafe_build.py, exterior_world.py) + cafe_textures regenerated 8/8; compile-tested only — no Blender on VM, 9 plates missing from handoff, exact Phase-2 look unverified; Cycles CPU, no Eevee headless | proprietary code; Blender GPL external |
+| Dot IK performance + material/face layer + SVG props/contacts + cinema compositor + weather | implemented+tested | imported dot/ modules; native H+V 4s/96f proof on registered cast w/ labelled substitute Phase-1 plate (audit+gate+compare_native pass); Phase-2 plate look NOT validated; 2D cast, mouth is not lip-sync | proprietary; Pillow/NumPy/SciPy, librsvg/Cairo external |
+| Illustrated insert + thumbnail (Dot) | partial | imported + executed: insert 72/72f decode-pass, cover/320px/mobile on substitute plate (cli.py insert/thumbnail); pose-specific art, not a general thumbnail system; branding still proposed | proprietary |
+| Shard render/join/verify + job manifest/resume (Dot) | implemented+tested | parallel shard proof (4 shards), deterministic job_id + hash-verified receipts (rerun 0 rendered/4 skipped), stream-copy join, native H/V verify; cli.py proof/join/verify-native | proprietary; ffmpeg external |
+| Audio stem timing, hash-keyed (Dot) | implemented+tested | ffprobe duration + volumedetect peak per stem, sha256 key (same-name new take invalidates), silent stem never publishable; cli.py audio-timing | proprietary; ffmpeg/ffprobe external |
+| Houma voice (ElevenLabs) | external dependency | selected provider; Dot masters silent placeholders, no approved takes yet | external service terms |
+| Publishable Houma episode path | missing | 9 Blender plates/voice/rights/owner eye+ear/independent QA pending; proof is silent substitute-plate only | — |
+
 ## Cross-cutting external dependencies
 
 | Capability | Class | Notes | Licence |
@@ -91,3 +113,5 @@ before any commercial distribution.
 | Pillow (+libraqm for RTL) | external dependency | pinned 10.2.0 | HPND |
 | Scheduling/orchestration/delivery | external dependency | Muse cron today; Rally/terminal/cron can invoke CLIs; no harness in repo | operator-side |
 | Credential storage | external dependency | env vars / secure providers; never in repo | provider terms |
+
+- Houma director contract + shot_contract (75fed12): docs/DIRECTOR-CONTRACT.md in packages/houma, tests test_shot_contract.

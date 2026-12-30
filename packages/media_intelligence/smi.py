@@ -45,35 +45,61 @@ def envelope(capability, inputs, parameters, confidence, limitations, data):
         "interpretation": None,  # LLM/agent layer fills this, never this tool
     }
 
-def run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True)
+def run(cmd, timeout=1800):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True,
+                              timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(
+            cmd, 124, stdout="", stderr=f"timeout after {timeout}s: {cmd[0]}")
+    except OSError as exc:
+        return subprocess.CompletedProcess(
+            cmd, 127, stdout="", stderr=f"cannot run {cmd[0]}: {exc}")
+
+def _checked(cmd, what):
+    """Fail visible: a failed ffmpeg/ffprobe pass must not read as
+    'no cuts / no loudness / no silence' in the evidence envelope."""
+    r = run(cmd)
+    if r.returncode != 0:
+        raise SystemExit(json.dumps(
+            {"error": f"{what} failed exit {r.returncode}: "
+                      f"{r.stderr.strip()[-300:]}"}))
+    return r
 
 def cmd_video(args):
     for b in (FFMPEG, FFPROBE):
         if shutil.which(b) is None:
             raise SystemExit(json.dumps({"error": f"required binary not found: {b} (set SMI_FFMPEG/SMI_FFPROBE)"}))
     src = Path(args.file)
-    probe = json.loads(run([FFPROBE, "-v", "quiet", "-print_format", "json",
-                            "-show_format", "-show_streams", str(src)]).stdout)
+    probe = json.loads(_checked([FFPROBE, "-v", "quiet", "-print_format", "json",
+                            "-show_format", "-show_streams", str(src)],
+                            "ffprobe").stdout)
     dur = float(probe["format"]["duration"])
     vs = next((s for s in probe["streams"] if s["codec_type"] == "video"), {})
+    has_audio = any(s["codec_type"] == "audio" for s in probe["streams"])
     # scene cuts (method: chno analyze.py scene_times, threshold parameterised)
-    r = run([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vf",
+    r = _checked([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vf",
              f"scale=320:180,select='gt(scene,{args.scene_threshold})',showinfo",
-             "-f", "null", "-"])
+             "-f", "null", "-"], "scene detection")
     cuts = [float(x) for x in re.findall(r"pts_time:([0-9.]+)", r.stderr)]
     shots = [b - a for a, b in zip([0.0] + cuts, cuts + [dur])]
-    # loudness (method: analyze.py loud())
-    r = run([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vn",
-             "-af", "loudnorm=print_format=json", "-f", "null", "-"])
-    m = re.search(r"\{\s*\"input_i\".*?\}", r.stderr, re.S)
-    loud = json.loads(m.group(0)) if m else {}
-    # silence + freeze fractions (method: analyze.py silence()/freeze())
-    r = run([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vn",
-             "-af", "silencedetect=noise=-35dB:d=0.7", "-f", "null", "-"])
-    sil = [float(x) for x in re.findall(r"silence_duration: ([0-9.]+)", r.stderr)]
-    r = run([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vf",
-             "scale=320:180,freezedetect=n=-60dB:d=2", "-f", "null", "-"])
+    # loudness (method: analyze.py loud()); no audio stream is a labelled
+    # measurement gap (loudness/silence None), not a failed envelope.
+    loud, sil = {}, []
+    if has_audio:
+        r = _checked([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vn",
+                 "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                 "loudness")
+        m = re.search(r"\{\s*\"input_i\".*?\}", r.stderr, re.S)
+        loud = json.loads(m.group(0)) if m else {}
+        # silence fraction (method: analyze.py silence())
+        r = _checked([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vn",
+                 "-af", "silencedetect=noise=-35dB:d=0.7", "-f", "null", "-"],
+                 "silence detection")
+        sil = [float(x) for x in re.findall(r"silence_duration: ([0-9.]+)", r.stderr)]
+    r = _checked([FFMPEG, "-hide_banner", "-nostdin", "-i", str(src), "-vf",
+             "scale=320:180,freezedetect=n=-60dB:d=2", "-f", "null", "-"],
+             "freeze detection")
     frz = [float(x) for x in re.findall(r"freeze_duration: ([0-9.]+)", r.stderr)]
     data = {
         "duration_s": round(dur, 3), "width": vs.get("width"), "height": vs.get("height"),
@@ -82,11 +108,15 @@ def cmd_video(args):
         "median_shot_s": round(statistics.median(shots), 2) if shots else None,
         "loudness_lufs": float(loud["input_i"]) if "input_i" in loud else None,
         "true_peak_dbtp": float(loud["input_tp"]) if "input_tp" in loud else None,
-        "silence_s": round(sum(sil), 2), "freeze_s": round(sum(frz), 2),
+        "has_audio": has_audio,
+        "silence_s": round(sum(sil), 2) if has_audio else None,
+        "freeze_s": round(sum(frz), 2),
         "freeze_fraction": round(sum(frz) / dur, 4) if dur else None,
     }
     return envelope("video-forensics", [src],
                     {"scene_threshold": args.scene_threshold}, "measured",
+                    (["no audio stream: loudness/silence not measured"]
+                     if not has_audio else []) +
                     ["scene score is a pixel-change proxy, not semantic shot detection",
                      "character/environment consistency is NOT measured here (LLM/vision layer)",
                      "freezedetect under-reports a freeze running to EOF (verified in test)"],

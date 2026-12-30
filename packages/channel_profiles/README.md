@@ -19,8 +19,8 @@ GPI and Clipping are operational workers, not channels.
   selection, publishing + performance feedback, production economics.
 - Works for original storytelling and clipping channels alike.
 - No credentials, private assets, voice IDs or operational state in a
-  profile — references only. Outcomes live in GIE; knowledge in Obsidian;
-  private assets in Dropbox.
+  profile — references only. Outcomes live in GIE; knowledge in Obsidian
+  on Google Drive. See the [shared asset references](https://drive.google.com/file/d/1m8B4pVCIVqWFOaNQxXVY0c9zY_Lt7B4J/view) for private assets and limits. No new Dropbox activity. Each channel may choose a different production workflow and artistic style.
 - Channels are recommended from market evidence; this contract does not
   predetermine the portfolio. No dashboard/database/platform is implied.
 - Commercial optionality: profiles are the customer-configuration

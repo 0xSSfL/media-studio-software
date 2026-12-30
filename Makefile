@@ -1,7 +1,7 @@
 PY ?= python3
-PACKAGES := media_intelligence clipping creative_studio channel_profiles houma
+PACKAGES := media_intelligence clipping creative_studio channel_profiles houma voice
 
-.PHONY: test scan-secrets
+.PHONY: test test-capabilities scan-secrets
 test:
 	@for p in $(PACKAGES); do \
 		echo "== packages/$$p"; \
@@ -10,3 +10,13 @@ test:
 
 scan-secrets:
 	$(PY) tools/scan_secrets.py
+
+# Active offline capability checks only; historical tests are in the frozen archive.
+# No Blender render, live stream,
+# network model download, or voice provider invocation.
+CAPABILITY_TEST_DIRS := capabilities/clipper-best-moments-benchmark
+test-capabilities:
+	@for d in $(CAPABILITY_TEST_DIRS); do \
+		echo "== $$d"; \
+		(cd $$d && $(PY) -m unittest discover -s . -p 'test*.py') || exit 1; \
+	done

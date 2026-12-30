@@ -197,6 +197,69 @@
           "evidence": "Owner topic choice + proof + QA + owner gate required."
         }
       }
+    },
+    {
+      "id": "houma",
+      "name": "Houma (الحومة) GPI storytelling",
+      "status": "consolidation",
+      "identity": "Owner-selected original Light Tea / Free Delivery round-head cartoon family. Keep this art and project choreography within Houma; other productions choose their own style, cast and renderer.",
+      "formats": [
+        {
+          "id": "horizontal-native",
+          "spec": "Current R1c private review 1280×720, 24fps; clock and raster declared in production config. Historical Phase2 1920×1080 benchmark remains separate."
+        },
+        {
+          "id": "vertical-native",
+          "spec": "Historical 1080×1920 native plate+anchors, separately blocked, never a crop; not a current episode variant."
+        }
+      ],
+      "capabilities": [
+        "houma-layered-production",
+        "audio-darija-music",
+        "independent-qa",
+        "rendering-compositing-editing"
+      ],
+      "voice": "Reuse exact existing owner-approved Fish Audio stems for the current Houma private production; provider/commercial rights remain unverified. No new voice generation or publication implied.",
+      "gates": [
+        "scene-config valid",
+        "packaging gate PASS",
+        "independent QA",
+        "owner eye/ear",
+        "rights + publish approval"
+      ],
+      "evidence": "Current owner-selected Director R1c S01–S06 foundation (9,640 frames, 6:41.67), not full EP01. Historical Dec25 Phase1/Phase2 silent master proof remains separate. Follow canonical production index for exact scene approvals.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "Houma layered renderer and current replay; shared candidate contact/voice tools",
+          "evidence": "Dot code imported; authorized project-specific source/art/audio restoration required."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "Owner-selected private R1c S01–S06",
+          "evidence": "Exact selected master receipts and independent sampled review, not complete episode approval."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "Existing original cast, art, props and approved performances",
+          "evidence": "Canonical exact project-specific Drive references; no blanket reusable/portable claim."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "Current 720p24 R1c private review; historical 1080 native H/V",
+          "evidence": "R1c exact frame and AV verification; historical native shard measurements separate."
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "Publish rights",
+          "evidence": "Approved private Fish Audio performance does not establish provider/commercial licensing or publication rights."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "Complete episode and public release",
+          "evidence": "Review remaining scenes through current production index; independent creative QA, confirmed rights and explicit owner publication approval."
+        }
+      }
     }
   ],
   "dimensional_status_version": "1.1",

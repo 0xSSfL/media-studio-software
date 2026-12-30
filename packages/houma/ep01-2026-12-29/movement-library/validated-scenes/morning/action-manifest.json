@@ -1,0 +1,19 @@
+{
+ "status":"scene01-v2 private corrected source module handoff",
+ "scope":"Extractable action recipes tested in actual Houma Scene 01; no universal engine claim.",
+ "fps_drawings":12,
+ "fps_delivery":24,
+ "duration_s":95,
+ "source_original_approved_scene":"../scene01/Houma-EP01-Scene01-Editable.zip",
+ "reference_ilyas":{"film":"https://drive.google.com/file/d/1DcdRYF9BKkiBPliNospRjYtVluzn4MOe/view","editable":"https://drive.google.com/file/d/1WQdx97gK2tQFIbTUsZtWDSdiDgXHUilD/view","source":"episode.py:144-157","actual_sample":"ilyas-walk-sample.jpg"},
+ "actions":[
+  {"name":"wake and alarm contact","source":"scene01-v2.py bedroom, arm_draw, table_phone, state; wardrobe.py capless","range_seconds":[0,4.5],"delivery_frame_witness":[0,76,78],"notes":"nightwear gray, cap absent; actual wrist in phone screen at alarm stop; no cap or outdoor shoes"},
+  {"name":"stretch, sit and pick up phone","source":"scene01-v2.py bedroom, torso_stamp, arm_draw, phone_art","range_seconds":[4.5,19],"delivery_frame_witness":[122,187,302,358,398],"notes":"independent torso/head/arms, readable 08:15 insert; approved exact cues D001-D003"},
+  {"name":"shirt dressing","source":"scene01-v2.py dressing, state, shirt_stamp, wardrobe_part","range_seconds":[20.8,24.7],"delivery_frame_witness":[514,547,571,595],"notes":"original day torso art carried and pulled over gray nightwear; no new cast"},
+  {"name":"shoe dressing and key retrieval","source":"scene01-v2.py dressing, wardrobe_part, shoe_stamp, shoe_raw","range_seconds":[30.6,34.1],"delivery_frame_witness":[739,749,761,775,787,800],"notes":"distinct sock and shoe states, two individually timed lifts into world shoes, key prop carried from same floor"},
+  {"name":"walk planted supports and carry bag","source":"gait.py track, coord, progress, anchor; scene01-v2.py walking, dressing, kitchen_scene","range_seconds":[35.3,39.8],"delivery_frame_witness":[850,864,878,893,910,929],"notes":"Ilyas actual stance method recovered: fixed world points, individual swing, endpoint slowdown, coordinated pelvic load/free-arm phase; limited flat illustrated turn"},
+  {"name":"seated breakfast and tea contact","source":"scene01-v2.py kitchen_scene, item, composite_actor, restamp","range_seconds":[39.8,81.7],"delivery_frame_witness":[1062,1139,1478,1536,1579,1843],"notes":"original dialogue and exact table/prop staging, no cap"},
+  {"name":"cap pickup and put-on","source":"wardrobe.py cap_art, capless; scene01-v2.py kitchen_scene, state, cap_stamp","range_seconds":[81.7,84],"delivery_frame_witness":[1963,1978,1992,2008],"notes":"original red cap from table carried by hand, separate exact registered cap layer moves onto bowed head before full original capped face returns; close insert deliberately crops short arm"},
+  {"name":"farewell and projected door exit","source":"scene01-v2.py kitchen_scene, DOOR, gait.py track","range_seconds":[84,95],"delivery_frame_witness":[2020,2150,2232,2260],"notes":"real door leaf occlusion; projected x/y/scale relative to hallway; no rapid on-screen 735px crossing"}
+ ]
+}

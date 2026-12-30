@@ -1,69 +1,47 @@
-# media-studio-software (private)
+# N Income Studio — Media Studio Software
 
-Independently owned software for shared media intelligence, clipping and
-creative-studio production. Any authorised agent (Muse, Rally, future agents)
-or a human in a plain terminal can operate these tools: standard CLI,
-structured JSON in/out, documented interfaces, no platform dependency in
-core code.
+Private, owner-controlled toolkit for producing and reviewing original cartoons, editorial clips and media intelligence. It is a **production studio**, not a single animation engine: portable Python tools, explicit contracts, reusable actions and reproducible scene packages. Agent providers are replaceable.
 
-## Packages
+## Start here
 
-- `packages/media_intelligence/` — deterministic media analysis: catalogue
-  statistics, video forensics (cuts/silence/freeze/loudness), comment
-  coverage, scene extraction, ASR + RTL captions, shared QA. Evidence
-  envelope `smi/1`: measurements with provenance/confidence/limitations;
-  interpretation is a separate LLM layer, never baked into measurements.
-- `packages/clipping/` — moment-selection and clip-QA primitives, hybrid
-  long-form prefilter, editorial prompts. Source audio/voices/reactions are
-  preserved; no generated dialogue or synthetic substitution.
-- `packages/channel_profiles/` — versioned channel-profile contract
-  (`channel-profile/1`) + validator; channel/customer configuration
-  separated from shared engine logic.
-- `packages/creative_studio/` — studio kernel (capability registries,
-  contracts, drift verification), documentary-graphics production template,
-  reusable production prompts and character specifications.
-- `packages/houma/` — Houma (الحومة) own-code production: layered-raster
-  renderer v2, 217-part character-asset pipeline, clean-plate environments,
-  EP2/EP3 episode builders (development milestones, not publishable),
-  branding config (proposed) and genuine-2.5D/parallax experiments.
-  Media lives in Dropbox D18 bundles, never git; see package README.
+- [Documentation index](docs/README.md)
+- [Studio workflow and quality gates](docs/STUDIO-PRODUCTION.md) · [Historical source and optimization archive](docs/ARCHIVE.md)
+- [Houma EP01 — current production](packages/houma/ep01-2026-12-29/README.md): **The Invitation, Director R1c** is the owner-selected S01–S06 foundation. S07–S08 are separate review work, not approved or published.
+- [Private Drive production index](https://drive.google.com/file/d/1QvsEWOfPIwD8Gt0U7sB-OCIDDntrl_gf/view) — current videos, editable source and recovery links.
 
-`tools/` holds repo utilities (secret scanner). `prompts/` holds versioned
-agent workflows. Knowledge/research/decisions live in Obsidian; private
-assets/backups in Dropbox; this repo is software only.
+## What lives here
+
+| Area | Purpose | Entry point |
+| --- | --- | --- |
+| Houma | Cartoon renderer, character/plate tooling, movement, staging, editable scene revisions and QA | [Houma](packages/houma/README.md) |
+| Creative Studio | Capability registries, contracts, format packs and documentary graphics | [Creative Studio](packages/creative_studio/README.md) |
+| Clipping | Candidate selection, source/output quality gate, repeatable edits, opt-in live watcher and ASR routing | [Clipping](packages/clipping/README.md) |
+| Media intelligence | Catalogue analysis, forensic QA, AV regional diagnostics, language and caption tools | [Media intelligence](packages/media_intelligence/README.md) |
+| Voice | Provider-neutral voice catalogue, approved pronunciation, timing, cache and selective generation | [Voice](packages/voice/README.md) |
+| Channel profiles | Versioned channel-specific configuration and validator | [Channel profiles](packages/channel_profiles/README.md) |
+| Capabilities lab | Active benchmark and links to the frozen optimization archive | [Capabilities](capabilities/README.md) |
 
 ## Quick start
 
-Requirements: Python 3.12 (stdlib core), ffmpeg/ffprobe for media analysis
-(scene extraction also needs yt-dlp, node and zip).
-Optional pinned dependencies per package (`requirements.lock.txt`) enable
-ASR/caption rendering; nothing is installed automatically.
+Python 3.12, FFmpeg/ffprobe, and package-specific optional dependencies. See [install](docs/install.md) and [recovery](docs/recovery.md). Use an authorized private checkout and the appropriate private asset pack; do not download or generate material just to run tests.
 
 ```bash
-make test            # all package test suites, stdlib only
-make scan-secrets    # pre-commit secret/PII scan over tracked files
+make test
+make test-capabilities  # current offline benchmark checks
+make scan-secrets
 ```
 
-Each package README documents install, CLI usage, JSON contracts and agent
-invocation examples.
+Use `PY=/path/to/venv/bin/python` or an existing `HOUMA_ASSETS` directory if required by the relevant test or replay. Tests and technical measurements are evidence, not an artistic approval or live-platform certification.
 
-Honest capability status: `docs/CAPABILITY-INVENTORY.md`.
+## Sources of truth
 
-## Boundaries
+- **GitHub:** executable source, versioned configuration/templates, tests, scripts, reusable optimizations and sanitized evidence. Work through a reviewed PR, not direct pushes to main.
+- **Google Drive:** private video masters, binary assets, editable dependency packs, sound and QA artifacts; exact IDs and hashes in the scene index and source README. See [Studio Houma](https://drive.google.com/drive/folders/10kBKDEImWu9GmLaDZwwu23bcILxqxFyb).
+- **Obsidian on Google Drive:** canonical owner decisions, knowledge and production lessons. [Current vault folder](https://drive.google.com/drive/folders/1SWWv84zk2m36kFKbI8KON4PlBD0s9pUQ). Do not write to the old Dropbox location.
+- **Rally:** operational coordination and handoffs. Published content and accounts remain owner-controlled.
 
-- No credentials, operational databases, third-party media, model
-  weights, binaries or PII in this repo — ever. Sanitised example
-  registries/benchmarks and dated editorial scoring tables ship as
-  production configuration; private research and strategy stay in Obsidian.
-- External tools (yt-dlp, ffmpeg, faster-whisper, Blender) are documented
-  pinned dependencies, never vendored. See `THIRD_PARTY_NOTICES.md`.
-- YouTube Data API access lives in the companion
-  `global-intelligence-engine` repo (portable adapter, env-var credential,
-  quota + retention policy) and is consumed via its documented interface,
-  not copied here.
-- Provenance of every extracted file: `docs/provenance.md` plus per-package
-  `PROVENANCE.md`.
+## Engineering and rights boundaries
 
-## Licence
+No credentials, private operational records, model weights, binary art/video, third-party media or unlicensed source in Git. Preserve provenance, keep dependencies optional, record approval and rights separately, and do not activate a watcher, spend money or publish merely by merging code. [Agent tools](docs/agent-tools.md), [licensing](docs/LICENSING-COMMERCIALIZATION.md), [third-party notices](THIRD_PARTY_NOTICES.md), [security](SECURITY.md).
 
-Proprietary, all rights reserved. See `LICENSE`.
+Proprietary, all rights reserved. See [LICENSE](LICENSE).
