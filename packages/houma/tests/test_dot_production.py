@@ -112,7 +112,8 @@ class TestAudioTiming(unittest.TestCase):
             again = audio_timing.timing([("amin", tone), ("hassan", silent)])
             self.assertNotEqual(result["key"], again["key"])
             voiced = audio_timing.timing([tone])
-            self.assertTrue(voiced["publishable"])
+            self.assertFalse(voiced["publishable"])
+            self.assertTrue(voiced["all_stems_non_silent"])
 
 
 @unittest.skipUnless(HAS_IMAGING, "Pillow/numpy required")

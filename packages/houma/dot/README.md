@@ -2,9 +2,7 @@
 
 Provenance: owner-supplied Dot handoff, Phase 2 *Light Tea*
 `02-Light-Tea/source/editable-project/source/` (performance rig lineage
-Phase 1 *One at a Time* `houma-premium`). Imported as production
-capability, not episode code: `director2.py` and story cues were
-**not** imported. Adaptations are path/config only (`config.py`:
+Phase 1 *One at a Time* `houma-premium`). Imported production tools and preserved episode examples: `director2.py` and its Light Tea story cues are present for the explicit `cli.py light-tea` replay, not a generic scene engine. The original adaptations were path/config only (`config.py`:
 `HOUMA_ASSETS`, `BLENDER_BIN`, `HOUMA_STAGE_JSON`), plus
 `mint_overflow` windows parameterised and cover output renamed
 episode-neutral. Everything else is the handoff code as delivered.
@@ -41,7 +39,7 @@ absent); until restored or rebuilt with Blender 4.3+ (`BLENDER_BIN`),
 plate-dependent paths fail honestly and the proof render uses a
 labelled Phase-1 substitute plate. Silent audio is never publishable.
 
-Entry point: `../cli.py render|proof|thumbnail|insert|plates|audio-timing|join|verify-native`.
+Entry point: `../cli.py render|proof|thumbnail|insert|plates|audio-timing|join|verify-native`. Proof manifests v2 fingerprint source/art/plate/atlas and runtime configuration before shard resume; old v1 receipts are invalidated. Freeze inputs during the render. The native delivery CLI requires full decode, dimensions, cadence and frame count before the framing comparison. Audio-timing v2 measures signal/timing only, including the gap/name in its key; non-silence is not publishability.
 Status/limits: `../DOT-INTEGRATION.md` + `../docs/FREE-DELIVERY-INTEGRATION.md`.
 
 For voice-driven graphic aperture, see `packages/voice/voice_dynamics.py` and the director contract. The material/rig updates retain measured silence and do not assert precise phoneme sync.

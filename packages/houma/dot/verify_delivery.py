@@ -99,6 +99,26 @@ def compare_native(h,v,n,fps,board_path=None):
         "qualification":"Flags possible mechanical reframing when all informative samples nearly match one simple transform. Negative result is not proof of good staging; also inspect the native frames."}
 
 
+def verify_native_pair(h, v, frames, fps, board_path=None, *,
+                       black_policy="fail", require_no_audio=False):
+    """Require decoded native masters and the sampled framing comparison.
+
+    A comparison alone cannot qualify dimensions, cadence or duration.
+    Audio, if present, is decoded, but this remains a technical gate only.
+    """
+    fps = q.rat(fps)
+    inputs = {
+        mode: q.audit(path, expect=mode, frames=frames, fps=fps,
+                      black_policy=black_policy, require_no_audio=require_no_audio)
+        for mode, path in (("landscape", h), ("portrait", v))
+    }
+    valid = all(report["ok"] for report in inputs.values())
+    framing = compare_native(h, v, frames, fps, board_path) if valid else {
+        "ok": False, "reason": "native input audit failed; comparison not run"}
+    return {"ok": valid and framing["ok"], "inputs": inputs, "native_framing": framing,
+            "contract": "paired masters of one locked edit, same frame count/fps"}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--landscape",type=Path,required=True);p.add_argument("--portrait",type=Path,required=True)
     p.add_argument("--frames",type=int,required=True);p.add_argument("--fps",required=True)
@@ -109,10 +129,8 @@ def main():
     if n<1:p.error("frames must be positive")
     if bool(a.cues)!=bool(a.font):p.error("--font and --cues must be supplied together")
     bpol="warn" if a.allow_authored_black else "fail"
-    report={"contract":"paired masters of one locked edit, same frame count/fps","inputs":{}}
-    for mode,path in (("landscape",a.landscape),("portrait",a.portrait)):
-        report["inputs"][mode]=q.audit(path,expect=mode,frames=n,fps=fps,black_policy=bpol,require_no_audio=not a.allow_audio)
-    report["native_framing"]=compare_native(a.landscape,a.portrait,n,fps,a.board) if all(x["ok"] for x in report["inputs"].values()) else {"ok":False,"reason":"run native comparison only after both timing and raster checks pass"}
+    report=verify_native_pair(a.landscape,a.portrait,n,fps,a.board,
+                              black_policy=bpol,require_no_audio=not a.allow_audio)
     if a.cues:
         cs=json.loads(a.cues.read_text(encoding="utf-8"));cs=cs["cues"] if isinstance(cs,dict) else cs
         cs=q.check_cues(cs,n)

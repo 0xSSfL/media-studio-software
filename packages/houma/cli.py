@@ -77,9 +77,9 @@ def _dot_command(args):
         result = proof.render_proof(args.out_dir, seconds=args.seconds,
                                     workers=args.workers,
                                     shard_seconds=args.shard_seconds)
-        ok = all(f["audit_ok"] for f in result["formats"].values())
+        ok = all(f["audit_ok"] for f in result["formats"].values()) and result["native_framing_ok"]
         return _emit(args.cmd, ok, result=result,
-                     errors=[] if ok else ["proof audit failed"])
+                     errors=[] if ok else ["proof native audit or framing comparison failed"])
     if args.cmd == "thumbnail":
         import cinema2_cover
         out = Path(args.out_dir)
@@ -168,10 +168,12 @@ def _dot_command(args):
     if args.cmd == "verify-native":
         import verify_delivery
         from fractions import Fraction
-        result = verify_delivery.compare_native(
+        result = verify_delivery.verify_native_pair(
             args.landscape, args.portrait, args.frames,
-            Fraction(str(args.fps)), args.board)
-        return _emit(args.cmd, result["ok"], result=result)
+            Fraction(str(args.fps)), args.board,
+            black_policy="warn" if args.allow_authored_black else "fail")
+        return _emit(args.cmd, result["ok"], result=result,
+                     errors=[] if result["ok"] else ["native input audit or framing comparison failed"])
     raise AssertionError(args.cmd)
 
 
@@ -228,6 +230,7 @@ def main(argv=None):
     p.add_argument("--frames", type=int, required=True)
     p.add_argument("--fps", default="24")
     p.add_argument("--board")
+    p.add_argument("--allow-authored-black", action="store_true")
     args = parser.parse_args(argv)
 
     if args.cmd in VALIDATORS:

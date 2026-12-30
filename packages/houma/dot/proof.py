@@ -12,8 +12,12 @@ Phase-2 look and is never publishable.
 """
 from __future__ import annotations
 
+import ctypes.util
+import importlib.metadata
 import math
 import os
+import platform
+import shutil
 import subprocess as sp
 import sys
 import time
@@ -28,6 +32,89 @@ FPS = 24
 NATIVE = {"H": (1920, 1080), "V": (1080, 1920)}
 LABEL = "SUBSTITUTE PHASE-1 PLATE - NOT PHASE-2 - SILENT PROOF"
 CAPTION = "برهان تقني صامت"
+
+
+def _tree_hashes(root, suffixes=None):
+    """Conservative source/asset hashes, addressed by relative path."""
+    root = Path(root)
+    return {p.relative_to(root).as_posix(): jobmod.sha256_file(p)
+            for p in sorted(root.rglob("*"))
+            if p.is_file() and (suffixes is None or p.suffix in suffixes)
+            and "__pycache__" not in p.relative_to(root).parts}
+
+
+def _runtime_config():
+    """Effective tool and dependency configuration, not a claim of reproducibility."""
+    packages = {}
+    for name in ("Pillow", "numpy", "scipy"):
+        try:
+            packages[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            packages[name] = None
+    tools = {}
+    for name in ("ffmpeg", "ffprobe", "inkscape"):
+        exe = shutil.which(name)
+        if exe:
+            flag = "--version" if name == "inkscape" else "-version"
+            tools[name] = {"sha256": jobmod.sha256_file(exe),
+                           "version": sp.check_output([exe, flag], text=True, timeout=20).strip()}
+        else:
+            tools[name] = None
+    fonts = {}
+    for name, location in (
+        ("latin", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        ("arabic", "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf"),
+    ):
+        path = Path(location)
+        fonts[name] = jobmod.sha256_file(path) if path.is_file() else None
+    # librsvg/Cairo are native dependencies, and Inkscape/PNG atlas is a fallback.
+    # Resolve actual installed shared-object bytes where Linux's loader cache lists them.
+    loader = shutil.which("ldconfig")
+    listing = sp.check_output([loader, "-p"], text=True, timeout=20) if loader else ""
+    libraries = {}
+    for name in ("rsvg-2", "cairo", "gobject-2.0"):
+        soname = ctypes.util.find_library(name)
+        matches = sorted({line.split("=>", 1)[1].strip() for line in listing.splitlines()
+                          if soname and "=>" in line and line.split()[0] == soname})
+        libraries[name] = {"soname": soname,
+                           "installed_sha256": [jobmod.sha256_file(p) for p in matches if Path(p).is_file()]}
+    from PIL import features
+    return {"python": sys.version, "architecture": platform.machine(),
+            "system": platform.system(), "packages": packages, "tools": tools,
+            "fonts": fonts, "libraries": libraries,
+            "pillow_layout": {name: features.version(name) for name in ("raqm", "freetype2", "webp")}}
+
+
+def proof_spec(total_frames, shard_frames, *, cast=None, art=None,
+               implementation=None, requirements=None, runtime=None):
+    """A v2 proof job key includes exact input bytes; old v1 receipts invalidate.
+
+    Hash cast art + manifest, base renderer sources, the actual substitute plate,
+    optional prop atlas, and current Dot implementation/config. Inputs must be
+    frozen during the job, not edited while workers render.
+    """
+    cast = Path(cast) if cast is not None else config.cast_root()
+    art = Path(art) if art is not None else config.art_dir()
+    implementation = Path(implementation) if implementation is not None else Path(__file__).resolve().parent
+    requirements = Path(requirements) if requirements is not None else implementation.parent / "requirements.txt"
+    plate = cast / "environments/plates/02-cafe-corner-evening.webp"
+    # These reads fail honestly before any receipt is accepted.
+    inputs = {
+        "cast_manifest": jobmod.sha256_file(cast / "assets-v2/manifest.json"),
+        "cast_art": _tree_hashes(cast / "assets-v2"),
+        "base_renderer": jobmod.sha256_file(cast / "production/renderer.py"),
+        "base_sources": _tree_hashes(cast / "production", {".py", ".json"}),
+        "plate": jobmod.sha256_file(plate),
+        "prop_atlas": _tree_hashes(art / "props2-atlas", {".png"}),
+        "implementation": _tree_hashes(implementation, {".py", ".json", ".c"}),
+        "requirements": jobmod.sha256_file(requirements),
+        "runtime": _runtime_config() if runtime is None else runtime,
+    }
+    return {"kind": "houma-dot-proof/2", "fps": FPS, "frames": total_frames,
+            "formats": {f: list(NATIVE[f]) for f in ("H", "V")},
+            "plate": "substitute-phase1:02-cafe-corner-evening.webp",
+            "audio": "silent-slot", "publishable": False,
+            "shard_frames": shard_frames, "inputs": inputs}
 
 
 def substitute_plate(fmt, cast=None):
@@ -181,11 +268,7 @@ def render_proof(out_dir, *, seconds=4, workers=4, shard_seconds=2):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     total = int(seconds * FPS)
-    spec = {"kind": "houma-dot-proof/1", "fps": FPS, "frames": total,
-            "formats": {f: list(NATIVE[f]) for f in ("H", "V")},
-            "plate": "substitute-phase1:02-cafe-corner-evening.webp",
-            "audio": "silent-slot", "publishable": False,
-            "shard_frames": int(shard_seconds * FPS)}
+    spec = proof_spec(total, int(shard_seconds * FPS))
     shards = jobmod.plan_shards(total, spec["shard_frames"])
     man = jobmod.manifest(spec, shards)
     jobmod.write_json(out_dir / "job-manifest.json", man)
@@ -202,6 +285,9 @@ def render_proof(out_dir, *, seconds=4, workers=4, shard_seconds=2):
     if tasks:
         with ProcessPoolExecutor(max_workers=max(1, workers)) as pool:
             rendered = list(pool.map(_render_shard, tasks))
+        # A concurrent source mutation must not bless newly written shards.
+        if jobmod.job_id(proof_spec(total, spec["shard_frames"])) != man["job_id"]:
+            raise RuntimeError("proof inputs changed during rendering; rerun from frozen inputs")
         for r in rendered:
             jobmod.write_receipt(r["file"], man["job_id"], r["shard"])
     shard_seconds_wall = round(time.perf_counter() - t0, 3)
@@ -230,8 +316,9 @@ def render_proof(out_dir, *, seconds=4, workers=4, shard_seconds=2):
             "bytes": final.stat().st_size, "audit_ok": audit["ok"],
             "decoded_frames": audit["video"]["decoded_frames"]}
     board = out_dir / "contact-sheet.jpg"
-    native = verify_delivery.compare_native(
+    native = (verify_delivery.compare_native(
         out_dir / "proof-H.mp4", out_dir / "proof-V.mp4", total, FPS, board)
+        if all(f["audit_ok"] for f in results["formats"].values()) else {"ok": False})
     results["native_framing_ok"] = native["ok"]
     results["contact_sheet"] = str(board)
     results["publishable"] = False

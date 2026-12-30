@@ -30,8 +30,40 @@ ROLES = {"story", "world", "character", "prop", "cinema", "audio", "qa",
 
 
 def _is_num(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool) \
-        and math.isfinite(v)
+    if type(v) not in (int, float):
+        return False
+    try:
+        return math.isfinite(v)
+    except OverflowError:
+        return False
+
+
+def _text(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def _obj(value, where, errors):
+    if not isinstance(value, dict):
+        errors.append(f"{where} must be an object")
+        return {}
+    return value
+
+
+def _arr(value, where, errors):
+    if not isinstance(value, list):
+        errors.append(f"{where} must be an array")
+        return []
+    return value
+
+
+def _flag(obj, key, where, errors):
+    if key in obj and type(obj[key]) is not bool:
+        errors.append(f"{where}.{key} must be a boolean")
+
+
+def _raster(value, expected):
+    return (isinstance(value, (list, tuple)) and len(value) == 2
+            and all(type(v) is int for v in value) and tuple(value) == expected)
 
 
 def anchor_to_pixel(anchor, width, height):
@@ -62,23 +94,28 @@ def validate_scene_config(cfg):
         return ["scene config must be a JSON object"]
     if cfg.get("schema") != SCENE_SCHEMA:
         errors.append(f"schema must be {SCENE_SCHEMA!r}")
-    if not cfg.get("episode"):
+    if not _text(cfg.get("episode")):
         errors.append("episode slug required")
-    clock = cfg.get("clock") or {}
+    _flag(cfg, "publish_approved", "scene", errors)
+    clock = _obj(cfg.get("clock"), "clock", errors)
     fps = clock.get("fps")
     if not (_is_num(fps) and 1 <= fps <= 120):
         errors.append("clock.fps must be a number in [1, 120]")
         fps = None
     start, end = clock.get("start_frame_inclusive"), \
         clock.get("end_frame_exclusive")
-    if not (isinstance(start, int) and isinstance(end, int)
-            and 0 <= start < end):
+    valid_span = type(start) is int and type(end) is int and 0 <= start < end
+    if not valid_span:
         errors.append("clock frames must satisfy 0 <= start < end (ints)")
-    elif fps and cfg.get("duration_seconds") is not None:
-        want = expected_frames(cfg["duration_seconds"], fps)
-        if end - start != want:
-            errors.append(
-                f"clock span {end-start} frames != duration*fps {want}")
+    duration = cfg.get("duration_seconds")
+    if duration is not None:
+        if not (_is_num(duration) and duration > 0
+                and (fps is None or _is_num(duration * fps))):
+            errors.append("duration_seconds must be a positive finite number")
+        elif fps is not None and valid_span:
+            want = expected_frames(duration, fps)
+            if end - start != want:
+                errors.append(f"clock span {end-start} frames != duration*fps {want}")
 
     formats = cfg.get("formats")
     if not (isinstance(formats, dict) and formats):
@@ -93,17 +130,26 @@ def validate_scene_config(cfg):
             errors.append(f"{where}: must be an object")
             continue
         dims = spec.get("dimensions")
-        if list(dims or []) != list(NATIVE_FORMATS[name]):
+        if not _raster(dims, NATIVE_FORMATS[name]):
             errors.append(
                 f"{where}.dimensions must be native {list(NATIVE_FORMATS[name])}"
                 " (native plate, not a crop)")
-        if not spec.get("plate"):
+        if not _text(spec.get("plate")):
             errors.append(f"{where}.plate reference required")
-        anchors = spec.get("anchors") or {}
-        if not isinstance(anchors, dict):
-            errors.append(f"{where}.anchors must be an object")
-        else:
+        anchors = _obj(spec.get("anchors", {}), f"{where}.anchors", errors)
+        # Explicit liquid roles only. overflow_path is the existing authored
+        # handoff convention; other liquid paths can be named in liquid_paths.
+        liquid_paths = {"overflow_path", "liquid_path"}
+        for key in _arr(spec.get("liquid_paths", []), f"{where}.liquid_paths", errors):
+            if not _text(key) or not key.endswith("_path") or key not in anchors:
+                errors.append(f"{where}.liquid_paths must name existing path anchors")
+            else:
+                liquid_paths.add(key)
+        if anchors:
             for key, val in anchors.items():
+                if not _text(key):
+                    errors.append(f"{where}.anchors keys must be nonempty strings")
+                    continue
                 if key.endswith("_path"):
                     if not (isinstance(val, list) and len(val) >= 2):
                         errors.append(f"{where}.anchors.{key}: path needs >=2 points")
@@ -113,10 +159,10 @@ def validate_scene_config(cfg):
                         if _check_anchor(pt, f"{where}.anchors.{key}[{i}]", errors):
                             ys.append(pt[1])
                     # Handoff flow-QA rule: liquid paths fall (screen y grows).
-                    if any(b < a - 1e-9 for a, b in zip(ys, ys[1:])):
+                    if key in liquid_paths and any(b < a - 1e-9 for a, b in zip(ys, ys[1:])):
                         errors.append(
                             f"{where}.anchors.{key}: path rises (y decreases);"
-                            " liquid/contact paths must not flow upward")
+                            " liquid paths must not flow upward")
                 elif key.endswith("_world"):
                     if not (isinstance(val, list) and len(val) == 3
                             and all(_is_num(v) for v in val)):
@@ -137,41 +183,43 @@ def validate_scene_config(cfg):
             errors.append(f"{where}: must be an object")
             continue
         sid = shot.get("id")
-        if not sid or sid in seen:
-            errors.append(f"{where}.id missing or duplicated: {sid!r}")
-        seen.add(sid)
+        if not _text(sid) or sid in seen:
+            errors.append(f"{where}.id missing, invalid or duplicated: {sid!r}")
+        else:
+            seen.add(sid)
         sf, ef = shot.get("start_frame"), shot.get("end_frame_exclusive")
-        if not (isinstance(sf, int) and isinstance(ef, int) and sf < ef):
-            errors.append(f"{where}: frames must satisfy start < end_exclusive")
-        elif isinstance(start, int) and isinstance(end, int) \
-                and not (start <= sf and ef <= end):
+        if not (type(sf) is int and type(ef) is int and 0 <= sf < ef):
+            errors.append(f"{where}: frames must satisfy 0 <= start < end_exclusive")
+        elif valid_span and not (start <= sf and ef <= end):
             errors.append(f"{where}: frames outside episode clock")
-        for fmt in shot.get("formats") or []:
-            if fmt not in formats:
+        for fmt in _arr(shot.get("formats", []), f"{where}.formats", errors):
+            if not _text(fmt) or fmt not in formats:
                 errors.append(f"{where}: format {fmt!r} not declared in formats")
-        for j, contact in enumerate(shot.get("contacts") or []):
+        for j, contact in enumerate(_arr(shot.get("contacts", []), f"{where}.contacts", errors)):
             cwhere = f"{where}.contacts[{j}]"
-            if not isinstance(contact, dict) or not contact.get("prop") \
-                    or not contact.get("anchor"):
+            if not isinstance(contact, dict) or not _text(contact.get("prop")) \
+                    or not _text(contact.get("anchor")):
                 errors.append(f"{cwhere}: prop and anchor required")
             # Contacts must be solved/achieved pins, not requested targets
             # (handoff: basin floated when requested grip was trusted).
             if isinstance(contact, dict) and contact.get("solved") is not True:
                 errors.append(f"{cwhere}: solved must be true (achieved pin)")
 
-    for i, slot in enumerate(cfg.get("voice_slots") or []):
+    slots = _arr(cfg.get("voice_slots", []), "voice_slots", errors)
+    for i, slot in enumerate(slots):
         where = f"voice_slots[{i}]"
-        if not isinstance(slot, dict) or not slot.get("id"):
+        if not isinstance(slot, dict) or not _text(slot.get("id")):
             errors.append(f"{where}.id required")
             continue
-        if slot.get("status") not in VOICE_STATUSES:
+        status = slot.get("status")
+        if not _text(status) or status not in VOICE_STATUSES:
             errors.append(f"{where}.status must be one of {sorted(VOICE_STATUSES)}")
-        if slot.get("status") == "silent-placeholder" \
-                and slot.get("publishable") is True:
+        _flag(slot, "publishable", where, errors)
+        if status == "silent-placeholder" and slot.get("publishable") is True:
             errors.append(f"{where}: silent placeholder is never publishable")
     if cfg.get("publish_approved") is True and any(
             isinstance(s, dict) and s.get("status") != "recorded-verified"
-            for s in cfg.get("voice_slots") or []):
+            for s in slots):
         errors.append("publish_approved with non-verified voice slot")
     return errors
 
@@ -182,18 +230,24 @@ def validate_specialist_contract(c):
         return ["contract must be a JSON object"]
     if c.get("schema") != CONTRACT_SCHEMA:
         errors.append(f"schema must be {CONTRACT_SCHEMA!r}")
-    for field in ("mission", "role", "authorized_read_paths",
-                  "isolated_write_paths", "outputs", "constraints"):
-        if not c.get(field):
+    for field in ("mission", "role"):
+        if not _text(c.get(field)):
             errors.append(f"{field} required")
-    if c.get("role") and c["role"] not in ROLES:
+    if _text(c.get("role")) and c["role"] not in ROLES:
         errors.append(f"role must be one of {sorted(ROLES)}")
-    bench = c.get("benchmark") or {}
-    if bench and not bench.get("sha256"):
+    for field in ("authorized_read_paths", "isolated_write_paths", "constraints"):
+        values = _arr(c.get(field), field, errors)
+        if not values or any(not _text(value) for value in values):
+            errors.append(f"{field} must be a nonempty array of strings")
+    bench = _obj(c.get("benchmark", {}), "benchmark", errors)
+    if bench and not _text(bench.get("sha256")):
         errors.append("benchmark.sha256 required when benchmark named")
-    for i, out in enumerate(c.get("outputs") or []):
-        if not isinstance(out, dict) or not out.get("path") \
-                or not out.get("verification"):
+    outputs = _arr(c.get("outputs"), "outputs", errors)
+    if not outputs:
+        errors.append("outputs required")
+    for i, out in enumerate(outputs):
+        if not isinstance(out, dict) or not _text(out.get("path")) \
+                or not _text(out.get("verification")):
             errors.append(f"outputs[{i}]: path and verification required")
     return errors
 
@@ -204,27 +258,30 @@ def validate_receipt(r):
         return ["receipt must be a JSON object"]
     if r.get("schema") != RECEIPT_SCHEMA:
         errors.append(f"schema must be {RECEIPT_SCHEMA!r}")
-    if not r.get("episode"):
+    if not _text(r.get("episode")):
         errors.append("episode required")
-    scope = r.get("owner_scope") or {}
+    _flag(r, "publish_approved", "receipt", errors)
+    scope = _obj(r.get("owner_scope", {}), "owner_scope", errors)
     for key in ("publish", "external_spend", "upstream_write"):
-        if scope.get(key) is True and r.get("publish_approved") is not True \
-                and key == "publish":
-            errors.append("owner_scope.publish true but publish_approved not true")
-    for i, m in enumerate(r.get("native_masters") or []):
+        _flag(scope, key, "owner_scope", errors)
+    if scope.get("publish") is True and r.get("publish_approved") is not True:
+        errors.append("owner_scope.publish true but publish_approved not true")
+    for i, m in enumerate(_arr(r.get("native_masters", []), "native_masters", errors)):
         where = f"native_masters[{i}]"
         if not isinstance(m, dict):
             errors.append(f"{where}: must be an object")
             continue
         fmt = m.get("format")
-        if fmt not in NATIVE_FORMATS:
+        if not _text(fmt) or fmt not in NATIVE_FORMATS:
             errors.append(f"{where}.format must be H or V")
-        elif list(m.get("raster") or []) != list(NATIVE_FORMATS[fmt]):
+        elif not _raster(m.get("raster"), NATIVE_FORMATS[fmt]):
             errors.append(f"{where}.raster must be native {list(NATIVE_FORMATS[fmt])}")
         exp, dec = m.get("expected_frames"), m.get("decoded_frames")
-        if exp is not None and dec is not None and exp != dec:
+        if any(v is not None and (type(v) is not int or v <= 0) for v in (exp, dec)):
+            errors.append(f"{where}: frame counts must be positive integers")
+        elif exp is not None and dec is not None and exp != dec:
             errors.append(f"{where}: decoded {dec} != expected {exp} frames")
-        if m.get("technical_status") == "pass" and not m.get("sha256"):
+        if m.get("technical_status") == "pass" and not _text(m.get("sha256")):
             errors.append(f"{where}: pass requires sha256 evidence")
         if m.get("audio_status") == "silent" and r.get("publish_approved") is True:
             errors.append(f"{where}: silent master cannot be publish_approved")
