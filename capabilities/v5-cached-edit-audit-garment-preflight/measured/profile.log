@@ -1,0 +1,10 @@
+Depsgraph built in 0.000291 seconds.
+Depsgraph [SCScene :: ViewLayer] updated in 0.003260 seconds.
+Depsgraph built in 0.003192 seconds.
+Depsgraph [SCScene :: ViewLayer] updated in 21.624875 seconds.
+Depsgraph [SCScene :: ViewLayer] updated in 0.000767 seconds.
+Depsgraph built in 0.000497 seconds.
+Depsgraph [RENDER PIPELINE] updated in 0.001290 seconds.
+Depsgraph built in 0.004662 seconds.
+Depsgraph [RENDER] updated in 26.811558 seconds.
+ELAPSED 30.48112221300005 resource.struct_rusage(ru_utime=48.048571, ru_stime=23.242016, ru_maxrss=5502168, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=3457478, ru_majflt=0, ru_nswap=0, ru_inblock=338864, ru_oublock=400, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=5313, ru_nivcsw=1587)

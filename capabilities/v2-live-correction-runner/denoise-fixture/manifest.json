@@ -1,0 +1,1 @@
+{"source": "fixture.blend", "sha256": "7b08e6d541ca130c6c8a5b1c8f5b9bb49765c4ed887194687108dba6cb4ef1a3", "scene": "Scene", "assets": {}, "camera": "Camera", "orbit": {"center": [0, 0, 0], "radius": 7, "z": 3, "aim": [0, 0, 0]}, "offsets": {"cube_z": {"object": "Cube", "axis": 2}}, "ramps": {}, "keys": {}, "garment": null}

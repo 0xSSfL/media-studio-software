@@ -1,0 +1,77 @@
+{
+  "blender_version": "4.3.2",
+  "online_access": false,
+  "addon_path": "profile/scripts/addons/easyweight/__init__.py",
+  "config_path": "profile/config",
+  "source_sha256": "af87e321697ee4578721c30199440cd7c59316cf349f69d142b77a28b2bac8ef",
+  "original_unchanged": true,
+  "mesh_name": "L | anatomical hand and wrist",
+  "vertices": 1729,
+  "vertex_groups": 124,
+  "rig_bones": 163,
+  "groups_scanned": 124,
+  "baseline_multicomponent": {
+    "finger5-3.L": {
+      "sizes": [
+        1,
+        205
+      ],
+      "expected": 1
+    },
+    "finger4-3.L": {
+      "sizes": [
+        1,
+        152
+      ],
+      "expected": 1
+    },
+    "finger2-1.L": {
+      "sizes": [
+        1,
+        201
+      ],
+      "expected": 1
+    },
+    "finger5-1.L": {
+      "sizes": [
+        2,
+        242
+      ],
+      "expected": 1
+    }
+  },
+  "target_group": "finger3-3.L",
+  "vertex": 1427,
+  "rest_distance_from_group_centroid_m": 0.29675953589759074,
+  "baseline_islands": {
+    "sizes": [
+      158
+    ],
+    "expected": 1
+  },
+  "injected_islands": {
+    "sizes": [
+      1,
+      158
+    ],
+    "expected": 1
+  },
+  "selected_by_addon": [
+    1427
+  ],
+  "restored_islands": {
+    "sizes": [
+      158
+    ],
+    "expected": 1
+  },
+  "exact_weight_digest_before_after": "6e50ccee11d7b886f194d61b6d807a04b3f0aa8ff484f2a9576e001349cbbe50",
+  "frame": 24,
+  "fault_vertex_world_displacement_m": 0.1256887175220475,
+  "restore_all_vertices_max_displacement_m": 0.0,
+  "initial_weights": {
+    "44": 0.6759999990463257,
+    "46": 0.3240000009536743
+  },
+  "note": "Controlled fault, not an observed production fault. Baseline multi-island counts require artistic/technical investigation, not automatic deletion."
+}
