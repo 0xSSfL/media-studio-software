@@ -9,7 +9,7 @@ Selective regeneration: cache key per line; only changed lines re-plan.
 No network, no credentials, no generation in this module.
 """
 from __future__ import annotations
-import hashlib, json
+import hashlib, json, math
 from dataclasses import dataclass, field, asdict
 
 @dataclass(frozen=True)
@@ -20,7 +20,7 @@ class DialogueLine:
     def __post_init__(self):
         if not self.original_text.strip(): raise ValueError("original_text empty")
         if self.kind not in ("dialogue","narration"): raise ValueError("kind")
-        if self.pause_after_s<0: raise ValueError("pause_after_s")
+        if type(self.pause_after_s) not in (int,float) or not math.isfinite(self.pause_after_s) or self.pause_after_s<0: raise ValueError("pause_after_s")
         if not self.line_id or not self.character_id or not self.provider: raise ValueError("ids/provider required")
 
 def apply_pronunciation(text, dictionary, provider):
@@ -36,21 +36,39 @@ def apply_pronunciation(text, dictionary, provider):
             text=text.replace(e["original"],e["corrected"]); applied.append(e["original"])
     return text, applied
 
-def cache_key(line, provider_text, voice_ref, model, settings):
+def cache_key(line, provider_text, voice_ref, model, settings, purpose="commercial"):
     payload=json.dumps({"line":line.line_id,"char":line.character_id,
         "provider":line.provider,"text":provider_text,"voice":voice_ref,"model":model,
-        "emotion":line.emotion,"settings":settings},ensure_ascii=False,sort_keys=True)
+        "emotion":line.emotion,"settings":settings,"purpose":purpose},ensure_ascii=False,sort_keys=True)
     return hashlib.sha256(payload.encode()).hexdigest()
 
-def plan_lines(lines, catalogue_resolver, dictionary, cache=None):
+def plan_lines(lines, catalogue_resolver, dictionary, cache=None, *, purpose="commercial"):
     """catalogue_resolver(character_id, provider)->entry dict.
     Returns per-line plan; cache maps cache_key->stem dict. Lines whose
-    key is cached are 'reuse', others 'generate' (selective regen)."""
+    key is cached are 'reuse', others 'generate' (selective regen).
+    Commercial use is the conservative default and requires current rights;
+    explicit private-evaluation permits selected/locked evaluation voices,
+    but does not imply public/commercial permission or authorize spending.
+    """
+    if purpose not in ("commercial", "private-evaluation"):
+        raise ValueError("purpose must be commercial or private-evaluation")
     cache=cache or {}; plans=[]
     for line in lines:
         entry=catalogue_resolver(line.character_id,line.provider)
         ptext,applied=apply_pronunciation(line.original_text,dictionary,line.provider)
-        key=cache_key(line,ptext,entry["voice_ref"],entry.get("model"),entry.get("settings",{}))
+        key=cache_key(line,ptext,entry["voice_ref"],entry.get("model"),entry.get("settings",{}),purpose)
+        model=entry.get("model") or ""
+        evaluation_route = line.provider=="fish-audio" and (not model or model.endswith(":free"))
+        rights=entry.get("rights") or {}
+        commercial_allowed = (rights.get("commercial_use") is True and not evaluation_route
+                              and entry.get("status")!="retired")
+        # Re-evaluate authorization for a cache hit too. Prior generation or
+        # character selection cannot establish current commercial rights.
+        allowed = commercial_allowed if purpose=="commercial" else (
+            commercial_allowed or entry.get("status") in ("selected","locked"))
+        if entry.get("status")=="retired":
+            allowed=False
+        action = ("reuse" if key in cache else "generate") if allowed else "blocked-rights"
         plans.append({"line_id":line.line_id,"character_id":line.character_id,
             "shot_id":line.shot_id,"kind":line.kind,"provider":line.provider,
             "model":entry.get("model"),"voice_label":entry.get("voice_label"),
@@ -58,18 +76,28 @@ def plan_lines(lines, catalogue_resolver, dictionary, cache=None):
             "original_text":line.original_text,"provider_text":ptext,
             "pronunciation_applied":applied,"emotion":line.emotion,
             "pause_after_s":line.pause_after_s,"cache_key":key,
-            "action":("reuse" if key in cache else ("blocked-rights" if (entry.get("rights") or {}).get("commercial_use") is not True and entry.get("status") not in ("selected","locked") else "generate")),
-            "stem":cache.get(key)})
+            "purpose":purpose,"commercial_allowed":commercial_allowed,
+            "action":action,"stem":cache.get(key) if allowed else None})
     return plans
 
 def voice_first_timeline(plans, stem_durations, start_s=0.0):
     """Shot timing driven by actual stem durations + pauses.
     stem_durations: line_id->seconds (measured, e.g. ffprobe).
     Returns cues with mouth/expression/gesture placeholders labelled."""
+    if type(start_s) not in (int,float) or not math.isfinite(start_s) or start_s<0:
+        raise ValueError("start_s must be a finite non-negative number")
     t=start_s; cues=[]
     for p in plans:
+        if p.get("action")=="blocked-rights":
+            raise ValueError(f"blocked voice rights for {p['line_id']}")
         dur=stem_durations.get(p["line_id"])
-        if dur is None: raise ValueError(f"missing measured duration {p['line_id']}")
+        if type(dur) not in (int,float) or not math.isfinite(dur) or dur<=0:
+            raise ValueError(f"missing or invalid measured duration {p['line_id']}")
+        pause=p["pause_after_s"]
+        if type(pause) not in (int,float) or not math.isfinite(pause) or pause<0:
+            raise ValueError(f"invalid pause {p['line_id']}")
+        if not math.isfinite(t+dur+pause):
+            raise ValueError("voice timeline exceeds finite range")
         cues.append({"line_id":p["line_id"],"character_id":p["character_id"],
             "shot_id":p["shot_id"],"start_s":round(t,3),"end_s":round(t+dur,3),
             "duration_s":dur,"expression":p["emotion"] or "neutral",
@@ -115,5 +143,6 @@ def usage_ledger(plans, estimates):
         credits+=c; usd+=u
         rows.append({"line_id":p["line_id"],"provider":p["provider"],
             "model":p["model"],"action":p["action"],"credits":c,"usd":u,
-            "commercial_use":(p.get("rights") or {}).get("commercial_use")})
+            "commercial_use":p.get("commercial_allowed",False),
+            "purpose":p.get("purpose","commercial")})
     return {"rows":rows,"total_new_credits":credits,"total_new_usd":round(usd,6)}

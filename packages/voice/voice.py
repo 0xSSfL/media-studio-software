@@ -13,7 +13,7 @@ Two maintained providers, neither is the single source of truth:
   commercial use then still depends on plan terms and voice rights.
 
 This module never stores credentials and makes no network calls itself.
-``prepare()`` returns a credential-free request plan (safe to log/diff);
+``prepare()`` returns a credential-free request plan (contains private script/voice references);
 ``synthesize()`` hands that plan plus a caller-supplied credential to a
 caller-supplied transport callable, which owns the actual HTTP call.
 Tests therefore run offline with a fake transport.
@@ -28,6 +28,7 @@ source, so placeholder mouth movement is never passed off as alignment.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -70,7 +71,9 @@ class CostEstimate:
 
 @dataclass(frozen=True)
 class PreparedRequest:
-    """Credential-free request plan. Safe to log, diff and test offline."""
+    """Credential-free plan: contains private script and voice reference.
+    Log only explicitly redacted metadata, never the whole request.
+    """
     provider: str
     model: str
     method: str
@@ -421,8 +424,9 @@ def validate_cues(doc):
             errors.append(f"{path}.line_id: unique non-empty id required")
         seen.add(lid)
         start, end = line.get("start_seconds"), line.get("end_seconds")
-        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)):
-            errors.append(f"{path}: numeric start_seconds/end_seconds required")
+        if (type(start) not in (int,float) or type(end) not in (int,float)
+                or not math.isfinite(start) or not math.isfinite(end) or start<0):
+            errors.append(f"{path}: finite numeric start_seconds/end_seconds required")
             continue
         if start < prev_end:
             errors.append(f"{path}: starts before previous line ends "
@@ -441,7 +445,7 @@ def validate_cues(doc):
             for k, cue in enumerate(mouth):
                 cpath = f"{path}.mouth_cues[{k}]"
                 offset = cue.get("offset_seconds") if isinstance(cue, dict) else None
-                if not isinstance(offset, (int, float)):
+                if type(offset) not in (int,float) or not math.isfinite(offset):
                     errors.append(f"{cpath}.offset_seconds: number required")
                     continue
                 if not -1e-6 <= offset <= (end - start) + 1e-6:
@@ -453,7 +457,7 @@ def validate_cues(doc):
                     errors.append(f"{cpath}.shape: must be one of "
                                   f"{sorted(MOUTH_SHAPES)}")
                 weight = cue.get("weight", 1.0)
-                if not isinstance(weight, (int, float)) or not 0 <= weight <= 1:
+                if type(weight) not in (int,float) or not math.isfinite(weight) or not 0 <= weight <= 1:
                     errors.append(f"{cpath}.weight: number in [0, 1] required")
     return errors
 
@@ -465,8 +469,13 @@ def placeholder_mouth_cues(duration_seconds, interval_seconds=0.18):
     real forced alignment exists. Callers must set
     ``mouth_cue_source: "placeholder"``.
     """
-    if duration_seconds <= 0 or interval_seconds <= 0:
-        raise ValueError("duration and interval must be positive")
+    if (type(duration_seconds) not in (int,float)
+            or type(interval_seconds) not in (int,float)
+            or not math.isfinite(duration_seconds) or not math.isfinite(interval_seconds)
+            or duration_seconds<=0 or interval_seconds<=0):
+        raise ValueError("duration and interval must be finite and positive")
+    if duration_seconds/interval_seconds>100_000:
+        raise ValueError("placeholder cue count exceeds bounded limit")
     cues, t, open_mouth = [], 0.0, True
     while t < duration_seconds:
         cues.append({"offset_seconds": round(t, 6),

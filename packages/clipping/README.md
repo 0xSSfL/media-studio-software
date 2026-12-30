@@ -154,3 +154,15 @@ qa = validate_loudness({"integrated_lufs": -16.2, "true_peak_db": -1.8})
 8. **Evidence per clip:** source + rights, timestamps, selection signals,
    why this moment, autonomous vs manual, processing time/cost, QA
    PASS/FAIL per dimension. No virality claims.
+
+### Delivery audio gate (strict, single-stream)
+
+For an ambiguous multi-video or multi-audio container, explicitly select/remux
+the intended authorized tracks before packaging. The gate probes and decodes
+the same single video/audio streams, rejects internal decoded audio timestamp
+gaps/overlaps, and checks start/end with a bounded encoder/frame-padding
+tolerance (never a percentage of runtime). `--allow-silent` permits omission of
+the audio stream only; present audio must still satisfy measured loudness and
+true-peak limits. Expected editorial duration has fixed 0.5-second slack. When video stream
+duration/start is missing, the gate uses the selected video packet PTS span
+(or fails unverified), never a potentially longer container audio duration.

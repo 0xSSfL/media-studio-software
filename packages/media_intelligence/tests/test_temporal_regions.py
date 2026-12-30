@@ -238,47 +238,49 @@ class TemporalRegionTests(unittest.TestCase):
     def test_stalled_timestamp_probe_times_out_and_reaps(self):
         pidfile=self.root/"probe-pid"
         fake=self.root/"stall_probe"
-        fake.write_text("#!"+sys.executable+"\nimport os,sys,time,subprocess,pathlib\nif '-show_frames' in sys.argv:\n pathlib.Path("+repr(str(pidfile))+").write_text(str(os.getpid()))\n print('best_effort_timestamp_time=0|width=96|height=80',flush=True)\n time.sleep(2.5)\nelse:\n sys.exit(subprocess.call(["+repr(shutil.which("ffprobe"))+",*sys.argv[1:]]))\n")
+        fake.write_text("#!"+sys.executable+"\nimport os,sys,time,subprocess,pathlib\nif '-show_frames' in sys.argv:\n pathlib.Path("+repr(str(pidfile))+").write_text(str(os.getpid())+chr(32)+str(time.monotonic()))\n print('best_effort_timestamp_time=0|width=96|height=80',flush=True)\n time.sleep(8.0)\nelse:\n sys.exit(subprocess.call(["+repr(shutil.which("ffprobe"))+",*sys.argv[1:]]))\n")
         fake.chmod(0o700)
-        t=time.monotonic()
         with patch.object(temporal_regions,"_PROBE_DEADLINE_SECONDS",.6,create=True):
             report=analyze_video(self.clip,config(),ffprobe=str(fake))
         self.assertEqual("error",report["status"])
         self.assertIn("timed out",report["error"].lower())
         self.assertEqual([],report["regions"])
-        self.assertLess(time.monotonic()-t,2.3)
+        pid, child_started = pidfile.read_text().split()
+        self.assertLess(time.monotonic()-float(child_started),3.0)
         with self.assertRaises(ProcessLookupError):
-            os.kill(int(pidfile.read_text()),0)
+            os.kill(int(pid),0)
 
     def test_stalled_raw_decode_read_times_out_and_reaps(self):
         pidfile=self.root/"decode-read-pid"
         fake=self.root/"stall_decode_read"
-        fake.write_text("#!"+sys.executable+"\nimport os,sys,time,pathlib\npathlib.Path("+repr(str(pidfile))+").write_text(str(os.getpid()))\nsys.stdout.buffer.write(bytes(96*80*3//2));sys.stdout.flush()\ntime.sleep(2.5)\n")
+        fake.write_text("#!"+sys.executable+"\nimport os,sys,time,pathlib\npathlib.Path("+repr(str(pidfile))+").write_text(str(os.getpid())+chr(32)+str(time.monotonic()))\nsys.stdout.buffer.write(bytes(96*80*3//2));sys.stdout.flush()\ntime.sleep(8.0)\n")
         fake.chmod(0o700)
-        t=time.monotonic()
         with patch.object(temporal_regions,"_DECODE_DEADLINE_SECONDS",.6,create=True):
             report=analyze_video(self.clip,config(),ffmpeg=str(fake))
         self.assertEqual("error",report["status"])
         self.assertIn("timed out",report["error"].lower())
         self.assertEqual([],report["regions"])
-        self.assertLess(time.monotonic()-t,2.3)
+        pid, child_started = pidfile.read_text().split()
+        # Bound the actual stalled child, excluding unrelated probe/setup
+        # overhead. Timeout status and reaping remain mandatory.
+        self.assertLess(time.monotonic()-float(child_started),3.0)
         with self.assertRaises(ProcessLookupError):
-            os.kill(int(pidfile.read_text()),0)
+            os.kill(int(pid),0)
 
     def test_stalled_decode_wait_after_eof_times_out_and_reaps(self):
         pidfile=self.root/"decode-wait-pid"
         fake=self.root/"stall_decode_wait"
-        fake.write_text("#!"+sys.executable+"\nimport os,sys,time,pathlib\npathlib.Path("+repr(str(pidfile))+").write_text(str(os.getpid()))\nsys.stdout.buffer.write(bytes(96*80*3*8));sys.stdout.flush();os.close(1)\ntime.sleep(2.5)\n")
+        fake.write_text("#!"+sys.executable+"\nimport os,sys,time,pathlib\npathlib.Path("+repr(str(pidfile))+").write_text(str(os.getpid())+chr(32)+str(time.monotonic()))\nsys.stdout.buffer.write(bytes(96*80*3*8));sys.stdout.flush();os.close(1)\ntime.sleep(8.0)\n")
         fake.chmod(0o700)
-        t=time.monotonic()
         with patch.object(temporal_regions,"_DECODE_DEADLINE_SECONDS",.6,create=True):
             report=analyze_video(self.clip,config(),ffmpeg=str(fake))
         self.assertEqual("error",report["status"])
         self.assertIn("timed out",report["error"].lower())
         self.assertEqual([],report["regions"])
-        self.assertLess(time.monotonic()-t,2.3)
+        pid, child_started = pidfile.read_text().split()
+        self.assertLess(time.monotonic()-float(child_started),3.0)
         with self.assertRaises(ProcessLookupError):
-            os.kill(int(pidfile.read_text()),0)
+            os.kill(int(pid),0)
 
     def test_reject_url_without_input_fetch(self):
         result=analyze_video("https://example.invalid/clip.mp4",config(),ffprobe="nonexistent")

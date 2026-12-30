@@ -154,37 +154,42 @@ def motion(path, cuts, fps=None, timeout=1800):
     diffs, shifts = [], []
     prev_frame = prev_fft = None
     frames = 0
+    # Reuse the regional decoder's watched process: a blocking pipe read
+    # must be bounded too, not just wait() after the last frame.
+    if __package__:
+        from .temporal_regions import _watched_process, DiagnosticError
+    else:
+        from temporal_regions import _watched_process, DiagnosticError
     try:
-        p = subprocess.Popen([FFMPEG, '-v', 'error', '-i', path, '-vf',
-                              f'scale={W}:{H},format=gray', '-f', 'rawvideo', '-'],
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    except OSError as exc:
-        return {'error': f'cannot run ffmpeg: {exc}'}
-    try:
-        while True:
-            buf = p.stdout.read(W*H)
-            if len(buf) < W*H:
-                break
-            frame = np.frombuffer(buf, np.uint8).reshape(H, W).astype(np.float32)
-            frames += 1
-            cur_fft = np.fft.rfft2((frame - frame.mean()) * win)
-            if prev_frame is not None:
-                diffs.append(float(np.abs(frame - prev_frame).mean()))
-                R = prev_fft * np.conj(cur_fft)
-                R /= (np.abs(R) + 1e-9)
-                c = np.fft.irfft2(R, s=(H, W))
-                y, x = np.unravel_index(np.argmax(c), c.shape)
-                shifts.append((float(x-W if x > W//2 else x),
-                               float(y-H if y > H//2 else y)))
-            prev_frame, prev_fft = frame, cur_fft
-        rc = p.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        p.kill()
-        return {'frames': frames,
-                'error': f'ffmpeg motion decode timeout after {timeout}s'}
-    finally:
-        if p.stdout:
-            p.stdout.close()
+        with _watched_process(
+                [FFMPEG, '-nostdin', '-v', 'error', '-xerror', '-i', path,
+                 '-map', '0:v:0', '-vf', f'scale={W}:{H},format=gray',
+                 '-f', 'rawvideo', '-'],
+                stderr=subprocess.DEVNULL,label="ffmpeg motion decode",
+                seconds=timeout) as p:
+            while True:
+                buf = p.stdout.read(W*H)
+                if len(buf) < W*H:
+                    if buf:
+                        return {'frames': frames, 'error': 'incomplete motion frame'}
+                    break
+                frame = np.frombuffer(buf, np.uint8).reshape(H, W).astype(np.float32)
+                frames += 1
+                cur_fft = np.fft.rfft2((frame - frame.mean()) * win)
+                if prev_frame is not None:
+                    diffs.append(float(np.abs(frame - prev_frame).mean()))
+                    R = prev_fft * np.conj(cur_fft)
+                    R /= (np.abs(R) + 1e-9)
+                    c = np.fft.irfft2(R, s=(H, W))
+                    y, x = np.unravel_index(np.argmax(c), c.shape)
+                    shifts.append((float(x-W if x > W//2 else x),
+                                   float(y-H if y > H//2 else y)))
+                prev_frame, prev_fft = frame, cur_fft
+            rc = p.wait()
+    except DiagnosticError as exc:
+        return {'frames': frames, 'error': str(exc)}
+    except (OSError, subprocess.SubprocessError) as exc:
+        return {'frames': frames, 'error': f'cannot run ffmpeg: {exc}'}
     if rc != 0:
         return {'frames': frames,
                 'error': f'ffmpeg motion decode failed exit {rc}'}

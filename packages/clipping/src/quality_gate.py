@@ -26,10 +26,12 @@ review were indistinguishable and a 1080p30 -> 720p60 "master" passed):
           must not change unless a crop/reframe is declared, and upscale
           beyond 1.5x in either dimension fails.
 
-Audio policy (same fix; previously the probe selected only v:0, so a
-voiced source could lose its voice and still pass): the output is fully
-decoded with ffmpeg and its loudness/true peak measured with loudnorm.
-Missing audio, a silent output that was not declared with --allow-silent,
+Audio policy: require an unambiguous single video stream and at most one
+audio stream. Probe and explicitly decode the same streams. The output
+is fully decoded with ffmpeg and its loudness/true peak measured with
+loudnorm; decoded audio sample counts and timestamps must be continuous.
+Missing audio unless --allow-silent (an exception only for absent audio,
+not for a present but silent or clipped track),
 audio/video duration or start-offset mismatch, integrated loudness
 outside --target-lufs +/- --loudness-tolerance (default -16 +/- 1 LUFS,
 the existing clipmint_components.validate_loudness policy), or true peak
@@ -167,10 +169,14 @@ def probe_media(path, ffprobe="ffprobe"):
     except json.JSONDecodeError as exc:
         raise ValueError(f"ffprobe returned unparseable output for {path}") from exc
     streams = data.get("streams") or []
-    video = next((s for s in streams if s.get("codec_type") == "video"), None)
-    if video is None:
-        raise ValueError(f"no video stream in {path}")
+    videos = [s for s in streams if s.get("codec_type") == "video"]
     audios = [s for s in streams if s.get("codec_type") == "audio"]
+    if len(videos) != 1:
+        raise ValueError(f"expected one video stream; found {len(videos)} in {path}")
+    if len(audios) > 1:
+        raise ValueError("multiple audio streams: select/remux the intended authorized "
+                         "track before applying this single-stream gate")
+    video = videos[0]
     fmt = data.get("format") or {}
 
     def _num(*values, cast=float):
@@ -198,18 +204,22 @@ def probe_media(path, ffprobe="ffprobe"):
             "start_time": _num(a.get("start_time")),
             "bitrate": _num(a.get("bit_rate"), cast=int),
         }
+    video_duration = _num(video.get("duration"))
     measured = {
         "path": str(p),
         "width": _num(video.get("width"), cast=int),
         "height": _num(video.get("height"), cast=int),
         "fps": _fps(video),
         "codec": video.get("codec_name"),
-        "duration": _num(video.get("duration"), fmt.get("duration")),
+        "duration": video_duration if video_duration else _num(fmt.get("duration")),
+        "duration_source": "stream" if video_duration else "container",
+        "container_duration": _num(fmt.get("duration")),
         "start_time": _num(video.get("start_time")),
         "bitrate": bitrate,
         "bitrate_source": bitrate_source,
         "has_audio": bool(audios),
         "audio_stream_count": len(audios),
+        "video_stream_count": len(videos),
         "audio": audio,
     }
     missing = [k for k in ("width", "height", "fps", "codec") if not measured[k]]
@@ -218,8 +228,93 @@ def probe_media(path, ffprobe="ffprobe"):
     return measured
 
 
+def _video_packet_span(path, ffprobe):
+    """Fallback when a container has no video stream duration/start.
+    A format duration can describe an entirely different (longer) track.
+    Packet PTS plus duration establish the presentation-span edges without
+    another full-resolution video decode. Ambiguous data fails closed.
+    """
+    try:
+        proc = subprocess.run(
+            [ffprobe, "-v", "error", "-select_streams", "v:0",
+             "-show_packets", "-show_entries", "packet=pts_time,duration_time",
+             "-of", "json", str(path)], capture_output=True, text=True,
+            timeout=120, check=True)
+        if proc.stderr.strip():
+            raise ValueError()
+        first, end = math.inf, -math.inf
+        for packet in json.loads(proc.stdout)["packets"]:
+            pts, dur = float(packet["pts_time"]), float(packet["duration_time"])
+            if not math.isfinite(pts) or not math.isfinite(dur) or dur <= 0:
+                raise ValueError()
+            first, end = min(first, pts), max(end, pts + dur)
+        if not math.isfinite(first) or not math.isfinite(end) or end <= first:
+            raise ValueError()
+        return first, end - first
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError("video end unverified: stream duration missing and packet PTS span unavailable") from exc
+
+
+def _decoded_audio_timeline(path, ffprobe, timeout):
+    """Bounded inspection of the exact selected audio's decoded timestamps.
+
+    Decode frame metadata instead of trusting container duration: a discontinuity
+    inside the track can have an apparently correct start and end.
+    """
+    try:
+        proc = subprocess.run(
+            [ffprobe, "-v", "error", "-select_streams", "a:0", "-show_frames",
+             "-show_entries", "stream=sample_rate,time_base:frame=best_effort_timestamp_time,nb_samples",
+             "-of", "json", str(path)], capture_output=True, text=True,
+            timeout=timeout, check=True)
+        if proc.stderr.strip():
+            raise ValueError("audio frame probe reported decode errors")
+        data = json.loads(proc.stdout)
+        stream = data["streams"][0]
+        sample_rate = int(stream["sample_rate"])
+        time_base = float(Fraction(stream["time_base"]))
+        if sample_rate <= 0 or not 0 < time_base <= 0.005:
+            raise ValueError("unsupported audio sample rate or timestamp resolution")
+        frames = data["frames"]
+        if not frames:
+            raise ValueError("no decoded audio frames")
+        tolerance = max(0.002, 2 * time_base, 2 / sample_rate)
+        first = None
+        samples = 0
+        end = None
+        for frame in frames:
+            pts = float(frame["best_effort_timestamp_time"])
+            count = int(frame["nb_samples"])
+            if not math.isfinite(pts) or count <= 0:
+                raise ValueError("invalid audio sample count or timestamp")
+            if first is None:
+                first = pts
+            # Compare cumulative samples to PTS, so many small errors
+            # cannot accumulate into a large coverage gap or overlap.
+            expected = first + samples / sample_rate
+            if abs(pts - expected) > tolerance:
+                return {"continuous": False, "error":
+                        f"audio decoded timestamp gap/overlap at {pts:.3f}s",
+                        "first_pts_s": first, "sample_rate_hz": sample_rate}
+            samples += count
+            end = pts + count / sample_rate
+        return {"continuous": True, "first_pts_s": first, "end_pts_s": end,
+                "sample_rate_hz": sample_rate, "native_samples": samples,
+                "tolerance_s": tolerance}
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError,
+            TypeError, IndexError, ZeroDivisionError) as exc:
+        return {"continuous": False,
+                "error": f"audio decoded timeline unverified ({type(exc).__name__})"}
+
+
+def _audio_edge_tolerance(fps, sample_rate):
+    # AAC padding (up to two 1024-sample frames) plus ordinary video frame
+    # rounding; capped independently of the master length.
+    return min(0.25, max(0.08, 2 / fps, 2048 / sample_rate))
+
+
 def decode_and_measure_audio(path, has_audio=True, ffmpeg="ffmpeg",
-                             timeout=1800):
+                             timeout=1800, ffprobe="ffprobe"):
     """Fully decode the output once; measure loudness/true peak if audio.
 
     Returns {"decode_ok": bool, "decode_errors": [...],
@@ -227,9 +322,10 @@ def decode_and_measure_audio(path, has_audio=True, ffmpeg="ffmpeg",
              "error": str|None}. Failures are reported, never hidden:
     a missing/timing-out ffmpeg yields decode_ok=False with the reason.
     """
-    cmd = [ffmpeg, "-hide_banner", "-v", "info", "-i", str(path)]
+    cmd = [ffmpeg, "-nostdin", "-hide_banner", "-v", "info", "-xerror",
+           "-i", str(path), "-map", "0:v:0"]
     if has_audio:
-        cmd += ["-af", "loudnorm=print_format=json"]
+        cmd += ["-map", "0:a:0", "-af", "loudnorm=print_format=json"]
     cmd += ["-f", "null", "-"]
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True,
@@ -255,6 +351,8 @@ def decode_and_measure_audio(path, has_audio=True, ffmpeg="ffmpeg",
         "integrated_lufs": lufs,
         "true_peak_db": peak,
         "loudness_note": note,
+        "audio_timeline": (_decoded_audio_timeline(path, ffprobe, timeout)
+                           if has_audio and proc.returncode == 0 and not errors else None),
         "error": None if proc.returncode == 0 else
                  f"ffmpeg decode exited {proc.returncode}: "
                  f"{proc.stderr.strip()[-300:]}",
@@ -293,6 +391,13 @@ def evaluate_files(source_path, output_path, native_height=None, crop_width=None
     if result["issues"]:
         return result
     src, out = probed["source"], probed["output"]
+    if out.get("duration_source") == "container" or out["start_time"] is None:
+        try:
+            out["start_time"], out["duration"] = _video_packet_span(output_path, ffprobe)
+            out["duration_source"] = "video_packet_pts"
+        except ValueError as exc:
+            result["issues"].append(str(exc))
+            return result
     source = {"width": src["width"], "height": src["height"], "fps": src["fps"],
               "has_audio": src["has_audio"]}
     if native_height is not None:
@@ -313,34 +418,54 @@ def evaluate_files(source_path, output_path, native_height=None, crop_width=None
         if not out["duration"]:
             issues.append("output duration not measurable; cannot verify expected duration")
         else:
-            tolerance = max(0.5, 0.02 * expected_duration)
+            tolerance = 0.5  # fixed editorial timing slack, never a percentage of runtime
             if abs(out["duration"] - expected_duration) > tolerance:
                 issues.append(f"output duration {out['duration']:.2f}s deviates from "
                               f"expected {expected_duration:.2f}s by more than {tolerance:.2f}s")
     # Audio bounds: a present-but-truncated/offset track is a sync defect.
     if out["audio"]:
         a_dur, v_dur = out["audio"]["duration"], out["duration"]
-        if a_dur and v_dur and abs(a_dur - v_dur) > max(0.5, 0.02 * v_dur):
+        rate = out["audio"]["sample_rate"]
+        tolerance = _audio_edge_tolerance(out["fps"], rate) if rate and rate > 0 else 0.08
+        if a_dur is not None and v_dur is not None and abs(a_dur - v_dur) > tolerance:
             issues.append(f"audio duration {a_dur:.2f}s mismatches video "
                           f"duration {v_dur:.2f}s")
         a_start, v_start = out["audio"]["start_time"], out["start_time"]
         if a_start is not None and v_start is not None \
-                and abs(a_start - v_start) > 0.5:
+                and abs(a_start - v_start) > tolerance:
             issues.append(f"audio start {a_start:.2f}s offset from video "
-                          f"start {v_start:.2f}s by more than 0.5s")
+                          f"start {v_start:.2f}s by more than {tolerance:.3f}s")
     elif not allow_silent and not src["has_audio"]:
         issues.append("output has no audio stream and silent output was "
                       "not declared (--allow-silent)")
     # Full decode + loudness/true-peak measurement of the delivered file.
     measurement = decode_and_measure_audio(
         output_path, has_audio=out["has_audio"], ffmpeg=ffmpeg,
-        timeout=decode_timeout)
+        timeout=decode_timeout, ffprobe=ffprobe)
     result["audio_measurement"] = measurement
     result["decode_ok"] = measurement["decode_ok"]
     if not measurement["decode_ok"]:
         detail = measurement["error"] or "; ".join(measurement["decode_errors"][:3])
         issues.append(f"output failed full decode verification: {detail}")
-    if out["has_audio"] and not allow_silent:
+    if out["has_audio"]:
+        timeline = measurement.get("audio_timeline")
+        if not timeline or not timeline.get("continuous"):
+            issues.append((timeline or {}).get("error", "audio decoded timeline unverified"))
+        else:
+            try:
+                video_start = out["start_time"]
+                video_end = video_start + out["duration"]
+                audio_start, audio_end = timeline["first_pts_s"], timeline["end_pts_s"]
+                if not all(math.isfinite(x) for x in (video_start, video_end, audio_start, audio_end)):
+                    raise ValueError()
+                tolerance = _audio_edge_tolerance(out["fps"], timeline["sample_rate_hz"])
+                if abs(audio_start - video_start) > tolerance or abs(audio_end - video_end) > tolerance:
+                    issues.append("decoded audio start/end mismatch with video: "
+                                  f"audio {audio_start:.3f}–{audio_end:.3f}s, "
+                                  f"video {video_start:.3f}–{video_end:.3f}s "
+                                  f"(max {tolerance:.3f}s encoder/frame padding)")
+            except (TypeError, ValueError, KeyError, ZeroDivisionError):
+                issues.append("audio/video start/end timing unverified")
         verdict = validate_loudness(
             {"integrated_lufs": measurement["integrated_lufs"],
              "true_peak_db": measurement["true_peak_db"]},

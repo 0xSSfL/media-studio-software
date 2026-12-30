@@ -3,12 +3,26 @@
 Input JSON: {candidates:[{id,start,end,rank,selected}], reference:[{id,start,end}],
 random_windows:[{start,end,gem:bool|null}], cpu_seconds:float}
 Match = IoU>=0.3 or overlap>=50% of reference (greedy by rank)."""
-import json,sys
+import json,math,sys
 def ov(a,b): return max(0.0,min(a['end'],b['end'])-max(a['start'],b['start']))
 def iou(a,b):
  o=ov(a,b); u=(a['end']-a['start'])+(b['end']-b['start'])-o
  return o/u if u>0 else 0
+def _validate_windows(rows, name, require_ids=True):
+ if not isinstance(rows,list): raise ValueError(f"{name} must be an array")
+ seen=set()
+ for row in rows:
+  if not isinstance(row,dict): raise ValueError(f"{name} window must be an object")
+  a,b=row.get('start'),row.get('end')
+  if type(a) not in (int,float) or type(b) not in (int,float) or not math.isfinite(a) or not math.isfinite(b) or a<0 or b<=a:
+   raise ValueError(f"{name} windows require finite non-negative start and end > start")
+  if require_ids:
+   id_=row.get('id')
+   if not isinstance(id_,str) or not id_ or id_ in seen: raise ValueError(f"{name} IDs must be unique non-empty strings")
+   seen.add(id_)
 def score(d):
+ for n in ('candidates','reference','random_windows'):
+  _validate_windows(d.get(n,[]),n,require_ids=n!='random_windows')
  cands=sorted([c for c in d.get('candidates',[]) if c.get('selected')],key=lambda c:c.get('rank',999))
  refs=list(d.get('reference',[])); used=set(); hits=[]; fps=[]
  for c in cands:

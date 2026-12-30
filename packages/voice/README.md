@@ -21,7 +21,8 @@ package or its tests.
     `synthesize(request, transport, credential)`.
   - `prepare()` returns a credential-free `PreparedRequest` plan
     (method, URL, credential header *name*, body, estimate, warnings)
-    that is safe to log, diff and unit-test offline.
+    that may contain private dialogue and voice references; log only
+    redacted metadata. Unit tests remain offline.
   - `synthesize()` hands the plan plus a caller-supplied credential to
     a caller-supplied transport callable; the caller owns HTTP,
     retries, redirect policy and credential retrieval (env var /
@@ -121,3 +122,17 @@ end is intentionally independent from the last spoken cue. Its separate
 Fish S3 Pro free audition takes and voice IDs stay in the private
 production handoff and Obsidian, never in the repository. No provider
 credential is needed for this offline module or its test.
+
+### Production plan rights and timing
+
+`plan_lines(..., purpose="commercial")` is the conservative default. It
+requires affirmative current commercial rights and rejects Fish's free
+evaluation route, even for selected/locked voices and cached stems. Use
+`purpose="private-evaluation"` explicitly for selected/locked evaluation
+voices; the result records the purpose and does not imply release permission
+or authorize provider spending. Blocked plans expose no cached stem and cannot build a voice timeline.
+Cache keys include purpose, so an evaluation take cannot automatically be
+promoted to a commercial take. Older keys need explicit provenance review
+before rekeying; no existing approved stems are overwritten.
+Measured timeline durations, pauses and cue offsets must be finite, with
+positive line durations and bounded placeholder cue counts.
