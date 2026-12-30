@@ -1,0 +1,142 @@
+[
+  {
+    "frame": 1041,
+    "actor": "amin",
+    "source_pan": -0.135,
+    "actual_target_pan": -0.135,
+    "actual_error_px": 0.0,
+    "actual_support": "right",
+    "foot": "right",
+    "terminal": false
+  },
+  {
+    "frame": 1050,
+    "actor": "amin",
+    "source_pan": -0.183,
+    "actual_target_pan": -0.183,
+    "actual_error_px": 0.0,
+    "actual_support": "left",
+    "foot": "left",
+    "terminal": false
+  },
+  {
+    "frame": 1059,
+    "actor": "amin",
+    "source_pan": -0.031,
+    "actual_target_pan": -0.031,
+    "actual_error_px": 0.0,
+    "actual_support": "right",
+    "foot": "right",
+    "terminal": false
+  },
+  {
+    "frame": 1071,
+    "actor": "amin",
+    "source_pan": -0.073,
+    "actual_target_pan": -0.073,
+    "actual_error_px": 0.9873273175270177,
+    "actual_support": "left",
+    "foot": "left",
+    "terminal": true
+  },
+  {
+    "frame": 1084,
+    "actor": "amin",
+    "source_pan": 0.048,
+    "actual_target_pan": 0.048,
+    "actual_error_px": 0.0,
+    "actual_support": "right",
+    "foot": "right",
+    "terminal": false
+  },
+  {
+    "frame": 1084,
+    "actor": "hamza",
+    "source_pan": 0.38,
+    "actual_target_pan": 0.38,
+    "actual_error_px": 0.0,
+    "actual_support": "left",
+    "foot": "left",
+    "terminal": false
+  },
+  {
+    "frame": 1094,
+    "actor": "amin",
+    "source_pan": 0.011,
+    "actual_target_pan": 0.011,
+    "actual_error_px": 0.0,
+    "actual_support": "left",
+    "foot": "left",
+    "terminal": false
+  },
+  {
+    "frame": 1094,
+    "actor": "hamza",
+    "source_pan": 0.457,
+    "actual_target_pan": 0.457,
+    "actual_error_px": 0.0,
+    "actual_support": "right",
+    "foot": "right",
+    "terminal": false
+  },
+  {
+    "frame": 1103,
+    "actor": "hamza",
+    "source_pan": 0.301,
+    "actual_target_pan": 0.301,
+    "actual_error_px": 0.0,
+    "actual_support": "left",
+    "foot": "left",
+    "terminal": false
+  },
+  {
+    "frame": 1104,
+    "actor": "amin",
+    "source_pan": 0.128,
+    "actual_target_pan": 0.128,
+    "actual_error_px": 0.0,
+    "actual_support": "right",
+    "foot": "right",
+    "terminal": false
+  },
+  {
+    "frame": 1355,
+    "actor": "amin",
+    "source_pan": -0.064,
+    "actual_target_pan": -0.064,
+    "actual_error_px": 0.0,
+    "actual_support": "right",
+    "foot": "right",
+    "terminal": false
+  },
+  {
+    "frame": 1369,
+    "actor": "amin",
+    "source_pan": -0.118,
+    "actual_target_pan": -0.118,
+    "actual_error_px": 0.0,
+    "actual_support": "left",
+    "foot": "left",
+    "terminal": false
+  },
+  {
+    "frame": 1384,
+    "actor": "amin",
+    "source_pan": 0.03,
+    "actual_target_pan": 0.03,
+    "actual_error_px": 0.0,
+    "actual_support": "right",
+    "foot": "right",
+    "terminal": false
+  },
+  {
+    "frame": 1402,
+    "actor": "amin",
+    "source_pan": -0.024,
+    "actual_target_pan": -0.024,
+    "actual_error_px": 2.1440939686276175,
+    "actual_support": "right",
+    "foot": "left",
+    "terminal": true
+  }
+]

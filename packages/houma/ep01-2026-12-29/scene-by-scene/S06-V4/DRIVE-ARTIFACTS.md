@@ -1,0 +1,5 @@
+# Houma S06 End of Work V4
+- [Private review](https://drive.google.com/file/d/1aqfciE_Ykl0zJlD0M8GBkbaVNyE7z9RN/view) SHA 216bb2363d546945cadad65bba68890e713b16f296591642a864cf634bd3b44b; 1410f/58.75s. Owner review pending.
+- [Editable source](https://drive.google.com/file/d/16-L1YIvn5BJMtTnmUR7d5qFseBOtrYm-/view) SHA deeb4f5cae4871ddd5e667a8d404fdb256cf5c4d5f84b58c7710cce951692eb0.
+- [Audio and exact AV replay](https://drive.google.com/file/d/1oisDfEnwQOv6PcRLdafUwqGv8q-2I77t/view) SHA 38706e750572a58e589c540d9e1c565ec04b13db0c82c62cab157702512c03aa.
+- Native picture 1208 frames bit-exact V3, patched 202 for route/facing; 1410 frames/packet hashes and exact PTS; 25 final AV seeks. All original dialogue cue PCM spans exact, V3 shift retained, only actual contact Foley revised. Two independent actual chronological visual/route reviewers PASS, dense 8Hz and 2f doorway checks; native continuous playback/listening not certified. No redesign, no publication, no next scene until owner approval.
