@@ -1,0 +1,237 @@
+{
+  "scene": 6,
+  "frames": 1188,
+  "fps": 24,
+  "duration": 49.5,
+  "audio_samples": 2376000,
+  "cues": [
+    {
+      "scene": 6,
+      "id": "D075",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "دابا سالينا؟",
+      "start_f": 60,
+      "end_f": 87,
+      "start_sample": 120000,
+      "sample_count_48k": 52876,
+      "original_sample_count": 48579,
+      "original_sample_rate": 44100,
+      "sha256": "0366454dca84939d261acf25ca8937936f15fee867e4f09f75dadcff6280da34"
+    },
+    {
+      "scene": 6,
+      "id": "D076",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "باقا وحدة ما وجدناش ليها ورقة، وما غاديش نخليوها مخلّطة مع الباقي.",
+      "start_f": 96,
+      "end_f": 203,
+      "start_sample": 192000,
+      "sample_count_48k": 212485,
+      "original_sample_count": 195220,
+      "original_sample_rate": 44100,
+      "sha256": "5bcb0c5560121ce199755d2f85da247a7a153f5ee42d4d2cb3cb0ef9e59de386"
+    },
+    {
+      "scene": 6,
+      "id": "D077",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "نمشي نجيب الورقة، ما غاديش نخليك بوحدك.",
+      "start_f": 212,
+      "end_f": 327,
+      "start_sample": 424000,
+      "sample_count_48k": 228679,
+      "original_sample_count": 210098,
+      "original_sample_rate": 44100,
+      "sha256": "5f6c41b43dbba26a5a9de61ba71611c9e33a86e6d1fc8e5d141b4165857fadf1"
+    },
+    {
+      "scene": 6,
+      "id": "D078",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "ألو آ سي الطاهر، سمح ليا، باقي ما ساليتش.",
+      "start_f": 368,
+      "end_f": 460,
+      "start_sample": 736000,
+      "sample_count_48k": 183420,
+      "original_sample_count": 168517,
+      "original_sample_rate": 44100,
+      "sha256": "2b2facc7aafc89df8ac861ee1f9ff2ed416fb42ac14c2d57cfb920ca267e1dbf"
+    },
+    {
+      "scene": 6,
+      "id": "D079",
+      "speaker": "سي الطاهر",
+      "direction": "سي الطاهر، فالتلفون",
+      "text": "على راحتك آ ولدي. غير إلا قدرت تجي قبل ما يظلام الحال.",
+      "start_f": 469,
+      "end_f": 559,
+      "start_sample": 938000,
+      "sample_count_48k": 178050,
+      "original_sample_count": 163583,
+      "original_sample_rate": 44100,
+      "sha256": "49e57bdf850618e288b287fb55c0244e6ccb5237b54e6b3f3457946c5380e4ae"
+    },
+    {
+      "scene": 6,
+      "id": "D080",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "واخا، ندوز عندك ملي نوصل.",
+      "start_f": 568,
+      "end_f": 633,
+      "start_sample": 1136000,
+      "sample_count_48k": 128589,
+      "original_sample_count": 118141,
+      "original_sample_rate": 44100,
+      "sha256": "6af27d7d59c594bf5d884d4999e1e68ab3e127c371a13450db25e645222e6ce8"
+    },
+    {
+      "scene": 6,
+      "id": "D081",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "آ مول السر! مشى علينا الأتاي اليوم؟",
+      "start_f": 649,
+      "end_f": 738,
+      "start_sample": 1298000,
+      "sample_count_48k": 177944,
+      "original_sample_count": 163486,
+      "original_sample_rate": 44100,
+      "sha256": "dedffa93aadff0a5ce3fcddab79087cd32747a69b923a326cd4633f3ba4f6095"
+    },
+    {
+      "scene": 6,
+      "id": "D082",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "والله ما عرفت آش بغا مني.",
+      "start_f": 747,
+      "end_f": 802,
+      "start_sample": 1494000,
+      "sample_count_48k": 108590,
+      "original_sample_count": 99767,
+      "original_sample_rate": 44100,
+      "sha256": "fbdd0f752524101f4477ca5cdd3d21f061a8c218fe7e0360c0105d8ec1c3fc43"
+    },
+    {
+      "scene": 6,
+      "id": "D083",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "يالله آ مول العراضة، هزّ معايا هادي.",
+      "start_f": 811,
+      "end_f": 898,
+      "start_sample": 1622000,
+      "sample_count_48k": 172917,
+      "original_sample_count": 158867,
+      "original_sample_rate": 44100,
+      "sha256": "96b66c13df2646042058985978214e674034f4d234a51e6dfa0958343a3dbf1b"
+    },
+    {
+      "scene": 6,
+      "id": "D084",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "حتى لغدا آ حمزة، إن شاء الله.",
+      "start_f": 994,
+      "end_f": 1059,
+      "start_sample": 1988000,
+      "sample_count_48k": 129167,
+      "original_sample_count": 118672,
+      "original_sample_rate": 44100,
+      "sha256": "c680e0401c9662d934be5903a0c61851828b8b68faeef4d49e5afc17134d2c60"
+    },
+    {
+      "scene": 6,
+      "id": "D085",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "ما تعطينيش الوعد دابا، غير جي!",
+      "start_f": 1068,
+      "end_f": 1138,
+      "start_sample": 2136000,
+      "sample_count_48k": 138827,
+      "original_sample_count": 127547,
+      "original_sample_rate": 44100,
+      "sha256": "ba9cd6fb4e663dc312bc6aa413dd8fa1cefff08a73e1ff544c7363fb5b951cc1"
+    }
+  ],
+  "actions": [
+    {
+      "start_f": 0,
+      "end_f": 60,
+      "action": "establish"
+    },
+    {
+      "start_f": 87,
+      "end_f": 96,
+      "action": "reaction",
+      "after": "D075"
+    },
+    {
+      "start_f": 203,
+      "end_f": 212,
+      "action": "reaction",
+      "after": "D076"
+    },
+    {
+      "start_f": 327,
+      "end_f": 368,
+      "action": "phone-rings",
+      "after": "D077"
+    },
+    {
+      "start_f": 460,
+      "end_f": 469,
+      "action": "reaction",
+      "after": "D078"
+    },
+    {
+      "start_f": 559,
+      "end_f": 568,
+      "action": "reaction",
+      "after": "D079"
+    },
+    {
+      "start_f": 633,
+      "end_f": 649,
+      "action": "reaction",
+      "after": "D080"
+    },
+    {
+      "start_f": 738,
+      "end_f": 747,
+      "action": "reaction",
+      "after": "D081"
+    },
+    {
+      "start_f": 802,
+      "end_f": 811,
+      "action": "reaction",
+      "after": "D082"
+    },
+    {
+      "start_f": 898,
+      "end_f": 994,
+      "action": "finish-label-carry-close",
+      "after": "D083"
+    },
+    {
+      "start_f": 1059,
+      "end_f": 1068,
+      "action": "reaction",
+      "after": "D084"
+    },
+    {
+      "start_f": 1138,
+      "end_f": 1188,
+      "action": "farewell",
+      "after": "D085"
+    }
+  ],
+  "policy": "exact complete approved mono WAV resampled to stereo 48k without edits; frame aligned silence/action gaps"
+}

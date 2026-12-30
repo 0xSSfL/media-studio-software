@@ -1,0 +1,482 @@
+{
+  "frames": 1410,
+  "duration": 58.75,
+  "audio_samples": 2820000,
+  "original_wav_sha256": "7e1184dddf04d39a63bd73d04c208da4a3ccf6d5a24e85a5a46008847249cbc4",
+  "existing_ambient_asset_sha256": "e222b38022d3b0262b4d31a3f2fcdfc54aff36ffa9047ae2ec5b17ae1f2453b8",
+  "unchanged_original_pcm_prefix_samples": 1796000,
+  "unchanged_retimed_voice_region_samples": [
+    2360000,
+    2648000
+  ],
+  "original_voice_cues": [
+    {
+      "id": "D075",
+      "old_samples": [
+        120000,
+        172876
+      ],
+      "new_samples": [
+        120000,
+        172876
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D076",
+      "old_samples": [
+        192000,
+        404485
+      ],
+      "new_samples": [
+        192000,
+        404485
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D077",
+      "old_samples": [
+        424000,
+        652679
+      ],
+      "new_samples": [
+        424000,
+        652679
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D078",
+      "old_samples": [
+        736000,
+        919420
+      ],
+      "new_samples": [
+        736000,
+        919420
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D079",
+      "old_samples": [
+        938000,
+        1116050
+      ],
+      "new_samples": [
+        938000,
+        1116050
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D080",
+      "old_samples": [
+        1136000,
+        1264589
+      ],
+      "new_samples": [
+        1136000,
+        1264589
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D081",
+      "old_samples": [
+        1298000,
+        1475944
+      ],
+      "new_samples": [
+        1298000,
+        1475944
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D082",
+      "old_samples": [
+        1494000,
+        1602590
+      ],
+      "new_samples": [
+        1494000,
+        1602590
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D083",
+      "old_samples": [
+        1622000,
+        1794917
+      ],
+      "new_samples": [
+        1622000,
+        1794917
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D084",
+      "old_samples": [
+        1988000,
+        2117167
+      ],
+      "new_samples": [
+        2360000,
+        2489167
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    },
+    {
+      "id": "D085",
+      "old_samples": [
+        2136000,
+        2274827
+      ],
+      "new_samples": [
+        2508000,
+        2646827
+      ],
+      "pcm_exact": true,
+      "gain_change_db": 0,
+      "pitch_or_speed_change": false
+    }
+  ],
+  "before_farewell_added_frames": 186,
+  "after_farewell_added_frames": 36,
+  "foley": [
+    {
+      "frame": 898,
+      "kind": "step",
+      "pan": 0.696,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 899,
+      "kind": "step",
+      "pan": 0.311,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 905,
+      "kind": "step",
+      "pan": 0.906,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 906,
+      "kind": "step",
+      "pan": 0.54,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 920,
+      "kind": "step",
+      "pan": 0.828,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "final trailing foot contact",
+      "gain": 0.018
+    },
+    {
+      "frame": 920,
+      "kind": "step",
+      "pan": 0.46,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "final trailing foot contact",
+      "gain": 0.018
+    },
+    {
+      "frame": 942,
+      "kind": "setdown",
+      "pan": 0.695,
+      "detail": "carton meets raised cabinet top y282"
+    },
+    {
+      "frame": 956,
+      "kind": "step",
+      "pan": 0.737,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 976,
+      "kind": "step",
+      "pan": -0.21,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 982,
+      "kind": "step",
+      "pan": -0.119,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 989,
+      "kind": "step",
+      "pan": -0.313,
+      "actor": "amin",
+      "foot": "left",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1000,
+      "kind": "cloth",
+      "pan": -0.484,
+      "detail": "bag handle grasp"
+    },
+    {
+      "frame": 1000,
+      "kind": "step",
+      "pan": -0.219,
+      "actor": "amin",
+      "foot": "right",
+      "detail": "final trailing foot contact",
+      "gain": 0.018
+    },
+    {
+      "frame": 1028,
+      "kind": "cloth",
+      "pan": -0.373,
+      "detail": "bag strap settled on shoulder"
+    },
+    {
+      "frame": 1041,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "right",
+      "pan": -0.135,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1050,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "left",
+      "pan": -0.183,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1059,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "right",
+      "pan": -0.031,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1071,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "left",
+      "pan": -0.073,
+      "detail": "final trailing contact",
+      "gain": 0.018
+    },
+    {
+      "frame": 1084,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "right",
+      "pan": 0.048,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1084,
+      "kind": "step",
+      "actor": "hamza",
+      "foot": "left",
+      "pan": 0.38,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1094,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "left",
+      "pan": 0.011,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1094,
+      "kind": "step",
+      "actor": "hamza",
+      "foot": "right",
+      "pan": 0.457,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1103,
+      "kind": "step",
+      "actor": "hamza",
+      "foot": "left",
+      "pan": 0.301,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1104,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "right",
+      "pan": 0.128,
+      "detail": "planted directional support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1127,
+      "kind": "step",
+      "pan": 0.143,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1136,
+      "kind": "step",
+      "pan": 0.063,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "final trailing foot contact",
+      "gain": 0.018
+    },
+    {
+      "frame": 1148,
+      "kind": "step",
+      "pan": 0.228,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1157,
+      "kind": "step",
+      "pan": 0.148,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1165,
+      "kind": "step",
+      "pan": 0.313,
+      "actor": "hamza",
+      "foot": "right",
+      "detail": "planted support transition",
+      "gain": 0.018
+    },
+    {
+      "frame": 1176,
+      "kind": "door",
+      "pan": 0.173,
+      "detail": "door closes on actual jamb"
+    },
+    {
+      "frame": 1176,
+      "kind": "step",
+      "pan": 0.233,
+      "actor": "hamza",
+      "foot": "left",
+      "detail": "final trailing foot contact",
+      "gain": 0.018
+    },
+    {
+      "frame": 1355,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "right",
+      "pan": -0.064,
+      "detail": "planted directional support transition",
+      "gain": 0.026
+    },
+    {
+      "frame": 1369,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "left",
+      "pan": -0.118,
+      "detail": "planted directional support transition",
+      "gain": 0.026
+    },
+    {
+      "frame": 1384,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "right",
+      "pan": 0.03,
+      "detail": "planted directional support transition",
+      "gain": 0.026
+    },
+    {
+      "frame": 1402,
+      "kind": "step",
+      "actor": "amin",
+      "foot": "left",
+      "pan": -0.024,
+      "detail": "final trailing contact",
+      "gain": 0.026
+    }
+  ],
+  "mix_peak_dbfs": -1.5860682787272733,
+  "gap_rms_dbfs": -42.347289309742266,
+  "tail_rms_dbfs": -42.84282882289883,
+  "aac_correlation": 0.9998557374709922,
+  "wav_sha256": "6305c8f249436dea885d65ed00e45e4651d9169431145cd4854d470d33229502",
+  "aac_sha256": "44406f534dbb4ac914e1043eef5a488185fd2eae33b27bbb0ba61938be644c1b",
+  "new_tts_music_or_spend": false
+}

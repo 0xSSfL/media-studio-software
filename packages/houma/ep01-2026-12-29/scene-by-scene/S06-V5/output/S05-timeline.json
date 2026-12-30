@@ -1,0 +1,237 @@
+{
+  "scene": 5,
+  "frames": 1237,
+  "fps": 24,
+  "duration": 51.541666666666664,
+  "audio_samples": 2474000,
+  "cues": [
+    {
+      "scene": 5,
+      "id": "D064",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "ها آ خويا، مّا عطتني جوج. خذ وحدة.",
+      "start_f": 48,
+      "end_f": 116,
+      "start_sample": 96000,
+      "sample_count_48k": 134625,
+      "original_sample_count": 123686,
+      "original_sample_rate": 44100,
+      "sha256": "bbcec1cb1f7b6bbb9bed97a67d80ad5514e7817fc1350e73318bd25bdf2be99c"
+    },
+    {
+      "scene": 5,
+      "id": "D065",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "الله يخليها! عارفة بلي ما بقيتيش بوحدك هنا؟",
+      "start_f": 125,
+      "end_f": 208,
+      "start_sample": 250000,
+      "sample_count_48k": 164819,
+      "original_sample_count": 151427,
+      "original_sample_rate": 44100,
+      "sha256": "2f9f51a44ebc82d804b2ed3245a16449e30bb21ab153a5b8d7ed69429160229c"
+    },
+    {
+      "scene": 5,
+      "id": "D066",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "عارفة بلي نقدر ناكلهم بجوج، ولكن هاك قبل ما نبدّل رأيي.",
+      "start_f": 217,
+      "end_f": 331,
+      "start_sample": 434000,
+      "sample_count_48k": 226952,
+      "original_sample_count": 208512,
+      "original_sample_rate": 44100,
+      "sha256": "e19ac6a7bc1faab6d3c9d4832210a824f631bfac9f7236aa53fdacd12b7837b7"
+    },
+    {
+      "scene": 5,
+      "id": "D067",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "آه نسيت ما قلت ليك، سي الطاهر شرا واحد البيكالة.",
+      "start_f": 359,
+      "end_f": 455,
+      "start_sample": 718000,
+      "sample_count_48k": 191205,
+      "original_sample_count": 175669,
+      "original_sample_rate": 44100,
+      "sha256": "caf6fbbb2fab76afc515b688fd192052ea15887a125f3c302425350bb36f12f2"
+    },
+    {
+      "scene": 5,
+      "id": "D068",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "آ السي الطاهر جارك؟",
+      "start_f": 464,
+      "end_f": 527,
+      "start_sample": 928000,
+      "sample_count_48k": 124091,
+      "original_sample_count": 114008,
+      "original_sample_rate": 44100,
+      "sha256": "190d4a3f0f654a69ea1b7b51f043124004815da68c8623f6ef2a58d53413afc5"
+    },
+    {
+      "scene": 5,
+      "id": "D069",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "إييه، هو. قالي دوز عندي ملي ترجع، بغيتك فواحد القضية. وما بغا يقول ليا شنو.",
+      "start_f": 536,
+      "end_f": 687,
+      "start_sample": 1072000,
+      "sample_count_48k": 300960,
+      "original_sample_count": 276507,
+      "original_sample_rate": 44100,
+      "sha256": "fea4fe7e6a0f7e9ee22f6fcc2a3763cc514873cc39b523796180bd8f7c1f2225"
+    },
+    {
+      "scene": 5,
+      "id": "D070",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "يمكن باغيك تشهد ليه على شي بيع وشرا.",
+      "start_f": 696,
+      "end_f": 771,
+      "start_sample": 1392000,
+      "sample_count_48k": 148292,
+      "original_sample_count": 136243,
+      "original_sample_rate": 44100,
+      "sha256": "d10b109e192fefa09c70aeafb1c1e36eb6ec3508c9ace58e2cfc208ac63949d3"
+    },
+    {
+      "scene": 5,
+      "id": "D071",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "قال ليا جي بوحدك. قلت ليه نجيب العُدّة، قال لا.",
+      "start_f": 780,
+      "end_f": 870,
+      "start_sample": 1560000,
+      "sample_count_48k": 178454,
+      "original_sample_count": 163954,
+      "original_sample_rate": 44100,
+      "sha256": "9925e06cad95a3b72e4c1b00a2dfda42f53bdd78dfae6f3b35c5f04ceff36283"
+    },
+    {
+      "scene": 5,
+      "id": "D072",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "آش هاد السر! لعشية عيّط ليا إلا احتجتي شي محامي.",
+      "start_f": 879,
+      "end_f": 983,
+      "start_sample": 1758000,
+      "sample_count_48k": 206203,
+      "original_sample_count": 189449,
+      "original_sample_rate": 44100,
+      "sha256": "fb0c435789d917fcbb4ae6e4d74a13e49b724781f1ff468d1b5ad03229295223"
+    },
+    {
+      "scene": 5,
+      "id": "D073",
+      "speaker": "أمين",
+      "direction": "أمين",
+      "text": "آ المحامي، حلّ ليا هاد القريعة بعدا.",
+      "start_f": 992,
+      "end_f": 1068,
+      "start_sample": 1984000,
+      "sample_count_48k": 150320,
+      "original_sample_count": 138106,
+      "original_sample_rate": 44100,
+      "sha256": "c90df2daddca10bb7de5b678817b568cf36c3e4afa20cf3a3324b2c30d7bec32"
+    },
+    {
+      "scene": 5,
+      "id": "D074",
+      "speaker": "حمزة",
+      "direction": "حمزة",
+      "text": "هادي بلا فلوس، ولكن الأتاي باقي فذمّتك.",
+      "start_f": 1077,
+      "end_f": 1159,
+      "start_sample": 2154000,
+      "sample_count_48k": 162838,
+      "original_sample_count": 149607,
+      "original_sample_rate": 44100,
+      "sha256": "2483eef48db52b6a52690db1079496b79cccdff2626105e757bf7a30fe3baaa9"
+    }
+  ],
+  "actions": [
+    {
+      "start_f": 0,
+      "end_f": 48,
+      "action": "establish"
+    },
+    {
+      "start_f": 116,
+      "end_f": 125,
+      "action": "reaction",
+      "after": "D064"
+    },
+    {
+      "start_f": 208,
+      "end_f": 217,
+      "action": "reaction",
+      "after": "D065"
+    },
+    {
+      "start_f": 331,
+      "end_f": 359,
+      "action": "share-bread",
+      "after": "D066"
+    },
+    {
+      "start_f": 455,
+      "end_f": 464,
+      "action": "reaction",
+      "after": "D067"
+    },
+    {
+      "start_f": 527,
+      "end_f": 536,
+      "action": "reaction",
+      "after": "D068"
+    },
+    {
+      "start_f": 687,
+      "end_f": 696,
+      "action": "reaction",
+      "after": "D069"
+    },
+    {
+      "start_f": 771,
+      "end_f": 780,
+      "action": "reaction",
+      "after": "D070"
+    },
+    {
+      "start_f": 870,
+      "end_f": 879,
+      "action": "reaction",
+      "after": "D071"
+    },
+    {
+      "start_f": 983,
+      "end_f": 992,
+      "action": "reaction",
+      "after": "D072"
+    },
+    {
+      "start_f": 1068,
+      "end_f": 1077,
+      "action": "reaction",
+      "after": "D073"
+    },
+    {
+      "start_f": 1159,
+      "end_f": 1237,
+      "action": "open-bottle-return",
+      "after": "D074"
+    }
+  ],
+  "policy": "exact complete approved mono WAV resampled to stereo 48k without edits; frame aligned silence/action gaps"
+}
