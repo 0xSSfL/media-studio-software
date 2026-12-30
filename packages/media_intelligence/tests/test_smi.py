@@ -240,6 +240,20 @@ class TestVideo(unittest.TestCase):
             # freezedetect under-reports a freeze running to EOF (known limit)
             self.assertIsNotNone(d["loudness_lufs"])
             self.assertGreaterEqual(d["freeze_fraction"], 0.5)
+            self.assertTrue(d["has_audio"])
+
+    def test_silent_video_is_labelled_gap_not_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            vid = Path(td) / "silent.mp4"
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y",
+                 "-f", "lavfi", "-i", "color=black:s=320x180:r=10:d=1",
+                 str(vid)], check=True)
+            env = smi("video", str(vid))
+            self.assertFalse(env["data"]["has_audio"])
+            self.assertIsNone(env["data"]["loudness_lufs"])
+            self.assertTrue(any("no audio stream" in x
+                                for x in env["limitations"]))
 
 
 if __name__ == "__main__":
