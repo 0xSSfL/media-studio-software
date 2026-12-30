@@ -1,0 +1,255 @@
+{
+ "V2_bag_retained_from_V1": {
+  "support_changes_including_first": [
+   939,
+   942,
+   944,
+   946
+  ],
+  "intervals": [
+   3,
+   2,
+   2
+  ],
+  "first_root_inside": null,
+  "planted_outside": [],
+  "lead_exchanges": [],
+  "both_ankles_moving": [
+   939,
+   942,
+   944,
+   946
+  ]
+ },
+ "V3_bag": {
+  "support_changes_including_first": [
+   965,
+   976,
+   982,
+   989
+  ],
+  "intervals": [
+   11,
+   6,
+   7
+  ],
+  "first_root_inside": null,
+  "planted_outside": [],
+  "lead_exchanges": [],
+  "both_ankles_moving": [
+   976,
+   989
+  ]
+ },
+ "S02_reference": {
+  "support_changes_including_first": [
+   2065,
+   2082
+  ],
+  "intervals": [
+   17
+  ],
+  "first_root_inside": null,
+  "planted_outside": [],
+  "lead_exchanges": [],
+  "both_ankles_moving": []
+ },
+ "V3_door": {
+  "support_changes_including_first": [
+   1029,
+   1044,
+   1054,
+   1063,
+   1073,
+   1082,
+   1091,
+   1101
+  ],
+  "intervals": [
+   15,
+   10,
+   9,
+   10,
+   9,
+   9,
+   10
+  ],
+  "first_root_inside": [
+   1092,
+   645.78
+  ],
+  "planted_outside": [
+   [
+    1092,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1093,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1094,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1095,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1096,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1097,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1098,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1099,
+    "left",
+    621.2,
+    410.4
+   ],
+   [
+    1100,
+    "left",
+    621.2,
+    410.4
+   ]
+  ],
+  "lead_exchanges": [],
+  "both_ankles_moving": [
+   1044,
+   1063,
+   1082,
+   1101
+  ]
+ },
+ "V4_door": {
+  "support_changes_including_first": [
+   1029,
+   1041,
+   1050,
+   1059,
+   1072,
+   1084,
+   1094,
+   1104
+  ],
+  "intervals": [
+   12,
+   9,
+   9,
+   13,
+   12,
+   10,
+   10
+  ],
+  "first_root_inside": [
+   1108,
+   697.97
+  ],
+  "planted_outside": [],
+  "lead_exchanges": [],
+  "both_ankles_moving": [
+   1029,
+   1041,
+   1050,
+   1059,
+   1071,
+   1072,
+   1084,
+   1104
+  ]
+ },
+ "V3_out": {
+  "support_changes_including_first": [
+   1337,
+   1358,
+   1369,
+   1381
+  ],
+  "intervals": [
+   21,
+   11,
+   12
+  ],
+  "first_root_inside": null,
+  "planted_outside": [],
+  "lead_exchanges": [],
+  "both_ankles_moving": []
+ },
+ "V4_out": {
+  "support_changes_including_first": [
+   1337,
+   1355,
+   1369,
+   1384
+  ],
+  "intervals": [
+   18,
+   14,
+   15
+  ],
+  "first_root_inside": null,
+  "planted_outside": [],
+  "lead_exchanges": [],
+  "both_ankles_moving": [
+   1355,
+   1384
+  ]
+ },
+ "study_out": {
+  "support_changes_including_first": [],
+  "intervals": [],
+  "first_root_inside": null,
+  "planted_outside": [],
+  "lead_exchanges": [
+   1365,
+   1376,
+   1396
+  ],
+  "both_ankles_moving": []
+ },
+ "max_ankle_error": 0.0,
+ "max_strap_error": 5.684341886080802e-14,
+ "V4_step_cue_6frame_hold_px": [
+  [
+   1355,
+   "right",
+   0.0
+  ],
+  [
+   1369,
+   "left",
+   0.0
+  ],
+  [
+   1384,
+   "right",
+   0.0
+  ],
+  [
+   1402,
+   "left",
+   0.0
+  ]
+ ]
+}

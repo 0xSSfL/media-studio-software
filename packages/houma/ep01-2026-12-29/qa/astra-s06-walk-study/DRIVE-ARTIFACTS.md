@@ -1,0 +1,5 @@
+# Isolated Astra S06 V4 walk study (NOT accepted production)
+- [Comparison](https://drive.google.com/file/d/1n3Q31uK1PDmCIWDybyTSGtoH91vm-l9K/view), SHA decb8727511a1c6388c2fca206f6027b41d29eb5867b70064de178caaf9d413b.
+- [Native study](https://drive.google.com/file/d/13xzGqC3B7X4WoZ5tEXaFIwJcg03Cg6Cd/view), SHA 9383bc68d7df2ad28e2dc473e39f6ebb7a275da6d0d7894515590b45435515bc.
+- [Original unmodified editable QA kit](https://drive.google.com/file/d/1nLiZTUhaznHE2MAfjBSh0jAsdMMXMbel/view), SHA 400ade3c45a749c7e2c1be67e4f2900637003003e19ac6b2758c8db466fbc7a3; contains exact encoded MP4s and original unnormalized SHA manifest. Source-only copy normalizes trailing whitespace without AST changes; sha256.txt refers to original full kit, not this normalized source-only subset.
+- Parent independently verified original ZIP/checksums, reran recheck.py exact checks.json and decoded audio alignment correlation 0.999999871. V4 remains private review, profile study awaits owner feedback. Do not integrate automatically.
