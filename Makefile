@@ -11,9 +11,10 @@ test:
 scan-secrets:
 	$(PY) tools/scan_secrets.py
 
-# Offline portable capability checks only; no Blender render, live stream,
+# Active offline capability checks only; historical tests are in the frozen archive.
+# No Blender render, live stream,
 # network model download, or voice provider invocation.
-CAPABILITY_TEST_DIRS := capabilities/oidn-cpu-adapter/tests capabilities/stance-contact/tests capabilities/v2-live-correction-runner capabilities/amin-v6-expression-proof capabilities/clipper-best-moments-benchmark
+CAPABILITY_TEST_DIRS := capabilities/clipper-best-moments-benchmark
 test-capabilities:
 	@for d in $(CAPABILITY_TEST_DIRS); do \
 		echo "== $$d"; \

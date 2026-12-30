@@ -1,4 +1,0 @@
-00.png pixel-exact 26.409 -> 31.574 seconds
-01.png pixel-exact 18.87 -> 2.744 seconds
-02.png pixel-exact 21.344 -> 7.771 seconds
-TOTAL render-op 66.62292279500025 42.088532945000225

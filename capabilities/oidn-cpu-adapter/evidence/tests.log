@@ -1,8 +1,0 @@
-test_axis_color_roundtrip (test_adapter.Test.test_axis_color_roundtrip) ... ok
-test_input_overwrite_rejected (test_adapter.Test.test_input_overwrite_rejected) ... ok
-test_truncated_pfm (test_adapter.Test.test_truncated_pfm) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.028s
-
-OK

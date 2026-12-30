@@ -8,7 +8,7 @@
 - [Regional visual QA](../packages/media_intelligence/TEMPORAL-REGIONS.md) and [audio QA](../packages/media_intelligence/AUDIO-REGIONS.md)
 - [Contact-first motion](../packages/houma/docs/CONTACT-FIRST-MOTION.md), [body performance](../packages/houma/docs/BODY-PERFORMANCE.md), [view keys](../packages/houma/docs/VIEW-KEY-PERFORMANCE.md), [scene scale](../packages/houma/docs/SCENE-SCALE-GATE.md)
 - [Clip Studio](../packages/clipping/src/clip_studio/README.md) and [dual-ASR development router](../packages/clipping/src/asr_router/README.md)
-- [Opt-in capability archive](../capabilities/README.md)
+- [Active capabilities and archive catalogue](../capabilities/README.md) · [Frozen history and recovery](ARCHIVE.md)
 
 ## Engineering
 - [Installation](install.md) · [Recovery](recovery.md) · [Agent tools](agent-tools.md) · [Provenance](provenance.md)

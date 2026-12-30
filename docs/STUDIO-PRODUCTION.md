@@ -21,7 +21,7 @@ Director R1c is the selected S01–S06 foundation, not a complete episode. [Epis
 - Isolate changes in a feature branch; preserve old revisions and keep experiments opt-in. Avoid overlapping edits; inspect remote base and PR changes, reconcile competing fixes without regressing either.
 - Run relevant focused tests, `make test`, `make test-capabilities` for the offline opt-in tools, `make scan-secrets` and `git diff --check`. For animation, render and inspect the actual result too. Record measured before/after and limitations. No tests against live external accounts without authorization.
 - Link exact scene/version/approval state, source and dependency hashes in the PR, production index, and Obsidian. Open a review PR; merge only when the owner authorizes and applicable checks pass. Merging source never authorizes publication, spending, deployments or starting live watchers.
-- Historical Blender experiments and resource-heavy research remain source-only, opt-in capabilities. Use the shared cartoon pipeline by default. Licensing/provider restrictions and rights are separate from technical readiness.
+- Historical Blender experiments, superseded scene-source copies and detailed reports remain in the immutable [archive branch](ARCHIVE.md). Keep main clean: active reusable components only, exact historical recovery and binary dependencies outside the active tree. Use the shared cartoon pipeline by default. Licensing/provider restrictions and rights are separate from technical readiness.
 
 ## Data boundaries
 

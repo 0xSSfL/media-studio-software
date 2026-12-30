@@ -5,7 +5,7 @@ Private, owner-controlled toolkit for producing and reviewing original cartoons,
 ## Start here
 
 - [Documentation index](docs/README.md)
-- [Studio workflow and quality gates](docs/STUDIO-PRODUCTION.md)
+- [Studio workflow and quality gates](docs/STUDIO-PRODUCTION.md) · [Historical source and optimization archive](docs/ARCHIVE.md)
 - [Houma EP01 — current production](packages/houma/ep01-2026-12-29/README.md): **The Invitation, Director R1c** is the owner-selected S01–S06 foundation. S07–S08 are separate review work, not approved or published.
 - [Private Drive production index](https://drive.google.com/file/d/1QvsEWOfPIwD8Gt0U7sB-OCIDDntrl_gf/view) — current videos, editable source and recovery links.
 
@@ -19,7 +19,7 @@ Private, owner-controlled toolkit for producing and reviewing original cartoons,
 | Media intelligence | Catalogue analysis, forensic QA, AV regional diagnostics, language and caption tools | [Media intelligence](packages/media_intelligence/README.md) |
 | Voice | Provider-neutral voice catalogue, approved pronunciation, timing, cache and selective generation | [Voice](packages/voice/README.md) |
 | Channel profiles | Versioned channel-specific configuration and validator | [Channel profiles](packages/channel_profiles/README.md) |
-| Capabilities lab | Preserved optimization source, benchmark runners, reusable proofs and historical 3D experiments; opt-in only | [Capabilities](capabilities/README.md) |
+| Capabilities lab | Active benchmark and links to the frozen optimization archive | [Capabilities](capabilities/README.md) |
 
 ## Quick start
 
@@ -27,7 +27,7 @@ Python 3.12, FFmpeg/ffprobe, and package-specific optional dependencies. See [in
 
 ```bash
 make test
-make test-capabilities  # optional offline optimization tests (NumPy where required)
+make test-capabilities  # current offline benchmark checks
 make scan-secrets
 ```
 

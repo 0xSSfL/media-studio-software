@@ -2,7 +2,7 @@
 
 ## Current consolidation (30 December 2026)
 
-The dated inventory below is a historical baseline, not the current full feature count. The consolidation retains the Houma movement/voice/scene source archive, Director R1c, contact-first body/arm/view/scale helpers, Clip Studio scripts, clipping quality and candidate-boundary fixes, streaming AV QA plus regional temporal/audio diagnostics, dual-ASR development router, and the separate [opt-in capability archive](../capabilities/README.md) for historical optimization proofs. See [Studio workflow](STUDIO-PRODUCTION.md) and [current Houma](../packages/houma/ep01-2026-12-29/README.md). These do not turn historical/experimental capabilities into production-certified or deployed features.
+The dated inventory below is a historical baseline, not the current full feature count. The active code retains Houma movement/voice tooling and Director R1c, contact-first body/arm/view/scale helpers, Clip Studio scripts, clipping quality and candidate-boundary fixes, streaming AV QA plus regional temporal/audio diagnostics, dual-ASR development router, and the separate [frozen archive](ARCHIVE.md) for exact scene history and historical optimization proofs. See [Studio workflow](STUDIO-PRODUCTION.md) and [current Houma](../packages/houma/ep01-2026-12-29/README.md). These do not turn historical/experimental capabilities into production-certified or deployed features.
 
 ## Historical inventory (25 December 2026)
 
