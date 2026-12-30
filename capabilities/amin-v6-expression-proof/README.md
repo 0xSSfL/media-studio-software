@@ -32,4 +32,3 @@ verify.py reads jobs.json beside the script and writes a new qa.json there. The 
 ## Provenance
 
 [CharMorph-Vitruvian config](https://github.com/Upliner/CharMorph-Vitruvian/blob/c252d1fc7f00ba59d87b66b3d32fa3471fc6ee44/config.yaml) credits Sean Buckley, Olaf Delgado-Friedrichs and additional contributors. Published CC0 for Vitruvian, including the author's morphs and blendshapes. The selected original [L3 data](https://github.com/Upliner/CharMorph-Vitruvian/tree/c252d1fc7f00ba59d87b66b3d32fa3471fc6ee44/morphs/L3) are indexed by filename, Git blob ID, SHA256 and size in pins.json. The checks used the recovered tree, bounded ZIP contents and NumPy allow_pickle=False. No hair package, add-on code, weights or runtime was imported from either proposed plugin. Prior V6 preserves Namuhekam's CC0 polo and existing private art. Keep this work private.
-

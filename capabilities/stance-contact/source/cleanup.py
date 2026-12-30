@@ -43,7 +43,7 @@ def desired(f,s):
     return 0.,0.,0.,None,None
 def evaluate():
     bpy.context.view_layer.update();o=shoe.evaluated_get(bpy.context.evaluated_depsgraph_get());m=o.to_mesh()
-    a=np.array([tuple(o.matrix_world@v.co) for v in m.vertices]);o.to_mesh_clear()
+    a=np.array([tuple(o.matrix_world @ v.co) for v in m.vertices]);o.to_mesh_clear()
     assert len(a)==len(neutral);return a
 def bone(name):return rig.pose.bones[name]
 def head(name):return bone(name).head.copy()

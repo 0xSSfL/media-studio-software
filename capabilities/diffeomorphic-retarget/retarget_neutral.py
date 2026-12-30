@@ -26,7 +26,7 @@ scene.frame_start=round(act.frame_range[0]);scene.frame_end=round(act.frame_rang
 frames=[]
 for f in range(scene.frame_start,scene.frame_end+1):
  scene.frame_set(f)
- coords={n:list(rig.matrix_world@rig.pose.bones[n].head) for n in ['root','head','foot.L','foot.R','toe1-1.L','toe1-1.R','wrist.L','wrist.R']}
+ coords={n:list(rig.matrix_world @ rig.pose.bones[n].head) for n in ['root','head','foot.L','foot.R','toe1-1.L','toe1-1.R','wrist.L','wrist.R']}
  frames.append({'f':f,'coords':coords})
 print("ROOT EXCURSION",[max(x["coords"]["root"][i] for x in frames)-min(x["coords"]["root"][i] for x in frames) for i in range(3)],flush=True)
 act.name='CMU_104_02_NeutralWalk_Houma_native_test'

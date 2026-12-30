@@ -25,4 +25,3 @@ res=dict(warm_s=[round(r['render_s'],4)for r in ra],cold_s=[round(r['render_s'],
 print(json.dumps(res,indent=1))
 assert not any(d[0] for d in res['cold_warm_deltas'])
 assert res['vs_neutral'][-1][0]==0 and all(d[0] for d in res['vs_neutral'][1:7])
-

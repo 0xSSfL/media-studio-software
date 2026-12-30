@@ -8,8 +8,8 @@ results=[]
 for f in range(60,108):
  scene.frame_set(f); dg=bpy.context.evaluated_depsgraph_get()
  o=shoe.evaluated_get(dg);m=o.to_mesh()
- a=[o.matrix_world@v.co for v in m.vertices]
- foot={s:rig.matrix_world@rig.pose.bones['foot.'+s].head for s in ('L','R')}
+ a=[o.matrix_world @ v.co for v in m.vertices]
+ foot={s:rig.matrix_world @ rig.pose.bones['foot.'+s].head for s in ('L','R')}
  groups={s:[] for s in ('L','R')}
  for v in a:
   groups[min(foot,key=lambda s:(v-foot[s]).length_squared)].append(v)

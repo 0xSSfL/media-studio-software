@@ -4,7 +4,7 @@ from pathlib import Path
 P=Path(__file__).resolve().parents[1]
 s=bpy.context.scene;r=next(o for o in s.objects if o.type=='ARMATURE');shoe=next(o for o in s.objects if o.type=='MESH' and 'shoe volume fitting' in o.name)
 def evaluated():
- o=shoe.evaluated_get(bpy.context.evaluated_depsgraph_get());m=o.to_mesh();co=[tuple(o.matrix_world@v.co) for v in m.vertices];edges=[tuple(e.vertices) for e in m.edges];o.to_mesh_clear();return co,edges
+ o=shoe.evaluated_get(bpy.context.evaluated_depsgraph_get());m=o.to_mesh();co=[tuple(o.matrix_world @ v.co) for v in m.vertices];edges=[tuple(e.vertices) for e in m.edges];o.to_mesh_clear();return co,edges
 s.frame_set(0);co,edges=evaluated()
 graph=[[] for i in co]
 for a,b in edges:graph[a].append(b);graph[b].append(a)

@@ -20,7 +20,7 @@ def uv_world(obj):
  for poly in obj.data.polygons:
   n=poly.normal;axis=max(range(3),key=lambda i:abs(n[i]))
   for li in poly.loop_indices:
-   co=obj.matrix_world@obj.data.vertices[obj.data.loops[li].vertex_index].co
+   co=obj.matrix_world @ obj.data.vertices[obj.data.loops[li].vertex_index].co
    if axis==1: u=co.x*(-1 if n.y>0 else 1);v=co.z
    elif axis==0: u=co.y*(1 if n.x>0 else -1);v=co.z
    else: u=co.x*(1 if n.z>0 else -1);v=co.y

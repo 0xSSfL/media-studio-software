@@ -1,5 +1,11 @@
 # Capability inventory — media-studio-software
 
+## Current consolidation (30 December 2026)
+
+The dated inventory below is a historical baseline, not the current full feature count. The consolidation retains the Houma movement/voice/scene source archive, Director R1c, contact-first body/arm/view/scale helpers, Clip Studio scripts, clipping quality and candidate-boundary fixes, streaming AV QA plus regional temporal/audio diagnostics, dual-ASR development router, and the separate [opt-in capability archive](../capabilities/README.md) for historical optimization proofs. See [Studio workflow](STUDIO-PRODUCTION.md) and [current Houma](../packages/houma/ep01-2026-12-29/README.md). These do not turn historical/experimental capabilities into production-certified or deployed features.
+
+## Historical inventory (25 December 2026)
+
 Honest status as of 2026-12-25 (Dot/Houma continuation: production modules imported into packages/houma/dot/ + native H/V substitute-plate proof render; baseline at dacbc6a was 191 tests), from actual code in this repo. Handoff-only capabilities are labelled as such and never counted as in-repo proof.
 Classes: **implemented+tested** (code + passing tests + real invocation),
 **implemented-unverified** (code exists, not proven operationally),

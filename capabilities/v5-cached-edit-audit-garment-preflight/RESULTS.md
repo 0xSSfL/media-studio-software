@@ -46,4 +46,3 @@ Quick cage scan 3.093 s wall (0.383 s inside script, 0.259 GiB peak). It flagged
 2. For creation, keep the proven rest skeleton, support and phone mechanics separate. Build one identity-specific, artist-authored head and fitted cap, curl and polo components with reusable attachment points. Approve appearance individually before binding. Preserve rest proportions or re-solve and recheck contacts, lids, gaze and f443 dismiss. No validated automatic likeness solver emerged. This is a production recommendation with no measured labor saving yet.
 
 The native production entry used here is the exact saved output and render path of source/combine_daylight.py. GitHub returned 404 for the known private Studio commit 75a23b2. No checkout, central Studio CLI integration, paid or external solver, code push, stable merge, owner computer or new permissions.
-

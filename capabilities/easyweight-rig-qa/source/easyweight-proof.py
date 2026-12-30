@@ -54,7 +54,7 @@ sub=[m for m in mesh.modifiers if m.type=='SUBSURF'];old_vis=[m.show_viewport fo
 for m in sub:m.show_viewport=False
 def eval_coords():
     bpy.context.view_layer.update();ob=mesh.evaluated_get(bpy.context.evaluated_depsgraph_get());tmp=ob.to_mesh()
-    coords=[tuple(ob.matrix_world@v.co) for v in tmp.vertices];ob.to_mesh_clear();assert len(coords)==len(mesh.data.vertices)
+    coords=[tuple(ob.matrix_world @ v.co) for v in tmp.vertices];ob.to_mesh_clear();assert len(coords)==len(mesh.data.vertices)
     return coords
 base=eval_coords()
 # 25% spurious finger influence on remote vertex. All preexisting influences

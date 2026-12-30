@@ -27,9 +27,7 @@ authorised material; record source + rights status with every output.
 | `requirements.lock.txt` | Pinned *optional* ASR stack (faster-whisper). Core is stdlib-only. |
 | `tests/` | unittest suite, stdlib-only. |
 
-Known gaps (not in this package): signal *generation* for faces/speakers/
-scenes is caller-supplied; no chat-velocity, OCR/HUD, diarization runner,
-VOD ingest, production face-tracking/reframing, or automated AV QA suite.
+Known limits: upstream face/speaker signals remain caller-supplied. Clip Studio now includes an opt-in chat-velocity/live watcher and editing diagnostics, with no live run or production deployment implied by source integration. OCR/HUD, full diarization, rights-cleared VOD ingest and production face tracking remain separate gaps. [Regional temporal and audio diagnostics](../media_intelligence/README.md) are opt-in, not artistic or native-language approval. [ASR router](src/asr_router/README.md) is a development adapter, not a proven complete autonomous clipping pipeline.
 Selective ASR itself lives outside this package for now — transcribe hybrid
 candidate windows with faster-whisper (pinned in `requirements.lock.txt`)
 or any ASR that emits the segments JSON below.

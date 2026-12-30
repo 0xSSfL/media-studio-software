@@ -16,9 +16,10 @@ not owners; nothing here may depend on a specific agent platform.
 - Reuse before building: check `packages/` and documented external tools
   (yt-dlp, ffmpeg, faster-whisper) before writing a new primitive. Dedupe
   into the shared package instead of copying per project.
-- Knowledge, research and creative decisions belong in Obsidian; private
-  assets/backups in Dropbox. Executable workflows, prompts, schemas and
-  production configs belong here.
+- Knowledge, research and creative decisions belong in Obsidian synchronized
+  via Google Drive; private assets/backups in Google Drive, not Dropbox. Executable
+  workflows, optimizations, prompts, schemas, tests and production configs belong here.
+  Preserve validated improvements in reviewed Git PRs and link exact Drive evidence.
 - Rights status defaults to `unknown-no-use`. Produce/publish only from
   original, licensed or authorised material, with owner approval gates
   respected.

@@ -75,4 +75,3 @@ for i in (0,1,2,3,4,5):
  rows.append(row)
  print('RAYS',row,flush=True)
 with (P/'qa.json').open('x')as f:json.dump(dict(source=sha(T),study=sha(current),exact_original=saved,front_quarter_mm_counts=rows,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),f,indent=2)
-

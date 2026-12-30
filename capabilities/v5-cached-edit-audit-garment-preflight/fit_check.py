@@ -44,7 +44,7 @@ def surface(o,is_body):
     else:
         verts=mesh.vertices
         matrix=o.matrix_world
-    points=[matrix@v.co for v in verts]
+    points=[matrix @ v.co for v in verts]
     mesh.calc_loop_triangles()
     tris=[(tuple(t.vertices), t.polygon_index) for t in mesh.loop_triangles
           if not is_body or mesh.polygons[t.polygon_index].material_index!=9]
@@ -61,4 +61,3 @@ for garment in objs[1:]:
     print("CHECK",mode,garment.name,len(pairs),len(faces),len(bf),flush=True)
 result.update(seconds=time.monotonic()-start,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 with Path(dest).open("x") as fp: json.dump(result,fp,indent=1)
-

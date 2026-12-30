@@ -13,4 +13,3 @@ def expand(manifest,poses):
 if __name__=='__main__':
     m,p,o=map(Path,sys.argv[1:])
     with o.open('x') as f:json.dump(expand(json.loads(m.read_text()),json.loads(p.read_text())),f,indent=1)
-

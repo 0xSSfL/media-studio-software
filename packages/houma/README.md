@@ -1,5 +1,13 @@
 # Houma — production package (private)
 
+## Current EP01 workflow
+
+**Start with [The Invitation — Director R1c](ep01-2026-12-29/README.md).** The owner selected the original expressive cartoon style and R1c for S01–S06 on 30 December 2026. Preserve approved character artwork and Fish Audio dialogue stems; S07–S08 require separate review. Earlier 3D work and EP2/EP3 remain historical or opt-in examples, not the active production direction. Private assets and the production index are in Google Drive; do not write to Dropbox.
+
+---
+
+## Historical package architecture (25 December 2026)
+
 Own-code renderer, character-asset pipeline, environment plates pipeline and
 episode production for **Houma (الحومة)**, the GPI primary creative priority.
 Identity unchanged: owner-approved Director cast/visual language for the
@@ -19,7 +27,7 @@ labelled episode examples) — catalogue in
 substitute Phase-1 plate (9 Blender plates missing, silent, not
 publishable); catalogue + blocked list in `DOT-INTEGRATION.md`.
 
-## Status (honest)
+## Historical status (25 December, not the current EP01)
 
 - **EP2 / EP3 are development milestones, not publishable.** Independent QA:
   EP2 internal proof PASS, publishable FAIL (5.5/10, `docs/QA-EXCELLENCE.md`);
@@ -62,7 +70,7 @@ reference renders, voice stems) is **not in git**. It is preserved in the
 approved Dropbox D18 Studio Assets bundles (see Reproduction step 1 and
 `PROVENANCE.md` for exact bundle names/manifests).
 
-## Reproduction
+## Legacy reproduction (historical archive, not the current Drive workflow)
 
 Requirements: Python 3.12, Pillow + numpy (scipy only to rebuild assets-v2),
 ffmpeg/ffprobe on PATH, Noto Arabic + DejaVu fonts (see `DEPENDENCIES.md`).

@@ -38,4 +38,3 @@ if any(x["pixels"] for x in out["keep"]["deltas_vs_cold"]):
     raise SystemExit("Full-UV cache differs from cold. Inspect before use.")
 if any(r["reset_vs_start"]["pixels"] or any(x["pixels"]==0 for x in r["vs_previous"]) for r in out.values()):
     raise SystemExit("Unexpected stale output or reset difference")
-

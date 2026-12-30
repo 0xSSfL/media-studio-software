@@ -34,4 +34,3 @@ The static fit check uses the active native identity coordinates with the unsubd
 ## Boundaries
 
 The entry is the native output of V5 source/combine_daylight.py, using its actual camera and bpy.ops.render.render(write_still=True) path. It deliberately avoids rerunning the one-off builder, which references separately stored wardrobe, groom and head assets, detaches the garment rig and masks torso faces below 1.444 m. Changing those sources requires rebuilding and revalidating the adapter. No stable integration or animation execution. The older 163-bone wake is separate and untouched. No solver for likeness, garment tailoring or simulated hair is implied.
-

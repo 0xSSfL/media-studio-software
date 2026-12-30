@@ -46,7 +46,7 @@ class Body:
   self.refresh()
   def digit(d,j,q):
    n=f'finger{d}-{j}.{side}'
-   self.turn(n,hand@q@hand.inverted())
+   self.turn(n,hand@q @ hand.inverted())
   if side=='L':
    digit(1,1,R(Z,22*grip)@R(Y,26+9.98*grip))
    digit(1,2,R(Z,8*grip)@R(Y,-34*grip))

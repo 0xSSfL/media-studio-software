@@ -94,4 +94,3 @@ manifest=dict(source=source.name,sha256=digest(source),scene=s.name,assets=asset
 report=dict(verify_load_attach_s=loaded-t0,add_keys_s=built-loaded,write_hash_s=time.monotonic()-built,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,witness=witness)
 (out/'build.json').write_text(json.dumps(report,indent=2))
 print('TIMES',report,flush=True)
-

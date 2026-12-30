@@ -5,7 +5,7 @@ P=Path(__file__).resolve().parents[1];s=bpy.context.scene;rig=next(o for o in s.
 j=json.loads((P/'evidence/SOURCE-SHOE-TRACK.json').read_text());neutral=np.array(j['neutral']);groups={('L' if neutral[g,0].mean()>0 else 'R'):np.array(g) for g in j['groups']};result=json.loads((P/'evidence/CONTACT-RESULT.json').read_text())['frames']
 original=bpy.data.actions['CMU_104_02_NeutralWalk_Houma_native_test'];new=bpy.data.actions['CMU_104_02_CONTACT_CORRECTION_60_107_OPTIN']
 def eval_(act,f):
- rig.animation_data.action=act;s.frame_set(f);bpy.context.view_layer.update();o=shoe.evaluated_get(bpy.context.evaluated_depsgraph_get());m=o.to_mesh();a=np.array([tuple(o.matrix_world@v.co) for v in m.vertices]);o.to_mesh_clear()
+ rig.animation_data.action=act;s.frame_set(f);bpy.context.view_layer.update();o=shoe.evaluated_get(bpy.context.evaluated_depsgraph_get());m=o.to_mesh();a=np.array([tuple(o.matrix_world @ v.co) for v in m.vertices]);o.to_mesh_clear()
  return a,{b.name:np.array(b.matrix_basis) for b in rig.pose.bones},{b.name:np.array(b.head) for b in rig.pose.bones}
 rows=[];max_basis=0;max_rootxy=0;max_original_error=0;max_replay_error=0;knee={}
 changed=['root']+[part+s for part in ('upperleg01.','lowerleg01.','foot.') for s in 'LR']

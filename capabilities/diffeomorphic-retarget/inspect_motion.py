@@ -18,6 +18,6 @@ for loc,pow,size in [((3,-3,4),700,4),((-3,-1,3),400,4)]:
  bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.data.energy=pow;o.data.size=size;aim(o,Vector((0,-1,.9)))
 for f in [1,24,48,72,96,120,144,168,198]:
  scene.frame_set(f)
- q=rig.matrix_world@rig.pose.bones['root'].head;center=Vector((q.x,q.y,.9))
+ q=rig.matrix_world @ rig.pose.bones['root'].head;center=Vector((q.x,q.y,.9))
  cam.location=center+Vector((3,-4,.6));aim(cam,center)
  scene.render.filepath=str(root/f"frame-{f:03}.png");bpy.ops.render.render(write_still=True)

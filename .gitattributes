@@ -1,0 +1,2 @@
+# Preserve exact unified diff context lines in the optional historical patch.
+capabilities/triposr-cpu-guide/offline-adaptation.patch -whitespace

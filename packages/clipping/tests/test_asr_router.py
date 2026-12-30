@@ -1,6 +1,6 @@
 import py_compile, unittest
 from pathlib import Path
-SRC = Path(__file__).resolve().parents[1]
+SRC = Path(__file__).resolve().parents[1] / "src" / "asr_router"
 class TestAsrRouter(unittest.TestCase):
     def test_compile(self):
         for n in ("router.py", "fihria_authority.py"):

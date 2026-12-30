@@ -25,4 +25,4 @@ blender -b --factory-startup --offline-mode --disable-autoexec ../astra-grip-stu
 for f in output/*.blend; do blender -b --factory-startup --offline-mode --disable-autoexec "$f" --python source/verify-saved.py; done
 python source/visualize-proof.py
 ```
-Exact result JSON/geometry and data-derived visualization (not a rendered film) are preserved. Official archives and version-history HTML snapshots included. This is a useful opt-in QA capability, not a new dependency or release. Maintain free original native controls, don't substitute entire character rendering pipeline. 
+Exact result JSON/geometry and data-derived visualization (not a rendered film) are preserved. Official archives and version-history HTML snapshots included. This is a useful opt-in QA capability, not a new dependency or release. Maintain free original native controls, don't substitute entire character rendering pipeline.

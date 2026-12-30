@@ -93,4 +93,3 @@ for i,spec in enumerate(jobs):
     end=clock()
     emit(i=i, edit=spec, apply_s=start-t, render_s=end-start, png_sha=sha(path))
 if sha(src)!=digest: raise ValueError("Source mismatch after run")
-

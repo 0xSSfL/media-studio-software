@@ -4,8 +4,7 @@
   approved). Clone anywhere, `make test`, done — no platform account is
   required to run the core tools.
 - Knowledge/decisions: Obsidian AI Workspace (canonical). Private assets,
-  media and backups: Dropbox. Operational data is never in Git and must be
-  restored from Dropbox snapshots, not reconstructed from this repo.
+  media, editable dependency bundles and production evidence: [Google Drive Studio](https://drive.google.com/drive/folders/1O83_9SaR2HfSFTP5c9_mM9LNNLaRF8Qo). Current Obsidian notes are synced to [the Google Drive vault](https://drive.google.com/drive/folders/1SWWv84zk2m36kFKbI8KON4PlBD0s9pUQ). Do not write to the old Dropbox location. Restore from authorized Drive archives and exact hashes, never from reconstructed assumptions.
 - External binaries and models are re-downloaded at the pinned versions in
   package READMEs/`requirements.lock.txt`; verify hashes where recorded.
 - Credentials are re-issued by the owner at each provider and injected via

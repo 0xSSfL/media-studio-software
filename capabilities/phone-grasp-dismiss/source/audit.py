@@ -34,7 +34,7 @@ def box(v,lo,hi):
  return np.min(np.max(np.maximum(v-hi,lo-v),axis=1),initial=99)
 def frame(t):
  fset(t)
- xyzs=xyz(skin);a=xyzs@np.array(phone.matrix_world.inverted())[:3,:3].T+np.array(phone.matrix_world.inverted())[:3,3]
+ xyzs=xyz(skin);a=xyzs @ np.array(phone.matrix_world.inverted())[:3,:3].T+np.array(phone.matrix_world.inverted())[:3,3]
  p=xyz(pants);q=xyz(top)
  v,w=[xyz(o) for o in socks]
  def scan(k,minimum=False,cut=False):
