@@ -23,6 +23,7 @@ optional Pillow + ffmpeg (see `requirements.txt`).
 - `production_template/` — structured-scene renderer + QA
   (`render.py`, `qa.py`, `scene.schema.json`, demo scene).
 - `prompts/yusuf/` — Yusuf/Mama character spec summary + cast config.
+- `animation_helpers/` — reusable, opt-in authored acting curves and deterministic cloud material painting; see [helper README and MIT attribution](animation_helpers/README.md). No engine replacement or mandatory dependency.
 - `tests/` — stdlib `unittest` suite, passes in a fresh copy.
 
 ## Quick start
