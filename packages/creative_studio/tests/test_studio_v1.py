@@ -107,6 +107,35 @@ class TestContracts(unittest.TestCase):
                              "https://json-schema.org/draft/2020-12/schema", s.name)
             self.assertTrue(d["required"], s.name)
 
+    def test_registered_format_pack_ids_are_portable_schema_strings(self):
+        # Shape-only schema must not freeze the registry to today's art styles;
+        # the kernel, not a second hard-coded enum, validates registered IDs.
+        for filename in ("production-manifest.schema.json", "scene-contract.schema.json"):
+            with self.subTest(schema=filename):
+                field = json.loads((V1 / "contracts" / filename).read_text())["properties"]["format_pack"]
+                self.assertEqual(field.get("type"), "string")
+                self.assertEqual(field.get("minLength"), 1)
+                self.assertNotIn("enum", field)
+
+    def test_registry_external_paths_match_schema_vocabulary(self):
+        schema = json.loads((V1 / "contracts" / "capability-manifest.schema.json").read_text())
+        fields = schema["properties"]["implementation_paths"]["items"]["properties"]
+        self.assertEqual(set(fields["exists"]["type"]), {"boolean", "null"})
+        entries = k.list_capabilities() + [json.loads(p.read_text()) for p in (V1 / "engines").glob("*/capability.json")]
+        actual_reuse = {item["reuse"] for entry in entries for item in entry["implementation_paths"] if "reuse" in item}
+        self.assertLessEqual(actual_reuse, set(fields["reuse"]["enum"]))
+
+    def test_asset_registry_unknown_existence_matches_schema(self):
+        schema = json.loads((V1 / "contracts" / "asset-record.schema.json").read_text())
+        self.assertEqual(set(schema["properties"]["exists"]["type"]), {"boolean", "null"})
+
+    def test_houma_engine_and_registry_record_agree(self):
+        cap = k.get_capability("houma-layered-production")
+        engine = json.loads((V1 / "engines/houma-layered/capability.json").read_text())
+        for key in ("name", "status", "summary", "implementation_paths", "interface", "caps", "rights", "qa", "failure_modes", "dependencies", "status_dimensions"):
+            with self.subTest(key=key):
+                self.assertEqual(engine[key], cap[key])
+
     def test_examples_validate_and_are_examples(self):
         examples = sorted((V1 / "contracts" / "examples").glob("*manifest*.json"))
         self.assertEqual(len(examples), 2)
@@ -399,6 +428,71 @@ class TestValidation(unittest.TestCase):
         m = self._manifest(**base)
         m["scenes"] = []
         self.assertFalse(k.validate_manifest(m)["ok"])
+
+    def test_manifest_accepts_registered_houma_and_custom_pack_not_unknown(self):
+        reg = k.load_registries()
+        m = self._manifest(format_pack="houma")
+        m["scenes"][0]["capability"] = "houma-layered-production"
+        self.assertTrue(k.validate_manifest(m, reg)["ok"])
+        self.assertFalse(k.validate_manifest(dict(m, format_pack="new-world"), reg)["ok"])
+        reg["format_packs"]["format_packs"].append({"id": "new-world"})
+        self.assertTrue(k.validate_manifest(dict(m, format_pack="new-world"), reg)["ok"])
+
+    def test_publishable_rejects_scene_readiness_block(self):
+        for level in ("blocked", "fail", "not-ready"):
+            with self.subTest(level=level):
+                m = self._manifest(status="publishable", originality=self._complete_originality())
+                m["scenes"][0]["status_dimensions"] = {"production_readiness": {"level": level, "scope": "shot", "evidence": "review"}}
+                result = k.validate_manifest(m)
+                self.assertFalse(result["ok"])
+                self.assertIn(f"scenes[0].status_dimensions.production_readiness={level}", " ".join(result["errors"]))
+                m["status"] = "qa"
+                self.assertTrue(k.validate_manifest(m)["ok"])
+
+    def test_publishable_rejects_conditional_scene_and_summary_rights(self):
+        for where in ("scene", "summary"):
+            with self.subTest(where=where):
+                m = self._manifest(status="publishable", originality=self._complete_originality())
+                if where == "scene":
+                    m["scenes"][0]["rights"] = {"status": "conditional"}
+                else:
+                    m["rights_summary"] = {"status": "conditional"}
+                self.assertFalse(k.validate_manifest(m)["ok"])
+                m["status"] = "qa"
+                self.assertTrue(k.validate_manifest(m)["ok"])
+
+    def test_manifest_rejects_malformed_explicit_rights_at_every_status(self):
+        for status in ("example", "planned", "in-production", "qa", "owner-gate",
+                       "publishable", "published", "parked"):
+            for where in ("scene", "summary"):
+                for invalid in ("blocked", [], None, {}, {"status": None},
+                                {"status": "unknown"}, {"status": []}):
+                    with self.subTest(status=status, where=where, invalid=invalid):
+                        m = self._manifest(status=status, originality=self._complete_originality())
+                        target, key = ((m["scenes"][0], "rights") if where == "scene"
+                                       else (m, "rights_summary"))
+                        target[key] = invalid
+                        result = k.validate_manifest(m)
+                        self.assertFalse(result["ok"], result)
+                        self.assertIn(key, " ".join(result["errors"]))
+
+    def test_optional_rights_omission_and_valid_historical_records(self):
+        for status in ("qa", "published"):
+            m = self._manifest(status=status)
+            del m["scenes"][0]["rights"]
+            self.assertTrue(k.validate_manifest(m)["ok"])
+            m["scenes"][0]["rights"] = {"status": "conditional"}
+            m["rights_summary"] = {"status": "conditional"}
+            self.assertTrue(k.validate_manifest(m)["ok"])
+
+    def test_publishable_rejects_explicit_uncleared_rights_dimensions(self):
+        for where in ("scene", "manifest"):
+            for level in ("conditional", "unverified", "unknown", "blocked", "fail", "not-ready"):
+                with self.subTest(where=where, level=level):
+                    m = self._manifest(status="publishable", originality=self._complete_originality())
+                    target = m["scenes"][0] if where == "scene" else m
+                    target["status_dimensions"] = {"rights_readiness": {"level": level, "scope": "private only", "evidence": "not cleared"}}
+                    self.assertFalse(k.validate_manifest(m)["ok"])
 
     def test_missing_file_graceful(self):
         self.assertFalse(k.validate_manifest("/nonexistent/x.json")["ok"])

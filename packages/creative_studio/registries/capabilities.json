@@ -1431,76 +1431,100 @@
     },
     {
       "id": "houma-layered-production",
-      "name": "Houma layered production (Blender plates + 2D IK cast + compositor)",
+      "name": "Houma layered cartoon production (project-specific 2D/2.5D)",
       "kind": "engine",
       "status": "consolidation",
-      "summary": "Own-code hybrid: procedural Blender Cycles native H/V environment plates with camera anchors, registered 217-part 2D cast with two-bone IK/solved prop contacts, material/face layer, SVG props, alpha-shadow compositor, illustrated insert/thumbnail. Phase 1/2 handoff 2026-12-25 owner-accepted as visual benchmark (silent); renderer/assets NOT yet imported into this repo (media in D18/handoff), contract+gate layer integrated 2026-12-25. See packages/houma/DOT-INTEGRATION.md.",
+      "summary": "Style-specific native cartoon renderer and layered plates, IK cast, solved grip/foot contacts, material/face layer, SVG props and compositor. Historical Phase 1/2 silent benchmarks (2026-12-25) remain evidence, not the current workflow. Current owner-selected foundation is Director R1c S01–S06 (2026-12-30): 1280×720, 24fps, existing approved Fish Audio voice stems. Dot code is imported; private art, source dependencies, audio and media remain in Drive. Use the current production index for scene releases. No universal renderer or publication approval is implied.",
       "implementation_paths": [
         {
           "path": "../houma/cli.py",
           "exists": true,
-          "role": "argparse JSON CLI: validate-scene/contract/receipt, gate, package",
-          "reuse": "reusable"
+          "role": "Houma CLI; validate, native proof, gate/package and replay entrypoints",
+          "reuse": "isolated"
         },
         {
           "path": "../houma/scene_config.py",
           "exists": true,
-          "role": "scene-config/specialist-contract/receipt validators, anchor math, shard compatibility",
-          "reuse": "reusable"
+          "role": "Native cartoon scene contracts and anchor validation; adaptable to another compatible style",
+          "reuse": "consolidation"
         },
         {
           "path": "../houma/packaging_gate.py",
           "exists": true,
-          "role": "ffprobe packaging gate for original animation (FAIL packages nothing)",
+          "role": "ffprobe packaging gate for native animation; technical evidence only",
           "reuse": "reusable"
+        },
+        {
+          "path": "../houma/dot/contact_motion.py",
+          "exists": true,
+          "role": "Contact-first motion helper; reuse candidate with validated actor anchors",
+          "reuse": "consolidation"
+        },
+        {
+          "path": "../houma/dot/performance.py",
+          "exists": true,
+          "role": "Layered cartoon cast renderer requiring project-specific art",
+          "reuse": "isolated"
         },
         {
           "path": "../houma/production/renderer.py",
           "exists": true,
-          "role": "EP2/EP3 layered raster renderer (vertical, pre-Dot)",
+          "role": "Historical EP2/EP3 vertical layered raster renderer (pre-Dot)",
+          "reuse": "isolated-example"
+        },
+        {
+          "path": "../houma/ep01-2026-12-29/director-R1c/README.md",
+          "exists": true,
+          "role": "Exact selected R1c editable replay and required Drive input manifest; scene-specific",
+          "reuse": "evidence"
+        },
+        {
+          "path": "../voice/production.py",
+          "exists": true,
+          "role": "Provider-neutral timing/voice planning; actual approved stems external",
           "reuse": "reusable"
         },
         {
           "path": "engines/houma-layered",
           "exists": true,
-          "role": "engine capability record",
-          "reuse": "reusable"
+          "role": "Capability record (mirrors this registry)",
+          "reuse": "evidence"
         },
         {
           "path": "${STUDIO_ROOT}/houma-handoff-2026-12-25",
           "exists": null,
-          "role": "Dot Phase1/Phase2 source+assets (external, not in git)",
+          "role": "Historical Phase1/Phase2 source/art reference, external; canonical current recovery via Drive index",
           "reuse": "external",
           "external": true
         }
       ],
       "interface": {
         "inputs": [
-          "houma-scene-config/1 (native H/V plates+anchors, frame clock, solved contacts, voice slots)",
-          "restored cast/plate assets (D18)",
+          "houma-scene-config/1 (native plates+anchors, frame clock, solved contacts, voice slots)",
+          "private restored project-specific cast, art, source/media and approved stems (see exact Drive dependency manifest)",
           "specialist contract houma-specialist-contract/1"
         ],
         "outputs": [
-          "native H/V masters (external media)",
+          "native master or private review clip (external media)",
           "production receipt houma-production-receipt/1",
-          "packaging-gate.json evidence"
+          "packaging-gate.json evidence (technical check only)"
         ]
       },
       "caps": [
-        "static-camera plates: moving camera beyond plate needs new render",
-        "2D cast: no 3D mesh/mocap/true head turn",
-        "silent voice slots until ElevenLabs takes approved+recorded",
-        "Cycles CPU plate cost per shot; Eevee unavailable on studio VM",
-        "no publish without owner eye/ear + rights"
+        "Style-specific actor and plate adapter; no generalized rig or renderer claim",
+        "Moving camera beyond plate may need new render; 2D cast has no true 3D mesh/mocap/head turn",
+        "R1c uses restored exact approved Fish Audio stems; no new provider calls required",
+        "Optional Blender plate generation is historical/alternative, not the default for all stories",
+        "No publish without independent creative review, confirmed rights and owner approval"
       ],
       "rights": {
         "status": "unverified",
-        "notes": "Original cast/story owner-approved for private production; voice/music/publish rights not cleared; branding proposed."
+        "notes": "Original Houma art/story and existing Fish Audio performances selected for private production. Licensing/provider and publication rights remain unverified; owner private review/selection is not public release authorization."
       },
       "qa": [
         "scene-config validation",
-        "packaging gate (native raster/fps/frames/audio slot)",
-        "independent visual QA + owner eye/ear before publish"
+        "technical packaging gate (raster/fps/frames/audio slot)",
+        "independent actual footage/sound review and explicit owner decision before release"
       ],
       "failure_modes": [
         "H anchor used with V plate",
@@ -1516,33 +1540,33 @@
       "status_dimensions": {
         "engineering_capability": {
           "level": "consolidation",
-          "scope": "contract/gate layer in repo; Dot renderer proven in handoff, not yet imported",
-          "evidence": "2026-12-25 handoff records + houma tests; assets absent from extracted handoff, rendering not re-run here"
+          "scope": "Imported native renderer and relevant reusable helper candidates; existing R1c delta source and contracts",
+          "evidence": "R1c exact selected input hash manifest and reviewed edit. Not a full clean native rerender or cross-style validation."
         },
         "preview_validation": {
           "level": "preview",
-          "scope": "Phase1 96s + Phase2 72s native H/V silent masters",
-          "evidence": "owner-accepted visual benchmark 2026-12-25 per handoff; not publishable"
+          "scope": "Owner-selected Director R1c S01–S06 private foundation, not the completed episode",
+          "evidence": "Production index and 9,640-frame R1c review with selected sample/AV checks."
         },
         "asset_quality": {
           "level": "conditional",
-          "scope": "approved cast identity; plates/props original",
-          "evidence": "identity locked 2026-12-24; asset restore from D18/handoff required"
+          "scope": "Approved original Houma cartoon cast, art and voice performance",
+          "evidence": "Project-specific art and exact stems require authorized Drive restore; no universal cast/renderer portability."
         },
         "rendering_capacity": {
           "level": "conditional",
-          "scope": "native H 1920x1080 + V 1080x1920 at 24fps, shard render",
-          "evidence": "handoff measured shard times; studio VM CPU quota lower, re-measure"
+          "scope": "Current private 1280×720 24fps R1c and historically native H/V",
+          "evidence": "Historical measured native H/V plus R1c exact frame/timing verification, no general performance claim."
         },
         "rights_readiness": {
           "level": "unverified",
-          "scope": "publishable rights",
-          "evidence": "voice silent placeholders, music/branding open"
+          "scope": "Commercial publication rights, including voices and third-party dependencies",
+          "evidence": "Private performance approval does not establish provider permissions or public release rights."
         },
         "production_readiness": {
           "level": "not-ready",
-          "scope": "publishable episode production",
-          "evidence": "voice, rights, owner ear, renderer import + re-render proof pending"
+          "scope": "Complete episode/public release",
+          "evidence": "Only S01–S06 selected foundation; follow live production index and require full independent review, rights and explicit owner publication approval."
         }
       }
     }

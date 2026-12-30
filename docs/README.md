@@ -2,6 +2,7 @@
 
 ## Current operations
 - [Studio production, repository workflow and QA](STUDIO-PRODUCTION.md)
+- [Canonical shared asset references (private Drive)](https://drive.google.com/file/d/1m8B4pVCIVqWFOaNQxXVY0c9zY_Lt7B4J/view) — reusable evidence and dependency locators, not duplicated binaries or automatic cross-style validation.
 - [Houma EP01 production and exact restore](../packages/houma/ep01-2026-12-29/README.md)
 - [Director R1c replay](../packages/houma/ep01-2026-12-29/director-R1c/README.md)
 - [Reusable character and movement source](../packages/houma/ep01-2026-12-29/movement-library/)

@@ -16,11 +16,9 @@
       "type": "string"
     },
     "format_pack": {
-      "enum": [
-        "documentary",
-        "youssef",
-        "future-format"
-      ]
+      "type": "string",
+      "minLength": 1,
+      "description": "Registered format-pack ID. The Studio manifest validator checks membership in the selected registry; art styles are not hard-coded into this schema."
     },
     "status": {
       "enum": [
