@@ -31,14 +31,12 @@ variables documented per package. Copy `config.example.json` templates to
 python tools/studio.py doctor
 python tools/studio.py profiles
 python tools/studio.py plan clipping
-# install --apply / rollback: DISABLED in read-only phase 1 (PR9 paused)
+python tools/studio.py install core --apply   # explicit mutation only
+python tools/studio.py rollback core
 python -m unittest tools.test_studio
 ```
 Profiles: core, clipping, transcription, voice, animation, intelligence, full
-(union, isolated venvs, exact existing pins, no upgrades). Windows/GPU:
-supported by design, unverified until real CI/host test. fihrIA/Whisper model
+(expands to independent per-profile venvs, exact existing pins, no upgrades). Windows doctor/plan/verify by design, actual execution UNVERIFIED (no CI workflow in repo); Windows mutation fail-closed. GPU unverified (nvidia-smi presence is not proof). fihrIA/Whisper model
 acquisition BLOCKED pending approved revision hashes/licences; Vox pins in
 docs/voxcpm2-local.md, Linux original-fiction guard preserved. Local config
 template: tools/config.example.json (copy outside repo, no IDs/secrets in Git).
-
-> Phase 1 scope: read-only doctor/profiles/plan + manifest verify. Install/rollback/restore disabled until separately validated. Windows execution unverified.

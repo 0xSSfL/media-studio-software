@@ -1,0 +1,25 @@
+name: test
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: ["feat/studio-portability-phase1"]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: make test + secret scan (Linux CPU; Windows/GPU/models unverified)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install pinned test dependencies
+        run: pip install Pillow==10.2.0 numpy==1.26.4 scipy==1.11.4
+      - name: make test
+        run: make test
+      - name: secret scan
+        run: make scan-secrets
