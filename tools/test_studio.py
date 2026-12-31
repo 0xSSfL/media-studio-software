@@ -60,3 +60,25 @@ class Red(unittest.TestCase):
     def test_full_expands_independent(self):
         p=studio.plan("full"); self.assertIn("animation", p["expands_to"]); self.assertIn("clipping", p["expands_to"])
         self.assertNotEqual(p["generations"]["animation"], p["generations"]["clipping"])
+
+class Red2(unittest.TestCase):
+    def test_root_ancestor_symlink(self):
+        with tempfile.TemporaryDirectory() as td:
+            real=Path(td)/"real"; (real/"source").mkdir(parents=True)
+            (real/"source"/"a.txt").write_text("hello")
+            link=Path(td)/"link"; link.symlink_to(real, target_is_directory=True)
+            man={"files":[{"path":"a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
+            mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
+            with self.assertRaises(ValueError): studio.verify_manifest(mp, link/"source")
+            with self.assertRaises(ValueError): studio.restore(mp, real/"source", link/"dest")
+    def test_ads_and_reserved(self):
+        for bad in ("folder/data:stream","CON.txt","a /b","a./b"):
+            with self.assertRaises(ValueError): studio.safe_rel(bad)
+    def test_idempotent_pointer_untouched(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            os.environ["XDG_CONFIG_HOME"]=td
+            studio.install_one("core"); p1=(Path(td)/"media-studio/venvs/core/active.json").read_text()
+            studio.install_one("core"); p2=(Path(td)/"media-studio/venvs/core/active.json").read_text()
+            self.assertEqual(p1,p2)
+            with self.assertRaises(SystemExit): studio.rollback("core")

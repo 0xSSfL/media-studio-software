@@ -62,19 +62,31 @@ def _pointer(profile, gen_name):
     d = home() / "venvs" / profile; d.mkdir(parents=True, exist_ok=True)
     ptr = d / "active.json"
     prev = json.loads(ptr.read_text())["generation"] if ptr.exists() else None
-    tmp = d / f".active-{os.getpid()}.tmp"
-    tmp.write_text(json.dumps({"generation": gen_name, "previous": prev}))
-    os.replace(tmp, ptr)  # atomic same-dir
+    if ptr.is_symlink(): raise SystemExit("pointer symlink rejected")
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".active-")
+    with os.fdopen(fd, "w") as f: f.write(json.dumps({"generation": gen_name, "previous": prev}))
+    os.replace(tmp, ptr)
     return prev
 def install_one(profile):
+    lockdir = home()/"venvs"/profile; lockdir.mkdir(parents=True, exist_ok=True)
+    lock = lockdir/".install.lock"
+    try: fd = os.open(lock, os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+    except FileExistsError: raise SystemExit("install lock held; concurrent install refused")
+    try: return _install_one_locked(profile)
+    finally: os.close(fd); lock.unlink(missing_ok=True)
+def _install_one_locked(profile):
     fp = fingerprint(profile); gen = home() / "venvs" / profile / ("gen-" + fp)
     receipt_p = gen / "receipt.json"
     if receipt_p.exists():
         r = json.loads(receipt_p.read_text())
         if r.get("fingerprint") == fp and (gen / "venv").exists():
-            _pointer(profile, gen.name)
+            ptr = home()/"venvs"/profile/"active.json"
+            cur = json.loads(ptr.read_text()) if ptr.exists() and not ptr.is_symlink() else {}
+            if cur.get("generation") != gen.name: _pointer(profile, gen.name)
             return {"profile": profile, "idempotent_skip": True, "generation": str(gen)}
-    gen.mkdir(parents=True, exist_ok=True)  # permanent unique path, never relocated
+    if gen.exists():  # partial/invalid generation: never mutate, build fresh unique
+        gen = gen.with_name(gen.name + "-" + tempfile.mktemp(dir=gen.parent).split("-")[-1])
+    gen.mkdir(parents=True)  # permanent unique path, never relocated
     subprocess.run([sys.executable, "-m", "venv", str(gen / "venv")], check=True)
     py = gen / "venv" / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
     for r in PROFILES[profile]["req"]:
@@ -90,18 +102,30 @@ def rollback(profile):
     if profile == "full": raise SystemExit("rollback per profile, not full")
     ptr = home() / "venvs" / profile / "active.json"
     if not ptr.exists(): raise SystemExit("no active pointer")
-    cur = json.loads(ptr.read_text()); prev = cur.get("previous")
+    if ptr.is_symlink(): raise SystemExit("pointer symlink rejected")
+    try: cur = json.loads(ptr.read_text())
+    except Exception: raise SystemExit("malformed pointer")
+    prev = cur.get("previous")
+    if not prev or prev == cur.get("generation"): raise SystemExit("no genuine previous generation")
     if not prev or not NAME.match(prev.replace("gen-", "g")): raise SystemExit("no valid previous generation")
     gen = home() / "venvs" / profile / prev
-    if not (gen / "receipt.json").exists() or not (gen / "venv").exists():
+    try: rec = json.loads((gen / "receipt.json").read_text())
+    except Exception: raise SystemExit("previous receipt invalid; active unchanged")
+    py = gen/"venv"/("Scripts" if os.name=="nt" else "bin")/("python.exe" if os.name=="nt" else "python")
+    if rec.get("profile") != profile or not rec.get("fingerprint") or not py.exists():
         raise SystemExit("previous generation not usable; active unchanged")
-    tmp = ptr.with_name(f".active-{os.getpid()}.tmp")
-    tmp.write_text(json.dumps({"generation": prev, "previous": cur["generation"]}))
+    if subprocess.run([str(py), "-m", "pip", "--version"], capture_output=True).returncode != 0:
+        raise SystemExit("previous pip check failed; active unchanged")
+    fd, tmp = tempfile.mkstemp(dir=ptr.parent, prefix=".active-")
+    with os.fdopen(fd, "w") as f: f.write(json.dumps({"generation": prev, "previous": cur["generation"]}))
     os.replace(tmp, ptr)
     return {"rolled_back": profile, "active": prev}
 def safe_rel(rel):
-    if not isinstance(rel, str) or not rel or "\\" in rel or ":" in rel.split("/")[0]:
+    if not isinstance(rel, str) or not rel or "\\" in rel or ":" in rel:
         raise ValueError(f"unsafe path {rel!r}")
+    for part in rel.split("/"):
+        if part.rstrip(" .") != part or part.split(".")[0].upper() in {"CON","PRN","AUX","NUL"} or re.fullmatch(r"(COM|LPT)[1-9]", part.split(".")[0].upper()):
+            raise ValueError(f"reserved path {rel!r}")
     p = Path(rel)
     if p.is_absolute() or ".." in p.parts or rel.startswith("//"): raise ValueError(f"unsafe path {rel!r}")
     return p
@@ -120,12 +144,17 @@ def load_manifest(mp):
             raise ValueError("bad size")
         if not re.fullmatch(r"[0-9a-f]{64}", e.get("sha256", "")): raise ValueError("bad sha256")
     return man
-def _check_ancestors(root, rel):
-    cur = Path(root)
-    if cur.is_symlink(): raise ValueError("root symlink rejected")
-    for part in rel.parts[:-1]:
-        cur = cur / part
+def _check_ancestors(root, rel=None):
+    cur = Path(root).absolute()
+    for part in reversed(cur.parts):
         if cur.is_symlink(): raise ValueError(f"ancestor symlink rejected {cur}")
+        if cur.parent == cur: break
+        cur = cur.parent
+    if rel:
+        cur = Path(root)
+        for part in rel.parts[:-1]:
+            cur = cur / part
+            if cur.is_symlink(): raise ValueError(f"ancestor symlink rejected {cur}")
 def verify_manifest(mp, root):
     man = load_manifest(mp); root = Path(root); out = []
     for e in man["files"]:
@@ -136,8 +165,8 @@ def verify_manifest(mp, root):
         out.append({"path": str(rel), "ok": True})
     return out
 def restore(mp, src, dest):
-    dest = Path(dest)
-    if dest.exists(): raise SystemExit("dest exists; overwrite rejected")
+    dest = Path(dest); _check_ancestors(dest.parent)
+    if dest.exists() or dest.is_symlink(): raise SystemExit("dest exists; overwrite rejected")
     man = load_manifest(mp); verify_manifest(mp, src)
     dest.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=".studio-staging-", dir=dest.parent))
@@ -146,7 +175,11 @@ def restore(mp, src, dest):
             rel = safe_rel(e["path"]); (staging / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(src) / rel, staging / rel)
         verify_manifest(mp, staging)
-        os.rename(staging, dest)
+        dest.mkdir()  # exclusive claim; concurrent empty dest causes failure, no clobber
+        for e in man["files"]:
+            rel = safe_rel(e["path"]); (dest/rel).parent.mkdir(parents=True, exist_ok=True)
+            os.rename(staging/rel, dest/rel)
+        shutil.rmtree(staging)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True); raise
     return {"restored": str(dest), "files": len(man["files"]), "original_kept": str(src)}
