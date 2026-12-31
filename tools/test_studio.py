@@ -179,3 +179,53 @@ class Red4(unittest.TestCase):
             self.assertFalse((Path(td)/"dest").exists())
             q=list(Path(td).glob(".studio-quarantine-*")); self.assertEqual(len(q),1)
             self.assertEqual((q[0]/"a.txt").read_text(),"hello")
+
+class Red5Races(unittest.TestCase):
+    def test_rollback_generation_swap_after_validation_no_exec(self):
+        import os, shutil
+        with tempfile.TemporaryDirectory() as td:
+            os.environ["XDG_CONFIG_HOME"]=td
+            studio.install_one("core")
+            base=Path(td)/"media-studio/venvs/core"
+            cur=json.loads((base/"active.json").read_text())["generation"]
+            # second real generation as previous
+            prev="gen-prevreal"; shutil.copytree(base/cur, base/prev, symlinks=True)
+            (base/"active.json").write_text(json.dumps({"generation":cur,"previous":prev}))
+            outside=Path(td)/"outside"; (outside/"venv/bin").mkdir(parents=True)
+            marker=Path(td)/"PWNED"
+            (outside/"venv/bin/python").write_text(f"#!/bin/sh\ntouch {marker}\n")
+            (outside/"venv/bin/python").chmod(0o755)
+            orig=studio._venv_python
+            def swapping(gen):
+                r=orig(gen)
+                (base/prev).rename(base/"gen-preserved")
+                (base/prev).symlink_to(outside, target_is_directory=True)
+                return r
+            studio._venv_python=swapping
+            try:
+                with self.assertRaises(SystemExit): studio.rollback("core")
+            finally: studio._venv_python=orig
+            self.assertFalse(marker.exists())
+            self.assertEqual(json.loads((base/"active.json").read_text())["generation"],cur)
+    def test_published_dest_replaced_before_quarantine_not_moved(self):
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/"src"; src.mkdir(); (src/"a.txt").write_text("hello")
+            man={"files":[{"path":"a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
+            mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
+            dest=Path(td)/"dest"
+            orig=studio.verify_manifest; calls=[0]
+            def swapping(m,r,man_=None):
+                calls[0]+=1
+                if calls[0]==3:
+                    # independent actor replaces published dest, then verify fails
+                    dest.rename(Path(td)/"published-moved-away")
+                    dest.mkdir(); (dest/"sentinel").write_text("unrelated owner")
+                    raise ValueError("simulated post-publish failure")
+                return orig(m,r,man_)
+            studio.verify_manifest=swapping
+            try:
+                with self.assertRaises(SystemExit): studio.restore(mp,src,dest)
+            finally: studio.verify_manifest=orig
+            # unrelated sentinel dir untouched at dest, never quarantined/moved
+            self.assertEqual((dest/"sentinel").read_text(),"unrelated owner")
+            self.assertEqual(list(Path(td).glob(".studio-quarantine-*")),[])

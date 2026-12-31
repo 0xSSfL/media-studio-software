@@ -105,6 +105,52 @@ def _venv_python(gen):
     if resolved not in allowed and gen.resolve() not in resolved.parents:
         raise SystemExit(f"venv python resolves outside approved runtime {resolved}")
     return py
+def _identity(path):
+    st=os.lstat(path); return (st.st_dev, st.st_ino)
+def _assert_identity(path, ident, what):
+    if _is_reparse(path): raise SystemExit(f"{what} replaced by symlink/reparse; fail closed, nothing moved/executed")
+    try: now=_identity(path)
+    except OSError: raise SystemExit(f"{what} vanished/replaced; fail closed")
+    if now!=ident: raise SystemExit(f"{what} identity changed (concurrent replacement); fail closed, nothing moved/executed")
+def _validate_venv_health(gen):
+    """Structural, descriptor-relative venv health check. Executes NOTHING
+    from the generation, so a post-validation path swap cannot run outside
+    code. Fail closed where no-follow descriptors are unsupported."""
+    _mutation_guard()
+    gen_fd=_open_dir_nofollow(gen)
+    try:
+        venv_fd=os.open("venv",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=gen_fd)
+        try:
+            cfg=os.stat("pyvenv.cfg",dir_fd=venv_fd,follow_symlinks=False)
+            if not stat.S_ISREG(cfg.st_mode): raise SystemExit("pyvenv.cfg not regular; active unchanged")
+            bin_fd=os.open("bin",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=venv_fd)
+            try:
+                py=os.stat("python",dir_fd=bin_fd,follow_symlinks=False)
+                if stat.S_ISLNK(py.st_mode):
+                    target=os.readlink("python",dir_fd=bin_fd)
+                    resolved=Path(os.path.realpath(gen/"venv"/"bin"/target)) if not os.path.isabs(target) else Path(os.path.realpath(target))
+                    allowed={Path(os.path.realpath(sys.executable)),Path(os.path.realpath(getattr(sys,"_base_executable",sys.executable)))}
+                    if resolved not in allowed and Path(gen).resolve() not in resolved.parents:
+                        raise SystemExit("venv python symlink outside approved runtime; active unchanged")
+                elif not stat.S_ISREG(py.st_mode): raise SystemExit("venv python not regular; active unchanged")
+            finally: os.close(bin_fd)
+            lib_fd=os.open("lib",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=venv_fd)
+            try:
+                ok=False
+                for name in os.listdir(lib_fd):
+                    if not re.fullmatch(r"python3\.\d+",name): continue
+                    try:
+                        sp=os.open(f"{name}/site-packages/pip",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=lib_fd)
+                    except OSError: continue
+                    try:
+                        init=os.stat("__init__.py",dir_fd=sp,follow_symlinks=False)
+                        ok=stat.S_ISREG(init.st_mode)
+                    finally: os.close(sp)
+                    if ok: break
+                if not ok: raise SystemExit("venv pip package missing; active unchanged")
+            finally: os.close(lib_fd)
+        finally: os.close(venv_fd)
+    finally: os.close(gen_fd)
 def _renameat2_noreplace(parent_fd, src_name, dest_name):
     """Atomic no-clobber rename via named libc renameat2 (no syscall number)."""
     if platform.system()!="Linux": raise SystemExit("atomic no-replace publish unsupported; fail closed")
@@ -223,10 +269,12 @@ def _rollback_locked(profile):
     if not prev or prev == cur.get("generation"): raise SystemExit("no genuine previous generation")
     gen = home() / "venvs" / profile / prev
     if _is_reparse(gen): raise SystemExit("previous generation symlink rejected; active unchanged")
+    gen_ident=_identity(gen)
     rec = _validate_receipt(gen, profile)
-    py = _venv_python(gen)
-    if subprocess.run([str(py), "-m", "pip", "--version"], capture_output=True).returncode != 0:
-        raise SystemExit("previous pip check failed; active unchanged")
+    _venv_python(gen)  # policy validation only; generation code is never executed
+    try: _validate_venv_health(gen)
+    except OSError as e: raise SystemExit(f"previous venv health check failed ({e}); active unchanged")
+    _assert_identity(gen, gen_ident, "previous generation")
     fd, tmp = tempfile.mkstemp(dir=ptr.parent, prefix=".active-")
     with os.fdopen(fd, "w") as f: f.write(json.dumps({"generation": prev, "previous": cur["generation"]}))
     os.replace(tmp, ptr)
@@ -290,10 +338,16 @@ def _publish_noreplace(staging, dest):
     fd=_open_dir_nofollow(dest.parent)
     try: _renameat2_noreplace(fd, Path(staging).name, Path(dest).name)
     finally: os.close(fd)
-def _quarantine(dest):
-    """Move a just-published dest aside atomically; never delete it."""
+def _quarantine(dest, expected_ident=None):
+    """Move a just-published dest aside atomically; never delete it.
+    Identity-bound: if dest was concurrently replaced, fail closed and
+    move nothing (an unrelated owner's directory is never touched)."""
     fd=_open_dir_nofollow(dest.parent)
     try:
+        if expected_ident is not None:
+            st=os.stat(Path(dest).name,dir_fd=fd,follow_symlinks=False)
+            if stat.S_ISLNK(st.st_mode) or (st.st_dev,st.st_ino)!=expected_ident:
+                raise SystemExit("dest identity changed before quarantine; unrelated directory left untouched")
         for i in range(100):
             name=f".studio-quarantine-{os.getpid()}-{i}"
             try: _renameat2_noreplace(fd, Path(dest).name, name); return dest.parent/name
@@ -313,11 +367,14 @@ def restore(mp, src, dest):
             rel = safe_rel(e["path"]); (staging / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(src) / rel, staging / rel)
         verify_manifest(mp, staging, man)
+        staging_ident=_identity(staging)
         _publish_noreplace(staging, dest); staging=None
+        _assert_identity(dest, staging_ident, "published dest")
         try: verify_manifest(mp, dest, man)
         except BaseException:
-            q=_quarantine(dest)
+            q=_quarantine(dest, staging_ident)
             raise SystemExit(f"post-publish verify failed; dest quarantined at {q}, not deleted")
+        _assert_identity(dest, staging_ident, "published dest")
     except BaseException:
         if staging is not None and os.path.lexists(staging) and not _is_reparse(staging):
             shutil.rmtree(staging, ignore_errors=True)  # owned mkdtemp staging only
