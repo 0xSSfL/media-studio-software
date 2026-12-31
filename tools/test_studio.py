@@ -40,7 +40,7 @@ class Red(unittest.TestCase):
             man={"files":[{"path":"parent/a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
             mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
             with self.assertRaises(ValueError): studio.verify_manifest(mp, src)
-            with self.assertRaises(ValueError): studio.restore(mp, src, Path(td)/"dest")
+            with self.assertRaises((ValueError,SystemExit)): studio.restore(mp, src, Path(td)/"dest")
     def test_preexisting_staging_untouched(self):
         with tempfile.TemporaryDirectory() as td:
             src=Path(td)/"src"; src.mkdir(); (src/"a.txt").write_text("hello")
@@ -70,7 +70,7 @@ class Red2(unittest.TestCase):
             man={"files":[{"path":"a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
             mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
             with self.assertRaises(ValueError): studio.verify_manifest(mp, link/"source")
-            with self.assertRaises(ValueError): studio.restore(mp, real/"source", link/"dest")
+            with self.assertRaises((ValueError,SystemExit)): studio.restore(mp, real/"source", link/"dest")
     def test_ads_and_reserved(self):
         for bad in ("folder/data:stream","CON.txt","a /b","a./b"):
             with self.assertRaises(ValueError): studio.safe_rel(bad)
@@ -100,3 +100,33 @@ class Red3(unittest.TestCase):
             studio.restore(mp, src, Path(td)/"dest")
             self.assertEqual((Path(td)/"dest"/"b.txt").read_text(), "world")
             with self.assertRaises((SystemExit,OSError)): studio.restore(mp, src, Path(td)/"dest")
+
+class Red4(unittest.TestCase):
+    def test_nested_media_studio_symlink(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td)/"base"; base.mkdir(); sibling=Path(td)/"sibling"; sibling.mkdir()
+            (base/"media-studio").symlink_to(sibling, target_is_directory=True)
+            os.environ["XDG_CONFIG_HOME"]=str(base)
+            with self.assertRaises(SystemExit): studio.install_one("core")
+            self.assertEqual(list(sibling.iterdir()), [])
+    def test_failed_publish_no_dest(self):
+        with tempfile.TemporaryDirectory() as td:
+            staging=Path(td)/"staging"; staging.mkdir()
+            (staging/"a.txt").write_text("a"); (staging/"b.txt").write_text("b")
+            orig=studio.os.rename; calls=[0]
+            def flaky(a,b):
+                calls[0]+=1
+                if calls[0]==2: raise OSError("simulated")
+                return orig(a,b)
+            studio.os.rename=flaky
+            try:
+                with self.assertRaises(OSError): studio._publish_noreplace(staging, Path(td)/"dest")
+            finally: studio.os.rename=orig
+            self.assertFalse((Path(td)/"dest").exists())
+    def test_shared_lock_blocks_rollback(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            os.environ["XDG_CONFIG_HOME"]=td
+            with studio._profile_lock("core"):
+                with self.assertRaises(SystemExit): studio.rollback("core")

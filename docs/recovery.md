@@ -16,7 +16,7 @@
 ## Phase 1 recovery CLI
 Verify and
 restore exact manifests (hash/size, safe relative paths, traversal/symlink/
-partial/overwrite rejected, staging + atomic rename, originals kept):
+partial/overwrite rejected, exclusive-claim publish with rollback cleanup, no clobber, originals kept):
 ```sh
 python tools/studio.py verify manifest.json /path/to/source
 python tools/studio.py restore manifest.json /path/to/source /path/to/new-workspace

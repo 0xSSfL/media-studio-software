@@ -2,7 +2,7 @@
 """Studio portability Phase 1 (revised): report-only doctor/plan default,
 per-profile immutable generation venvs (never relocated), atomic active
 pointer, strict recovery. Stdlib only, no provider calls/upgrades/system installs."""
-import argparse, ctypes, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
+import argparse, contextlib, stat, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROFILES = {
@@ -21,15 +21,32 @@ MODELS = {
  "whisper": {"status": "BLOCKED: exact approved revision hash/licence required"},
 }
 NAME = re.compile(r"^[a-z][a-z0-9-]*$")
-def home():
-    if os.name == "nt": raise SystemExit("Windows mutation unsupported/unverified; fail closed")
-    base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
-    cur = base.absolute()
+def _is_reparse(p):
+    try:
+        st=os.lstat(p)
+    except OSError:
+        return False
+    if stat.S_ISLNK(st.st_mode): return True
+    return bool(getattr(st,"st_file_attributes",0) & 0x400)  # Windows reparse point
+def assert_safe_components(path):
+    """Reject symlink/reparse at ANY existing component of absolute path."""
+    cur=Path(path).absolute()
+    chain=[]
     while True:
-        if cur.is_symlink(): raise SystemExit(f"config ancestor symlink rejected {cur}")
-        if cur.parent == cur: break
-        cur = cur.parent
-    return base / "media-studio"
+        chain.append(cur)
+        if cur.parent==cur: break
+        cur=cur.parent
+    for c in reversed(chain):
+        if _is_reparse(c): raise SystemExit(f"symlink/reparse component rejected {c}")
+    return Path(path)
+def home():
+    if os.name=="nt":
+        base=Path(os.environ.get("APPDATA",Path.home()))
+    else:
+        base=Path(os.environ.get("XDG_CONFIG_HOME",Path.home()/".config"))
+    return assert_safe_components(base/"media-studio")
+def _mutation_guard():
+    if os.name=="nt": raise SystemExit("Windows mutation unverified; fail closed (doctor/plan/verify available)")
 def sha256(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -65,7 +82,8 @@ def plan(profile):
       "generations": {n: str(home()/"venvs"/n/("gen-"+fingerprint(n))) for n in names},
       "note": "report-only plan; install requires explicit --apply; full = independent per-profile venvs"}
 def _pointer(profile, gen_name):
-    d = home() / "venvs" / profile; d.mkdir(parents=True, exist_ok=True)
+    d = assert_safe_components(home() / "venvs" / profile); d.mkdir(parents=True, exist_ok=True)
+    assert_safe_components(d)
     ptr = d / "active.json"
     prev = json.loads(ptr.read_text())["generation"] if ptr.exists() else None
     if ptr.is_symlink(): raise SystemExit("pointer symlink rejected")
@@ -73,13 +91,20 @@ def _pointer(profile, gen_name):
     with os.fdopen(fd, "w") as f: f.write(json.dumps({"generation": gen_name, "previous": prev}))
     os.replace(tmp, ptr)
     return prev
-def install_one(profile):
-    lockdir = home()/"venvs"/profile; lockdir.mkdir(parents=True, exist_ok=True)
-    lock = lockdir/".install.lock"
-    try: fd = os.open(lock, os.O_CREAT|os.O_EXCL|os.O_WRONLY)
-    except FileExistsError: raise SystemExit("install lock held; concurrent install refused")
-    try: return _install_one_locked(profile)
+@contextlib.contextmanager
+def _profile_lock(profile):
+    _mutation_guard(); check_profile(profile)
+    if profile=="full": raise SystemExit("lock per profile")
+    lockdir=assert_safe_components(home()/"venvs"/profile); lockdir.mkdir(parents=True,exist_ok=True)
+    assert_safe_components(lockdir)
+    lock=lockdir/".install.lock"
+    if _is_reparse(lock): raise SystemExit("lock symlink rejected")
+    try: fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+    except FileExistsError: raise SystemExit("profile lock held; concurrent apply/rollback refused")
+    try: yield
     finally: os.close(fd); lock.unlink(missing_ok=True)
+def install_one(profile):
+    with _profile_lock(profile): return _install_one_locked(profile)
 def _install_one_locked(profile):
     fp = fingerprint(profile); gen = home() / "venvs" / profile / ("gen-" + fp)
     receipt_p = gen / "receipt.json"
@@ -92,11 +117,15 @@ def _install_one_locked(profile):
             return {"profile": profile, "idempotent_skip": True, "generation": str(gen)}
     if gen.exists():  # partial/invalid generation: never mutate, build fresh unique
         gen = gen.with_name(gen.name + "-" + tempfile.mktemp(dir=gen.parent).split("-")[-1])
-    gen.mkdir(parents=True); receipt_p = gen / "receipt.json"
-    subprocess.run([sys.executable, "-m", "venv", str(gen / "venv")], check=True)
-    py = gen / "venv" / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
-    for r in PROFILES[profile]["req"]:
-        subprocess.run([str(py), "-m", "pip", "install", "-r", str(ROOT / r)], check=True)
+    assert_safe_components(gen.parent); gen.mkdir(parents=True); assert_safe_components(gen)
+    receipt_p = gen / "receipt.json"
+    try:
+        subprocess.run([sys.executable, "-m", "venv", str(gen / "venv")], check=True)
+        py = gen / "venv" / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
+        for r in PROFILES[profile]["req"]:
+            subprocess.run([str(py), "-m", "pip", "install", "-r", str(ROOT / r)], check=True)
+    except BaseException:
+        shutil.rmtree(gen, ignore_errors=True); raise  # failed build: pointer untouched
     receipt = {"profile": profile, "fingerprint": fp,
                "requirements": {r: sha256(ROOT / r) for r in PROFILES[profile]["req"]},
                "python": platform.python_version()}
@@ -104,6 +133,8 @@ def _install_one_locked(profile):
     prev = _pointer(profile, gen.name)
     return {"profile": profile, "generation": str(gen), "previous": prev, "receipt": receipt}
 def rollback(profile):
+    with _profile_lock(profile): return _rollback_locked(profile)
+def _rollback_locked(profile):
     check_profile(profile)
     if profile == "full": raise SystemExit("rollback per profile, not full")
     ptr = home() / "venvs" / profile / "active.json"
@@ -137,7 +168,8 @@ def safe_rel(rel):
     return p
 def load_manifest(mp):
     mp = Path(mp)
-    if mp.is_symlink(): raise ValueError("manifest symlink rejected")
+    try: assert_safe_components(mp)
+    except SystemExit as e: raise ValueError(str(e))
     man = json.loads(mp.read_text())
     if not isinstance(man, dict) or not isinstance(man.get("files"), list): raise ValueError("bad manifest")
     seen = set()
@@ -170,25 +202,30 @@ def verify_manifest(mp, root, man=None):
             raise ValueError(f"verify failed {rel}")
         out.append({"path": str(rel), "ok": True})
     return out
-def _rename_noreplace(src, dest):
-    if platform.system() != "Linux": raise SystemExit("atomic no-replace unsupported on this platform; fail closed")
-    libc = ctypes.CDLL(None, use_errno=True)
-    SYS_renameat2 = 316; RENAME_NOREPLACE = 1; AT_FDCWD = -100
-    r = libc.syscall(SYS_renameat2, AT_FDCWD, os.fsencode(src), AT_FDCWD, os.fsencode(dest), RENAME_NOREPLACE)
-    if r != 0:
-        e = ctypes.get_errno(); raise OSError(e, os.strerror(e), str(dest))
+def _publish_noreplace(staging, dest):
+    """Portable: exclusive mkdir claim, move entries, rollback-remove owned dest on failure."""
+    assert_safe_components(dest.parent)
+    dest.mkdir()  # exclusive claim; concurrent/existing dest fails, no clobber
+    try:
+        for entry in sorted(staging.iterdir()):
+            os.rename(entry, dest/entry.name)
+        staging.rmdir()
+    except BaseException:
+        shutil.rmtree(dest, ignore_errors=True); raise
 def restore(mp, src, dest):
-    dest = Path(dest); _check_ancestors(dest.parent)
-    if dest.exists() or dest.is_symlink(): raise SystemExit("dest exists; overwrite rejected")
+    _mutation_guard()
+    dest = Path(dest); assert_safe_components(dest.parent); assert_safe_components(Path(src))
+    if dest.exists() or _is_reparse(dest): raise SystemExit("dest exists; overwrite rejected")
     man = load_manifest(mp); verify_manifest(mp, src, man)
-    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.parent.mkdir(parents=True, exist_ok=True); assert_safe_components(dest.parent)
     staging = Path(tempfile.mkdtemp(prefix=".studio-staging-", dir=dest.parent))
     try:
         for e in man["files"]:
             rel = safe_rel(e["path"]); (staging / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(src) / rel, staging / rel)
         verify_manifest(mp, staging, man)
-        _rename_noreplace(staging, dest)  # atomic, no partial dest
+        _publish_noreplace(staging, dest)
+        verify_manifest(mp, dest, man)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True); raise
     return {"restored": str(dest), "files": len(man["files"]), "original_kept": str(src)}

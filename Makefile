@@ -9,6 +9,7 @@ test:
 		(cd packages/$$p && $(PY) -m unittest discover -s tests) || exit 1; \
 	done
 	$(PY) -m unittest discover -s tools/transcription/tests
+	$(PY) -m unittest tools.test_studio
 
 scan-secrets:
 	$(PY) tools/scan_secrets.py

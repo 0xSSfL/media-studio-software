@@ -36,8 +36,7 @@ python tools/studio.py rollback core
 python -m unittest tools.test_studio
 ```
 Profiles: core, clipping, transcription, voice, animation, intelligence, full
-(union, isolated venvs, exact existing pins, no upgrades). Windows/GPU:
-supported by design, unverified until real CI/host test. fihrIA/Whisper model
+(expands to independent per-profile venvs, exact existing pins, no upgrades). Windows doctor/plan/verify by design, actual execution UNVERIFIED (no CI workflow in repo); Windows mutation fail-closed. GPU unverified (nvidia-smi presence is not proof). fihrIA/Whisper model
 acquisition BLOCKED pending approved revision hashes/licences; Vox pins in
 docs/voxcpm2-local.md, Linux original-fiction guard preserved. Local config
 template: tools/config.example.json (copy outside repo, no IDs/secrets in Git).
