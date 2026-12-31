@@ -8,6 +8,7 @@ test:
 		echo "== packages/$$p"; \
 		(cd packages/$$p && $(PY) -m unittest discover -s tests) || exit 1; \
 	done
+	$(PY) -m unittest discover -s tools/transcription/tests
 
 scan-secrets:
 	$(PY) tools/scan_secrets.py
