@@ -6,7 +6,7 @@ class T(unittest.TestCase):
     def test_doctor_report_only(self):
         d = studio.doctor(); self.assertIn("core", d["profiles"]); self.assertEqual(d["models"]["fihria"]["status"][:7], "BLOCKED")
     def test_full_union_not_merged(self):
-        self.assertTrue(set(studio.PROFILES["clipping"]["req"]) <= set(studio.PROFILES["full"]["req"]))
+        self.assertIn("clipping", studio.check_profile("full"))
     def test_plan_no_mutation(self):
         p = studio.plan("core"); self.assertIn("report-only", p["note"])
     def test_safe_path(self):
@@ -28,3 +28,35 @@ class T(unittest.TestCase):
             mp = src/"m.json"; mp.write_text(json.dumps(man))
             with self.assertRaises(ValueError): studio.verify_manifest(mp, src)
 if __name__ == "__main__": unittest.main()
+
+class Red(unittest.TestCase):
+    def test_rollback_traversal_rejected(self):
+        with self.assertRaises(SystemExit): studio.rollback("../etc")
+    def test_ancestor_symlink_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            src, outside = Path(td)/"src", Path(td)/"outside"
+            src.mkdir(); outside.mkdir(); (outside/"a.txt").write_text("hello")
+            (src/"parent").symlink_to(outside, target_is_directory=True)
+            man={"files":[{"path":"parent/a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
+            mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
+            with self.assertRaises(ValueError): studio.verify_manifest(mp, src)
+            with self.assertRaises(ValueError): studio.restore(mp, src, Path(td)/"dest")
+    def test_preexisting_staging_untouched(self):
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/"src"; src.mkdir(); (src/"a.txt").write_text("hello")
+            sentinel=Path(td)/"dest.staging"; sentinel.mkdir(); (sentinel/"keep").write_text("x")
+            man={"files":[{"path":"a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
+            mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
+            studio.restore(mp, src, Path(td)/"dest")
+            self.assertEqual((sentinel/"keep").read_text(), "x")
+    def test_manifest_strict(self):
+        with tempfile.TemporaryDirectory() as td:
+            for bad in ({"files":[{"path":"a","size":True,"sha256":"0"*64}]},
+                        {"files":[{"path":"a","size":-1,"sha256":"0"*64}]},
+                        {"files":[{"path":"A","size":0,"sha256":"0"*64},{"path":"a","size":0,"sha256":"0"*64}]},
+                        {"files":[{"path":"a","size":0,"sha256":"zz"}]}):
+                mp=Path(td)/"m.json"; mp.write_text(json.dumps(bad))
+                with self.assertRaises(ValueError): studio.load_manifest(mp)
+    def test_full_expands_independent(self):
+        p=studio.plan("full"); self.assertIn("animation", p["expands_to"]); self.assertIn("clipping", p["expands_to"])
+        self.assertNotEqual(p["generations"]["animation"], p["generations"]["clipping"])
