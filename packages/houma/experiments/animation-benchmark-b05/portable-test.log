@@ -1,0 +1,12 @@
+test_explicit_grip_receipts (__main__.ArtAndContact.test_explicit_grip_receipts) ... ok
+test_grip_slots_unchanged (__main__.ArtAndContact.test_grip_slots_unchanged) ... ok
+test_registered_parts_remain_registered (__main__.ArtAndContact.test_registered_parts_remain_registered) ... ok
+test_shot_clock (__main__.ArtAndContact.test_shot_clock) ... ok
+test_six_step_support_contacts (__main__.ArtAndContact.test_six_step_support_contacts) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.865s
+
+OK
+Sampled hand goals: 27 max logical-pixel residual: 0.0
+Stance targets: 72 max logical-pixel residual: 3.282 p95: 1.124
