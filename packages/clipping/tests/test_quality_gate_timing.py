@@ -84,7 +84,7 @@ class TestActualAudioCoverage(unittest.TestCase):
     def test_internal_audio_timestamp_gap_fails(self):
         with tempfile.TemporaryDirectory() as d:
             media=self.render(d,"gap.mp4",["-f","lavfi","-i","sine=frequency=440:sample_rate=48000:duration=3",
-                "-map","0:v","-map","1:a","-af","aselect='not(between(t,1,1.4))',volume=5.7dB"])
+                "-map","0:v","-map","1:a","-af","volume=5.7dB","-bsf:a","setts=pts='if(gt(PTS,48000),PTS+19200,PTS)':dts='if(gt(DTS,48000),DTS+19200,DTS)'"])
             result=q.evaluate_files(media,media)
             self.assertFalse(result["pass"],result)
             self.assertTrue(any("gap" in i or "discontinu" in i for i in result["issues"]),result["issues"])
