@@ -2,7 +2,7 @@
 """Studio portability Phase 1 (revised): report-only doctor/plan default,
 per-profile immutable generation venvs (never relocated), atomic active
 pointer, strict recovery. Stdlib only, no provider calls/upgrades/system installs."""
-import argparse, contextlib, stat, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
+import argparse, contextlib, ctypes, errno, stat, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROFILES = {
@@ -24,8 +24,10 @@ NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 def _is_reparse(p):
     try:
         st=os.lstat(p)
-    except OSError:
+    except (FileNotFoundError, NotADirectoryError):
         return False
+    except OSError as e:
+        raise SystemExit(f"cannot stat {p}: {e}")
     if stat.S_ISLNK(st.st_mode): return True
     return bool(getattr(st,"st_file_attributes",0) & 0x400)  # Windows reparse point
 def assert_safe_components(path):
@@ -39,6 +41,81 @@ def assert_safe_components(path):
     for c in reversed(chain):
         if _is_reparse(c): raise SystemExit(f"symlink/reparse component rejected {c}")
     return Path(path)
+GEN_NAME=re.compile(r"^gen-[a-z0-9][a-z0-9-]*$")
+def _open_dir_nofollow(path):
+    """Open absolute dir descriptor-relative, O_NOFOLLOW each component."""
+    if os.name=="nt" or not hasattr(os,"O_NOFOLLOW"): raise SystemExit("descriptor-relative no-follow unsupported; fail closed")
+    parts=Path(path).absolute().parts; fd=os.open("/",os.O_RDONLY|os.O_DIRECTORY)
+    try:
+        for part in parts[1:]:
+            nfd=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd); os.close(fd); fd=nfd
+    except BaseException: os.close(fd); raise
+    return fd
+def _read_regular_nofollow(path):
+    assert_safe_components(path)
+    fd=os.open(path,os.O_RDONLY|getattr(os,"O_NOFOLLOW",0))
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode): raise SystemExit(f"not regular file {path}")
+        chunks=[]
+        while True:
+            c=os.read(fd,1<<20)
+            if not c: break
+            chunks.append(c)
+        return b"".join(chunks)
+    finally: os.close(fd)
+def _validate_pointer_obj(cur):
+    if not isinstance(cur,dict) or set(cur)-{"generation","previous"}: raise SystemExit("malformed pointer schema")
+    if not GEN_NAME.match(cur.get("generation") or ""): raise SystemExit("malformed pointer generation")
+    if cur.get("previous") is not None and not GEN_NAME.match(cur["previous"]): raise SystemExit("malformed pointer previous")
+    return cur
+def _read_pointer(ptr):
+    if _is_reparse(ptr): raise SystemExit("pointer symlink rejected")
+    assert_safe_components(ptr.parent)
+    try: cur=json.loads(_read_regular_nofollow(ptr))
+    except SystemExit: raise
+    except Exception: raise SystemExit("malformed pointer")
+    return _validate_pointer_obj(cur)
+def _validate_receipt(gen, profile):
+    assert_safe_components(gen)
+    rp=gen/"receipt.json"
+    if _is_reparse(rp): raise SystemExit("receipt symlink rejected")
+    try: rec=json.loads(_read_regular_nofollow(rp))
+    except SystemExit: raise
+    except Exception: raise SystemExit("receipt invalid")
+    if not isinstance(rec,dict) or rec.get("profile")!=profile: raise SystemExit("receipt profile mismatch")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*",rec.get("fingerprint") or ""): raise SystemExit("receipt fingerprint invalid")
+    if not isinstance(rec.get("python"),str): raise SystemExit("receipt python invalid")
+    req=rec.get("requirements")
+    if not isinstance(req,dict) or any(not isinstance(k,str) or not re.fullmatch(r"[0-9a-f]{64}",v or "") for k,v in req.items()):
+        raise SystemExit("receipt requirements invalid")
+    return rec
+def _venv_python(gen):
+    """Approved venv symlink policy: bin/python may symlink ONLY to the
+    running interpreter (sys.executable/base) or inside the generation."""
+    assert_safe_components(gen)
+    venv=gen/"venv"
+    if _is_reparse(venv): raise SystemExit("venv symlink rejected")
+    bindir=venv/("Scripts" if os.name=="nt" else "bin")
+    if _is_reparse(bindir): raise SystemExit("venv bin symlink rejected")
+    if _is_reparse(venv/"pyvenv.cfg"): raise SystemExit("pyvenv.cfg symlink rejected")
+    py=bindir/("python.exe" if os.name=="nt" else "python")
+    if not os.path.lexists(py): raise SystemExit("venv python missing")
+    resolved=Path(os.path.realpath(py))
+    allowed={Path(os.path.realpath(sys.executable)),Path(os.path.realpath(getattr(sys,"_base_executable",sys.executable)))}
+    if resolved not in allowed and gen.resolve() not in resolved.parents:
+        raise SystemExit(f"venv python resolves outside approved runtime {resolved}")
+    return py
+def _renameat2_noreplace(parent_fd, src_name, dest_name):
+    """Atomic no-clobber rename via named libc renameat2 (no syscall number)."""
+    if platform.system()!="Linux": raise SystemExit("atomic no-replace publish unsupported; fail closed")
+    libc=ctypes.CDLL(None,use_errno=True)
+    fn=getattr(libc,"renameat2",None)
+    if fn is None: raise SystemExit("renameat2 unavailable; fail closed")
+    fn.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
+    fn.restype=ctypes.c_int
+    if fn(parent_fd,os.fsencode(src_name),parent_fd,os.fsencode(dest_name),1)!=0:  # RENAME_NOREPLACE
+        e=ctypes.get_errno(); raise OSError(e,os.strerror(e),dest_name)
+
 def home():
     if os.name=="nt":
         base=Path(os.environ.get("APPDATA",Path.home()))
@@ -85,8 +162,7 @@ def _pointer(profile, gen_name):
     d = assert_safe_components(home() / "venvs" / profile); d.mkdir(parents=True, exist_ok=True)
     assert_safe_components(d)
     ptr = d / "active.json"
-    prev = json.loads(ptr.read_text())["generation"] if ptr.exists() else None
-    if ptr.is_symlink(): raise SystemExit("pointer symlink rejected")
+    prev = _read_pointer(ptr)["generation"] if os.path.lexists(ptr) else None
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".active-")
     with os.fdopen(fd, "w") as f: f.write(json.dumps({"generation": gen_name, "previous": prev}))
     os.replace(tmp, ptr)
@@ -108,14 +184,17 @@ def install_one(profile):
 def _install_one_locked(profile):
     fp = fingerprint(profile); gen = home() / "venvs" / profile / ("gen-" + fp)
     receipt_p = gen / "receipt.json"
-    if receipt_p.exists():
-        r = json.loads(receipt_p.read_text())
-        if r.get("fingerprint") == fp and (gen / "venv").exists():
+    if os.path.lexists(receipt_p):
+        try:
+            r = _validate_receipt(gen, profile); _venv_python(gen)
+        except SystemExit:
+            r = None  # invalid/symlinked generation: never follow, build fresh below
+        if r and r.get("fingerprint") == fp:
             ptr = home()/"venvs"/profile/"active.json"
-            cur = json.loads(ptr.read_text()) if ptr.exists() and not ptr.is_symlink() else {}
+            cur = _read_pointer(ptr) if os.path.lexists(ptr) else {}
             if cur.get("generation") != gen.name: _pointer(profile, gen.name)
             return {"profile": profile, "idempotent_skip": True, "generation": str(gen)}
-    if gen.exists():  # partial/invalid generation: never mutate, build fresh unique
+    if os.path.lexists(gen):  # partial/invalid generation: never mutate, build fresh unique
         gen = gen.with_name(gen.name + "-" + tempfile.mktemp(dir=gen.parent).split("-")[-1])
     assert_safe_components(gen.parent); gen.mkdir(parents=True); assert_safe_components(gen)
     receipt_p = gen / "receipt.json"
@@ -138,19 +217,14 @@ def _rollback_locked(profile):
     check_profile(profile)
     if profile == "full": raise SystemExit("rollback per profile, not full")
     ptr = home() / "venvs" / profile / "active.json"
-    if not ptr.exists(): raise SystemExit("no active pointer")
-    if ptr.is_symlink(): raise SystemExit("pointer symlink rejected")
-    try: cur = json.loads(ptr.read_text())
-    except Exception: raise SystemExit("malformed pointer")
+    if not os.path.lexists(ptr): raise SystemExit("no active pointer")
+    cur = _read_pointer(ptr)
     prev = cur.get("previous")
     if not prev or prev == cur.get("generation"): raise SystemExit("no genuine previous generation")
-    if not prev or not NAME.match(prev.replace("gen-", "g")): raise SystemExit("no valid previous generation")
     gen = home() / "venvs" / profile / prev
-    try: rec = json.loads((gen / "receipt.json").read_text())
-    except Exception: raise SystemExit("previous receipt invalid; active unchanged")
-    py = gen/"venv"/("Scripts" if os.name=="nt" else "bin")/("python.exe" if os.name=="nt" else "python")
-    if rec.get("profile") != profile or not rec.get("fingerprint") or not py.exists():
-        raise SystemExit("previous generation not usable; active unchanged")
+    if _is_reparse(gen): raise SystemExit("previous generation symlink rejected; active unchanged")
+    rec = _validate_receipt(gen, profile)
+    py = _venv_python(gen)
     if subprocess.run([str(py), "-m", "pip", "--version"], capture_output=True).returncode != 0:
         raise SystemExit("previous pip check failed; active unchanged")
     fd, tmp = tempfile.mkstemp(dir=ptr.parent, prefix=".active-")
@@ -170,7 +244,8 @@ def load_manifest(mp):
     mp = Path(mp)
     try: assert_safe_components(mp)
     except SystemExit as e: raise ValueError(str(e))
-    man = json.loads(mp.read_text())
+    try: man = json.loads(_read_regular_nofollow(mp))
+    except SystemExit as e: raise ValueError(str(e))
     if not isinstance(man, dict) or not isinstance(man.get("files"), list): raise ValueError("bad manifest")
     seen = set()
     for e in man["files"]:
@@ -197,21 +272,35 @@ def verify_manifest(mp, root, man=None):
     man = man if man is not None else load_manifest(mp); root = Path(root); out = []
     for e in man["files"]:
         rel = safe_rel(e["path"]); _check_ancestors(root, rel); f = root / rel
-        if f.is_symlink(): raise ValueError(f"symlink rejected {rel}")
-        if not f.is_file() or f.stat().st_size != e["size"] or sha256(f) != e["sha256"]:
+        if _is_reparse(f): raise ValueError(f"symlink rejected {rel}")
+        try: data = _read_regular_nofollow(f)
+        except (SystemExit, OSError) as ex: raise ValueError(f"verify failed {rel}: {ex}")
+        if len(data) != e["size"] or hashlib.sha256(data).hexdigest() != e["sha256"]:
             raise ValueError(f"verify failed {rel}")
         out.append({"path": str(rel), "ok": True})
     return out
 def _publish_noreplace(staging, dest):
-    """Portable: exclusive mkdir claim, move entries, rollback-remove owned dest on failure."""
-    assert_safe_components(dest.parent)
-    dest.mkdir()  # exclusive claim; concurrent/existing dest fails, no clobber
+    """Atomic no-clobber directory publish: renameat2(RENAME_NOREPLACE)
+    descriptor-relative to dest parent. Dest appears complete or not at all;
+    existing/concurrent dest fails EEXIST untouched. Fail closed elsewhere."""
+    _mutation_guard()
+    if Path(staging).parent != Path(dest).parent: raise SystemExit("staging/dest parent mismatch")
+    assert_safe_components(dest.parent); assert_safe_components(staging)
+    if _is_reparse(staging): raise SystemExit("staging symlink rejected")
+    fd=_open_dir_nofollow(dest.parent)
+    try: _renameat2_noreplace(fd, Path(staging).name, Path(dest).name)
+    finally: os.close(fd)
+def _quarantine(dest):
+    """Move a just-published dest aside atomically; never delete it."""
+    fd=_open_dir_nofollow(dest.parent)
     try:
-        for entry in sorted(staging.iterdir()):
-            os.rename(entry, dest/entry.name)
-        staging.rmdir()
-    except BaseException:
-        shutil.rmtree(dest, ignore_errors=True); raise
+        for i in range(100):
+            name=f".studio-quarantine-{os.getpid()}-{i}"
+            try: _renameat2_noreplace(fd, Path(dest).name, name); return dest.parent/name
+            except OSError as e:
+                if e.errno!=errno.EEXIST: raise
+        raise SystemExit("quarantine name unavailable")
+    finally: os.close(fd)
 def restore(mp, src, dest):
     _mutation_guard()
     dest = Path(dest); assert_safe_components(dest.parent); assert_safe_components(Path(src))
@@ -224,10 +313,15 @@ def restore(mp, src, dest):
             rel = safe_rel(e["path"]); (staging / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(src) / rel, staging / rel)
         verify_manifest(mp, staging, man)
-        _publish_noreplace(staging, dest)
-        verify_manifest(mp, dest, man)
+        _publish_noreplace(staging, dest); staging=None
+        try: verify_manifest(mp, dest, man)
+        except BaseException:
+            q=_quarantine(dest)
+            raise SystemExit(f"post-publish verify failed; dest quarantined at {q}, not deleted")
     except BaseException:
-        shutil.rmtree(staging, ignore_errors=True); raise
+        if staging is not None and os.path.lexists(staging) and not _is_reparse(staging):
+            shutil.rmtree(staging, ignore_errors=True)  # owned mkdtemp staging only
+        raise
     return {"restored": str(dest), "files": len(man["files"]), "original_kept": str(src)}
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)

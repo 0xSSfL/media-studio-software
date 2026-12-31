@@ -101,7 +101,7 @@ class Red3(unittest.TestCase):
             self.assertEqual((Path(td)/"dest"/"b.txt").read_text(), "world")
             with self.assertRaises((SystemExit,OSError)): studio.restore(mp, src, Path(td)/"dest")
 
-class Red4(unittest.TestCase):
+class Red35(unittest.TestCase):
     def test_nested_media_studio_symlink(self):
         import os
         with tempfile.TemporaryDirectory() as td:
@@ -111,22 +111,71 @@ class Red4(unittest.TestCase):
             with self.assertRaises(SystemExit): studio.install_one("core")
             self.assertEqual(list(sibling.iterdir()), [])
     def test_failed_publish_no_dest(self):
+        # Atomic publish: concurrent/existing dest fails, dest+staging untouched
         with tempfile.TemporaryDirectory() as td:
-            staging=Path(td)/"staging"; staging.mkdir()
-            (staging/"a.txt").write_text("a"); (staging/"b.txt").write_text("b")
-            orig=studio.os.rename; calls=[0]
-            def flaky(a,b):
-                calls[0]+=1
-                if calls[0]==2: raise OSError("simulated")
-                return orig(a,b)
-            studio.os.rename=flaky
-            try:
-                with self.assertRaises(OSError): studio._publish_noreplace(staging, Path(td)/"dest")
-            finally: studio.os.rename=orig
-            self.assertFalse((Path(td)/"dest").exists())
+            staging=Path(td)/"staging"; staging.mkdir(); (staging/"a.txt").write_text("a")
+            dest=Path(td)/"dest"; dest.mkdir(); (dest/"sentinel").write_text("keep")
+            with self.assertRaises(OSError): studio._publish_noreplace(staging, dest)
+            self.assertEqual((dest/"sentinel").read_text(),"keep")
+            self.assertEqual((staging/"a.txt").read_text(),"a")
+
     def test_shared_lock_blocks_rollback(self):
         import os
         with tempfile.TemporaryDirectory() as td:
             os.environ["XDG_CONFIG_HOME"]=td
             with studio._profile_lock("core"):
                 with self.assertRaises(SystemExit): studio.rollback("core")
+
+class Red4(unittest.TestCase):
+    def _fixture(self, td):
+        import os; os.environ["XDG_CONFIG_HOME"]=td
+        studio.install_one("core")
+        base=Path(td)/"media-studio/venvs/core"
+        cur=json.loads((base/"active.json").read_text())["generation"]
+        return base, cur
+    def test_pointer_symlink_rejected_before_read(self):
+        with tempfile.TemporaryDirectory() as td:
+            base,cur=self._fixture(td)
+            outside=Path(td)/"outside.json"; outside.write_text(json.dumps({"generation":cur,"previous":None}))
+            (base/"active.json").unlink(); (base/"active.json").symlink_to(outside)
+            with self.assertRaises(SystemExit): studio.rollback("core")
+            with self.assertRaises(SystemExit): studio.install_one("core")
+    def test_symlinked_previous_generation_and_receipt(self):
+        with tempfile.TemporaryDirectory() as td:
+            base,cur=self._fixture(td)
+            evil=Path(td)/"evil"; evil.mkdir()
+            (evil/"receipt.json").write_text(json.dumps({"profile":"core","fingerprint":"x","python":"3","requirements":{}}))
+            (base/"gen-evil").symlink_to(evil, target_is_directory=True)
+            (base/"active.json").write_text(json.dumps({"generation":cur,"previous":"gen-evil"}))
+            with self.assertRaises(SystemExit): studio.rollback("core")
+            # receipt symlink inside a real gen dir
+            gen=base/"gen-real"; gen.mkdir(); (gen/"receipt.json").symlink_to(evil/"receipt.json")
+            (base/"active.json").write_text(json.dumps({"generation":cur,"previous":"gen-real"}))
+            with self.assertRaises(SystemExit): studio.rollback("core")
+            self.assertEqual(json.loads((base/"active.json").read_text())["generation"],cur)
+    def test_concurrent_dest_and_no_unowned_deletion(self):
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/"src"; src.mkdir(); (src/"a.txt").write_text("hello")
+            man={"files":[{"path":"a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
+            mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
+            dest=Path(td)/"dest"; dest.mkdir(); (dest/"sentinel").write_text("keep")
+            with self.assertRaises((SystemExit,OSError)): studio.restore(mp,src,dest)
+            self.assertEqual((dest/"sentinel").read_text(),"keep")
+    def test_interrupted_publication_no_partial_dest(self):
+        # Post-publish verify failure -> dest quarantined whole, never partial/deleted
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/"src"; src.mkdir(); (src/"a.txt").write_text("hello")
+            man={"files":[{"path":"a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
+            mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
+            orig=studio.verify_manifest; calls=[0]
+            def flaky(m,r,man_=None):
+                calls[0]+=1
+                if calls[0]==3: raise ValueError("simulated post-publish failure")
+                return orig(m,r,man_)
+            studio.verify_manifest=flaky
+            try:
+                with self.assertRaises(SystemExit): studio.restore(mp,src,Path(td)/"dest")
+            finally: studio.verify_manifest=orig
+            self.assertFalse((Path(td)/"dest").exists())
+            q=list(Path(td).glob(".studio-quarantine-*")); self.assertEqual(len(q),1)
+            self.assertEqual((q[0]/"a.txt").read_text(),"hello")
