@@ -1,53 +1,180 @@
 ---
 name: clipping
-description: Produce authorized long-form streamer clips (Tfue, VodkaFunky, Bougassaa, Ilyas IRL and paid campaigns) with owner-approved opening, full quality, truthful generated thumbnail, Drive outputs and review gates. Use whenever selecting, rendering, packaging, reviewing or publishing a clip.
+description: Produce authorized long-form streamer clips and Shorts (Tfue, VodkaFunky, Bougassaa, Ilyas IRL, viral IRL and paid campaigns) with owner-approved opening, full quality, truthful generated thumbnail, tags gate, Drive outputs and review gates. Use whenever detecting, selecting, transcribing, rendering, packaging, reviewing or publishing a clip.
 ---
 
-# Clipping — Owner Rules (ACTIVE 2026-12-30)
+# Clipping — Full Pipeline, Owner Rules (ACTIVE 2026-12-31)
 
-Canonical owner instructions. Check Obsidian AI Workspace Viral Clipping notes before starting anything; latest owner rule wins. Never forget these gates.
+Canonical owner instructions. Check Obsidian AI Workspace Viral Clipping notes
+(Heists Daily system + Lessons OWNER RULES) before starting anything; latest
+owner rule wins. Never forget these gates. Owner corrections are cumulative —
+apply them without being re-taught.
 
-## Selection: one full story, insane hook
-- Long video, not fragments: ideally 15–25 min, one storyline beginning problem → middle fights/money/raids → payoff ending (Heists Daily model).
-- Insane/amazing moment required; streamer himself acts. Verify who acts vs who watches before title/thumbnail — never attribute a teammate's action to the named streamer.
-- Scan the whole live/VOD, rank multiple story candidates; a big live yields more than one clip.
-- Casino/slots segments are NOT part of the game — always excluded, never in clips.
-- Rights NONE/HOLD unless owner explicitly accepts risk for a specific publish. Expectation a creator won't strike is not permission.
+## 0. Detector — never miss a stream (every 3 hours)
+- Every 3 hours check Tfue (Twitch), VodkaFunky / Bougassaa / Ilyas (Kick)
+  and viral IRL streamers: new live started, live ended with VOD ready,
+  viral/insane moments breaking out, new paid campaigns.
+- Compare with previous state/watermarks; never re-scan or re-report the
+  same stream/VOD/campaign. Report only new live, ended VOD, viral breakout,
+  new campaign, or blocker. Quiet if unchanged.
+- When a VOD ends, queue the full scan below immediately and create clips —
+  be first. Casino/slots segments are excluded from the queue always.
 
-## Opening — ALWAYS
-- Teaser spoken question highlighting the best moment, payoff withheld → black beat → streamer face big-zoom **only while actually talking** (plan/intention line, e.g. "we go raid…"), audio/ASR/waveform/mouth verified. Never silent looking.
-- Full head centered, forehead/chin not cut, no mouth/side-cut zoom, no chat/casino bar, no stretch.
-- Zero added text. Remove only the IN THIS VIDEO card/countdown — never remove the opening.
-- Reviewer frame-reviews every opening second with own eyes before it reaches owner. No exceptions.
+## 1. Understand the FULL stream first — transcription is mandatory
+**No clip, opening, title or thumbnail before this step is done.** Guessing
+the story from frames alone caused repeated owner corrections (wrong house,
+wrong protagonist, silent zoom). The story context lives in what the
+streamer SAYS.
+- Scan the whole live/VOD: frames (contact sheets, ~30s), chat, and
+  **transcribe the speech** — full stream where feasible, at minimum every
+  candidate segment plus the stream start/explanation and the setup before
+  each candidate. Translate where needed (Darija → meaning).
+- ASR order: TinyASR + fihrIA first for Darija, then fast-whisper verify;
+  English routes to fast-whisper — state honestly which was used. ASR on
+  overlapping shouting Darija is unreliable: never claim an exact spoken
+  line, name, amount or intention that ASR + frames + audio did not verify;
+  flag it for the owner's native ear instead.
+- From transcript + frames, write down before cutting: what actually
+  happened, in order; who acts vs who watches (never attribute a teammate's
+  action to the named streamer); the stream context that makes it matter
+  (e.g. server wipe → they just bought a new house/settlement → this is
+  their first bank — that context IS the story, and packaging must match
+  the real house/scene in the game, never an invented nicer one); where the
+  plan/intention is spoken; where the funnier payoff moment is.
+- Rank multiple story candidates from a big live — a big live yields more
+  than one clip, never just one. Verify chronology of every segment.
 
-## Full quality — ALWAYS
-- Highest source resolution/bitrate master (Tfue/Vodka: 1920×1080 60fps Full HD, not 720, no upscale). Check renditions first.
-- No compressed upload file as public. Master saved in Drive Ready, MD5-verified.
-- Approved edit must not change in a quality rebuild: every segment frame+audio verified against approved version (HLS offsets caused the v5 failure). Clean attempt folders after final approval; keep one FINAL.
+## 2. Selection: one full story, insane hook
+- Long video, not fragments: ideally 15–25 min, one storyline beginning
+  problem/poor state → middle money/fights/raids → payoff ending
+  (Heists Daily model). Multiple insane scenes only if one story is weak.
+- Insane/amazing moment required; the streamer himself acts — not merely
+  laughing at others. If it does not make the owner want to watch, discard.
+- Casino/slots are NOT part of the game — always excluded, never in clips,
+  never presented as a discovery. (A teammate username containing "casino"
+  is not casino content; verify context.)
+- Rights NONE/HOLD unless owner explicitly accepts risk for a specific
+  publish. Expectation a creator won't strike is not permission.
+- Credit streamer username first in description, always.
 
-## Chronology, ending, sync
-- Verify every segment's source chronology; ending is the story's own ending, nothing unrelated appended (no random raid at the end).
-- Sync QA at beginning/middle/end and joins, reported in ms, before delivery.
-- ASR order: TinyASR + fihrIA first for Darija, then fast-whisper verify; English routes to fast-whisper — state honestly.
+## 3. Opening — ALWAYS, creative not template
+The opening captures people; it is the most important part. Understand what
+the streamer says before building it; be smart and creative inside this law,
+never a fixed-length/fixed-face template.
+- Structure: teaser spoken question highlighting the best/funnier moment
+  (payoff withheld) → black beat → camera zoom-in on the streamer **only
+  while he actually talks** (plan/intention line, stream-start explanation
+  is good because he explains the story) → funnier payoff moment at the END
+  of the opening, shown complete (die/FAIL complete, then his shocked
+  reaction, e.g. hand on head) → clean switch/transition into the clip.
+- Zoom with the game still showing is often better than full-screen face.
+  Never a long fixed full-face hold. Opening length follows the content —
+  never fixed at ~16s.
+- Talking verified by audio/ASR/waveform/mouth. Never silent looking, never
+  mouth/side-cut zoom, full head centered, forehead/chin not cut, no
+  chat/casino bar, no stretch.
+- Edit out boring standalone loading screens inside the opening.
+- Zero added text. Remove only the IN THIS VIDEO card/countdown — never
+  remove the opening.
+- Reviewer frame-reviews every opening second with own eyes before it
+  reaches the owner. No exceptions, no "done" without review.
 
-## Thumbnail — generated, attractive, truthful
+## 4. Edit quality gates
+- FULL QUALITY ALWAYS: highest source resolution/bitrate master
+  (Tfue/Vodka 1920×1080 60fps Full HD, not 720, no upscale). Check
+  renditions first. No compressed upload file as public master; full
+  masters go to Drive and upload via a route that accepts them.
+- Approved edit must not change in a quality rebuild: every segment
+  frame+audio verified against the approved version (HLS offsets caused
+  the v5 failure). Clean attempt folders after final; keep one FINAL.
+- Chronology verified; ending is the story's own ending, nothing unrelated
+  appended (no random raid at the end).
+- Sync QA at beginning/middle/end and joins, reported in ms.
+- Understand speech before cutting joins — do not cut a line mid-meaning.
+
+## 5. Thumbnail — generated, attractive, truthful, describes the clip
 - Generated only, never coded/composited. Attractiveness is the importance.
-- Generated from the clip idea: **keep the same real streamer face and real game stuff as-is**, describe the clip (locked house, electric death, $3M cash). Simple, not overdone: face 35–40% + giant amount/text + real loot/scene + arrow.
-- No invented objects not in the game (no piscine/pool, no luxury mansion in ROB RUN). Verify face identity against a clear real facecam frame (Vodka: beard + rimless glasses) and scene truth against source frames.
-- Text once, no duplicated words, readable at 160px, correct language (Darija for Moroccan audience, e.g. تسدّات عليه! / مات بالضو؟!).
+- Take the clip idea and describe the actual clip: same real streamer face
+  (verify identity vs a clear facecam frame — Vodka: beard + rimless
+  glasses) and real game elements as-is. One clean scene, simple, not
+  overdone: face 35–40%, giant amount/text, real loot/scene, red arrow.
+- NO invented objects/places not in the clip: no pool/piscine, no luxury
+  mansion, no suburban house when the real base is a desert trailer/
+  settlement. Verify scene truth against source frames before sending —
+  never send a thumbnail attachment without viewing it.
+- Text once, no duplicated words, readable at 160px, correct language
+  (Darija for Moroccan audience). Thumbnail + title must tell the same
+  true story the transcript established (wipe / new house / first bank),
+  not a generic rich-vault image.
 
-## Packaging
-- Credit streamer username first in description (e.g. @Tfue Twitch, @vodkafunky Kick, @Bougassaa Kick).
-- Truthful title: STREAMER + VERB + $/object + constraint. Chapters from verified timestamps.
-- Moroccan packaging in Darija where appropriate (المشارك 1, not CONTESTANT).
+## 6. Title, description, tags — publish gate
+- Title must make people curious enough to click (aim 10/10): a truthful
+  question/constraint, not a flat description of the outcome.
+  Moroccan titles in natural Darija; English titles for Tfue/global.
+- Description: credit first, correct natural Darija (never fusha, never
+  wrong verb forms) — show the exact title/description text to the owner
+  for correction when Darija packaging is uncertain. Chapters from
+  verified timestamps.
+- **Tags/hashtags are a publish gate — never forget them.** No publish
+  without clean story-specific hidden tags (~8–11, Heists Daily model:
+  game + streamer + streamer+game always, then story tags; never
+  tag-stuffing) + hashtags at description end. Check what competitor clip
+  channels use before packaging; check every published video has them.
 
-## Drive outputs only
-- Shared Drive N Income `Studio/01-Clipping/<Streamer>/Ready/<date>/<clip>_FINAL/`: master + review + thumbnail + thumbnail-160 + title + description + report + source + contact. MD5 verify Drive = local.
-- Never upload full VODs or full local project trees. Clipper works on his PC, uploads outputs only.
-- Research/transcripts as individual files, not ZIP-only. Owner prefers clip in Drive to check himself.
+## 7. Shorts funnel
+- Cut Shorts from the long clips: funnier moments only — a Short that is
+  not actually funny fails the gate (a painter drawing is not a funny
+  moment). Vertical, hook in first seconds, payoff complete.
+- Description: credit first + "watch the full video" link to the long
+  video + hashtags/tags. Shorts exist to bring discovery to the long
+  video and channel.
 
-## Roles, monitoring, publish gate
-- Main is manager/reviewer: specialists/clipper render, Main reviews actual video/thumbnail/source frames, defects go back, only qualified result reaches owner.
-- Monitor clipper time to time, ask exact progress/blocker/artifact/next — no idle, no vague "noted", no lost time.
-- Show owner before publish unless he explicitly authorizes publish for that clip. Private draft first when owner says so. Remove duplicate uploads.
-- Report exact state in full plain paragraphs: what happened, what it means, what next, what we wait for.
+## 8. Analytics loop (CTR / AVD / AVP)
+- Periodically pull YouTube Studio analytics (Ask Studio / Advanced mode)
+  per channel: views, impressions, CTR, AVD, AVP, traffic sources.
+- Read honestly: tiny samples swing wildly; Shorts loops inflate overall
+  AVD/AVP — judge long-form by long-form numbers. 0% CTR on single-digit
+  impressions = no discovery yet, not proven bad packaging.
+- Act on it: discovery bottleneck → Shorts funnel + publish good clips
+  (people don't know the channels yet); early drop-off → stronger
+  thumbnail/title and opening first 30 seconds; then re-measure.
+
+## 9. Paid campaigns (Content Rewards etc.)
+- Detector checks new campaigns every run; join early only if geo/audience
+  rules fit our accounts (verify brief: geo %, payout, budget left, format,
+  disclosure). Most campaigns pay US/CA/UK/AU views only — measure viewer
+  countries in platform analytics before heavy production; Moroccan
+  audience on a geo-locked campaign can mean $0. Keep the Moroccan lane
+  (L9TA, Darija) separate from paid English accounts forever.
+- Clips only from official campaign footage, follow the brief exactly:
+  hook text + logo throughout where required, #Ad disclosure, required
+  caption/tags, submit within the campaign window (e.g. 30 min).
+  Verify reference footage matches the brief before publishing.
+- Publish/submit fast on the connected paid accounts when geo fits and the
+  brief is verified; otherwise prepare the clip and report the exact
+  blocker. Never fake UGC, botted views or engagement. Revenue is only
+  real approved/paid amounts ($0 until then; first revenue = net ≥ $10).
+- Stop on 429/rate-limit/provider block; report it, do not retry around it.
+- Volume system: campaign sweep → batch produce → post at US hours →
+  submit ≤30 min → tracker kill/scale. Every clip needs a tracker row
+  (views/geo/approval/revenue) or it is not done.
+
+## 10. Drive outputs, roles, publish gate
+- Shared Drive N Income `Studio/01-Clipping/<Streamer>/Ready/<date>/<clip>/`:
+  review copy + HD master + thumbnail + thumbnail-160 + title +
+  description + report + source + contact. MD5 verify Drive = local.
+  Owner prefers the clip in Drive to watch/check himself first.
+- Never upload full VODs or full local project trees; outputs only.
+  Research/transcripts as individual files, not ZIP-only.
+- Main is manager/reviewer: specialists/clipper render, Main reviews the
+  actual video/thumbnail/source frames, defects go back, only qualified
+  results or real decisions reach the owner. Monitor the clipper time to
+  time — exact progress/blocker/artifact/next, no idle, no vague "noted";
+  if a specialist stalls with no verified artifact, Main takes the work
+  over. Independent QA before the owner.
+- Show the owner before publish unless he explicitly authorizes publish
+  for that exact clip (paid-campaign clips are the fast-publish exception
+  above). Private draft first when he says so. Remove duplicate uploads.
+- Report exact state in full plain paragraphs: what happened, what it
+  means, what next, what we wait for — links included, never cryptic
+  fragments. No fake activity, ever.
