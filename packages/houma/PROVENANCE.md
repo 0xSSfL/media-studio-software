@@ -88,3 +88,5 @@ Houma GPI priority, ElevenLabs selected / alternative TTS parked.
 Everything else here is proposed/experimental: bible, EP2/EP3
 (development milestones, not publishable), branding/profile, parallax
 adopt-proposal, genuine-2.5D experiment (not final direction).
+
+- 2026-12-25 Dot director intervention (owner-supplied handoff, baseline 95e2d78): shot_contract integrated 75fed12, intervention/The Leak labelled examples, media external D18, silent publishable=false.

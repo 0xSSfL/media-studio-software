@@ -19,7 +19,8 @@
       "type": "string"
     },
     "exists": {
-      "type": "boolean"
+      "type": ["boolean", "null"],
+      "description": "Null denotes an external asset not verified in this checkout."
     },
     "provenance": {
       "type": "string"

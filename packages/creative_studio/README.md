@@ -42,7 +42,7 @@ python3 -m unittest discover -s tests -v
 ## Example registries and path roots
 
 The shipped registries are sanitised examples, not the live studio
-registry:
+registry or an installed universal renderer. Consult the private shared asset reference index (see authorized canonical index) and Houma production index (see authorized canonical index) for actual current dependencies and status. No new Dropbox activity.
 
 - Package-relative paths (e.g. `kernel/studio_v1.py`) ship in this
   package and carry `exists: true`; `verify` checks them on disk.
@@ -67,7 +67,9 @@ Honestly-labelled `exists: false` + absent is reported as
 
 The scene-method selector is external and not shipped: set
 `STUDIO_SELECTOR` (or `STUDIO_ROOT`, for the conventional location)
-before using `studio_v1.py select <tags...>`.
+before using `studio_v1.py select <tags...>`. The path verifier checks local presence and declared status, not whether an external engine/asset is usable. `exists: null` is unverified.
+
+Format-pack IDs are nonempty strings in the schemas; the manifest validator checks membership in the loaded registry. Pick the renderer appropriate to each production. The Houma adapter uses its own authorized compatible source assets and production clock, not a default renderer or voice for new worlds. Current film approvals remain in the canonical production index.
 
 ## Production template
 
@@ -93,10 +95,7 @@ complete there: evidence-pack ref, script and/or edit-decision ref,
 disclosure statement, and every source listed with provenance ref,
 transformation, `cleared`/`not-applicable` rights, plus an
 `authorization_ref` for licensed/authorized/campaign sources.
-Historical (`published`) and internal manifests stay backward-compatible
-with absent blocks; declared unknown/unverified/blocked sources still
-fail publishable/published claims. Re-publishing a historical item
-commercially goes back through the publishable gate.
+Explicit scene/manifest rights declarations must be `cleared` or `not-applicable` for a `publishable` claim, and blocked/failed/not-ready scene or manifest production-readiness declarations reject it. Historical (`published`) and internal manifests stay backward-compatible with absent optional blocks; declared unknown/unverified/blocked sources still fail publishable/published claims. Re-publishing a historical item commercially goes back through the publishable gate. Structural/declaration validation is not actual rights verification, artistic QA, or explicit owner publication approval; all remain separate gates. No validator publishes.
 
 **Economics** (owned channels and paid clipping campaigns alike,
 `outcome.revenue_stream` says which) keeps five stages distinct:

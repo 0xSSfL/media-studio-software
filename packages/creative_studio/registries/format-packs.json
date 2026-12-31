@@ -197,6 +197,69 @@
           "evidence": "Owner topic choice + proof + QA + owner gate required."
         }
       }
+    },
+    {
+      "id": "houma",
+      "name": "Houma (الحومة) GPI storytelling",
+      "status": "consolidation",
+      "identity": "Owner-selected original Light Tea / Free Delivery round-head cartoon family. Keep this art and project choreography within Houma; other productions choose their own style, cast and renderer.",
+      "formats": [
+        {
+          "id": "horizontal-native",
+          "spec": "Native horizontal raster and exact frame clock declared in production config; existing 720p and 1080p capability."
+        },
+        {
+          "id": "vertical-native",
+          "spec": "Historical 1080×1920 native plate+anchors, separately blocked, never a crop; not a current episode variant."
+        }
+      ],
+      "capabilities": [
+        "houma-layered-production",
+        "audio-darija-music",
+        "independent-qa",
+        "rendering-compositing-editing"
+      ],
+      "voice": "Use exact authorized project stems and current rights ledger; no default provider or generation implied.",
+      "gates": [
+        "scene-config valid",
+        "packaging gate PASS",
+        "independent QA",
+        "owner eye/ear",
+        "rights + publish approval"
+      ],
+      "evidence": "Current private production state is in the canonical Studio project index. Technical evidence and archived source remain separate from software.",
+      "status_dimensions": {
+        "engineering_capability": {
+          "level": "consolidation",
+          "scope": "Houma layered renderer and current replay; shared candidate contact/voice tools",
+          "evidence": "Dot code imported; authorized project-specific source/art/audio restoration required."
+        },
+        "preview_validation": {
+          "level": "preview",
+          "scope": "Actual private production review",
+          "evidence": "Current approvals and evidence must be verified in canonical production index."
+        },
+        "asset_quality": {
+          "level": "conditional",
+          "scope": "Existing original cast, art, props and approved performances",
+          "evidence": "Canonical exact project-specific Drive references; no blanket reusable/portable claim."
+        },
+        "rendering_capacity": {
+          "level": "conditional",
+          "scope": "Native horizontal/vertical production profile",
+          "evidence": "Actual native proof and documented project rendering; no cross-style performance claim."
+        },
+        "rights_readiness": {
+          "level": "unverified",
+          "scope": "Publish rights",
+          "evidence": "Approved private Fish Audio performance does not establish provider/commercial licensing or publication rights."
+        },
+        "production_readiness": {
+          "level": "not-ready",
+          "scope": "Public release",
+          "evidence": "Current film review, rights and explicit owner authorization remain separate."
+        }
+      }
     }
   ],
   "dimensional_status_version": "1.1",

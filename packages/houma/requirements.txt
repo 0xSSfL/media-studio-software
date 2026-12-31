@@ -1,5 +1,7 @@
 # Houma production deps (versions measured 2026-12-24; see DEPENDENCIES.md)
-# scipy is only needed to rebuild assets-v2 from source-gen sheets.
+# SciPy is also used during active character/face/lighting rendering.
+# Optional caption-font QA (dot/houma_finish.py): install FontTools separately.
+# These are the legacy base renderer pins, not the Director R1c replay lock.
 Pillow==10.2.0
 numpy==1.26.4
 scipy==1.11.4

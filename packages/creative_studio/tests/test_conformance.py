@@ -15,7 +15,7 @@ BASE = os.path.join(os.path.dirname(__file__), "..")
 class Conformance(unittest.TestCase):
     def test_engine_capabilities_conform(self):
         files = glob.glob(os.path.join(BASE, "engines/*/capability.json"))
-        self.assertEqual(len(files), 9)
+        self.assertEqual(len(files), 10)
         for f in files:
             with open(f, encoding="utf-8") as fh:
                 d = json.load(fh)

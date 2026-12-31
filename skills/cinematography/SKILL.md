@@ -23,3 +23,6 @@ description: Camera direction, staging, lighting and shot design for animation a
 Every shot readable at 160px; no floating props; no dead hold >2s without
 performance reason; continuity verified frame-to-frame; baseline preserved
 under CSI-D21 (modify camera/poses/timing, don't rebuild).
+
+## Native output
+Select output raster in the editable renderer before encoding; use the verified resolution selector only on adequately dense composited stages. Record stage and source asset resolution separately; an encoded 720p upscale is not native Full HD. Compare camera crop/rounding and body contact against incumbent.

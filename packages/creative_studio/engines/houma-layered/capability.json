@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-30",
+  "folder": "houma-layered",
+  "registry_id": "houma-layered-production",
+  "id": "houma-layered-production",
+  "name": "Houma layered cartoon production (project-specific 2D/2.5D)",
+  "kind": "engine",
+  "status": "consolidation",
+  "summary": "Style-specific native cartoon renderer, articulated cast, prop contacts and compositor. Private source assets and scene-specific releases are referenced through the canonical Studio production index. No universal renderer or publish approval.",
+  "implementation_paths": [
+    {
+      "path": "../houma/cli.py",
+      "exists": true,
+      "role": "Houma CLI: scene validation, technical proof, delivery gate and packaging",
+      "reuse": "isolated"
+    },
+    {
+      "path": "../houma/scene_config.py",
+      "exists": true,
+      "role": "Native cartoon scene contracts and anchor validation; adaptable to another compatible style",
+      "reuse": "consolidation"
+    },
+    {
+      "path": "../houma/packaging_gate.py",
+      "exists": true,
+      "role": "ffprobe packaging gate for native animation; technical evidence only",
+      "reuse": "reusable"
+    },
+    {
+      "path": "../houma/dot/contact_motion.py",
+      "exists": true,
+      "role": "Contact-first motion helper; reuse candidate with validated actor anchors",
+      "reuse": "consolidation"
+    },
+    {
+      "path": "../houma/dot/performance.py",
+      "exists": true,
+      "role": "Layered cartoon cast renderer requiring project-specific art",
+      "reuse": "isolated"
+    },
+    {
+      "path": "../houma/production/renderer.py",
+      "exists": true,
+      "role": "Historical EP2/EP3 vertical layered raster renderer (pre-Dot)",
+      "reuse": "isolated-example"
+    },
+    {
+      "path": "${STUDIO_ROOT}/houma-approved-production",
+      "exists": null,
+      "role": "Private production replay and exact dependency manifest, external",
+      "reuse": "external",
+      "external": true
+    },
+    {
+      "path": "../voice/production.py",
+      "exists": true,
+      "role": "Provider-neutral timing/voice planning; actual approved stems external",
+      "reuse": "reusable"
+    },
+    {
+      "path": "engines/houma-layered",
+      "exists": true,
+      "role": "Capability record (mirrors this registry)",
+      "reuse": "evidence"
+    },
+    {
+      "path": "${STUDIO_ROOT}/houma-handoff-2026-12-25",
+      "exists": null,
+      "role": "Historical Phase1/Phase2 source/art reference, external; canonical current recovery via Drive index",
+      "reuse": "external",
+      "external": true
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "houma-scene-config/1 (native plates+anchors, frame clock, solved contacts, voice slots)",
+      "private restored project-specific cast, art, source/media and approved stems (see exact Drive dependency manifest)",
+      "specialist contract houma-specialist-contract/1"
+    ],
+    "outputs": [
+      "native master or private review clip (external media)",
+      "production receipt houma-production-receipt/1",
+      "packaging-gate.json evidence (technical check only)"
+    ]
+  },
+  "caps": [
+    "Style-specific actor and plate adapter; no generalized rig or renderer claim",
+    "Moving camera beyond plate may need new render; 2D cast has no true 3D mesh/mocap/head turn",
+    "Reuse exact authorized stems; no implied provider calls or spending.",
+    "Optional Blender plate generation is historical/alternative, not the default for all stories",
+    "No publish without independent creative review, confirmed rights and owner approval"
+  ],
+  "rights": {
+    "status": "unverified",
+    "notes": "Original project assets and exact voice permissions require the current authorized rights ledger; private performance approval is not public release authorization."
+  },
+  "qa": [
+    "scene-config validation",
+    "technical packaging gate (raster/fps/frames/audio slot)",
+    "independent actual footage/sound review and explicit owner decision before release"
+  ],
+  "failure_modes": [
+    "H anchor used with V plate",
+    "requested grip trusted instead of solved pin",
+    "silent placeholder treated as publishable",
+    "crop passed off as native format"
+  ],
+  "dependencies": [
+    "independent-qa",
+    "audio-darija-music",
+    "rendering-compositing-editing"
+  ],
+  "status_dimensions": {
+    "engineering_capability": {
+      "level": "consolidation",
+      "scope": "Imported style-specific renderer and reusable helper contracts",
+      "evidence": "Actual cast-supported package tests and historically validated native output; no cross-style claim."
+    },
+    "preview_validation": {
+      "level": "preview",
+      "scope": "Private technical validation; current episode state in canonical production index",
+      "evidence": "Actual production evidence preserved outside the software repository."
+    },
+    "asset_quality": {
+      "level": "conditional",
+      "scope": "Approved original Houma cartoon cast, art and voice performance",
+      "evidence": "Project-specific art and exact stems require authorized Drive restore; no universal cast/renderer portability."
+    },
+    "rendering_capacity": {
+      "level": "conditional",
+      "scope": "Native H/V proof and production-defined resolution",
+      "evidence": "Existing native rendering and packaging tests; no general performance claim."
+    },
+    "rights_readiness": {
+      "level": "unverified",
+      "scope": "Commercial publication rights, including voices and third-party dependencies",
+      "evidence": "Private performance approval does not establish provider permissions or public release rights."
+    },
+    "production_readiness": {
+      "level": "not-ready",
+      "scope": "Public release",
+      "evidence": "Read current production index, obtain independent review, confirmed rights and owner publication approval."
+    }
+  }
+}
