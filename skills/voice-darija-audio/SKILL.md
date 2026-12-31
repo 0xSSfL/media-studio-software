@@ -9,6 +9,7 @@ description: Voice casting/TTS, Darija dialogue production, audio mix and lip-sy
 - Approved voices: Fish + ElevenLabs (consistency required); free-only unless
   cost/licence approved. Community voices with `licensed:false` = commercial
   HOLD. Rights/release gates stay until owner approval.
+- A production plan requires a selected or locked voice and verified commercial rights for commercial use; candidate voices do not become approved by a cache hit. Non-finite spend limits fail validation. Archive verified audio, stems, cue clocks and hashes in authorized Drive before the worker ends.
 - Darija: natural spoken Moroccan, conceived in Darija. Corrections go to
   the AI Workspace Darija bank (never Live_Style). Owner-approved corrections
   are cumulative — never blindly apply external suggestions that reverse

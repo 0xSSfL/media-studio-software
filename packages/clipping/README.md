@@ -16,7 +16,7 @@ authorised material; record source + rights status with every output.
 | Path | What |
 |---|---|
 | `src/clipmint_components.py` | Selection/QA primitives: highlight scoring with in-boundary signals, signal provenance (autonomous/manual/unknown), silence classification (uncertain by default), diarization↔face association, active-speaker selection, caption grouping (width/CPS/non-overlap), cut normalisation + timestamp remapping, loudness parse/validate. Clean-room reimplementation of separable Clipmint (MIT) concepts — attribution in file header and `PROVENANCE.md`; the Clipmint app is not vendored. |
-| `src/quality_gate.py` | Mandatory source/output quality gate (JarlSpunk lesson, owner-approved corrected excerpt 2026-12-24): highest authorized native quality, native fps, no crop-upscale/re-encode waste, CRF18 master / >=720p CRF20-22 review. **ffprobe-verified**: probes the actual source/output files (resolution/fps/duration/codec/bitrate); caller supplies only declared intent (`--native-height`, `--crop-width`, `--role`, `--expected-duration`). Exit 1 blocks. Limits: effective cadence (unique frames) and encoder CRF are not directly ffprobe-measurable — covered only indirectly via fps + bits/pixel/frame; no CI enforcement yet. |
+| `src/quality_gate.py` | Mandatory source/output quality gate (JarlSpunk lesson, owner-approved corrected excerpt 2026-12-24; audio/role policy hardened 2026-12-25 after independent review): highest authorized native quality, native fps, no crop-upscale/re-encode waste, CRF18 master / >=720p CRF20-22 review. **ffprobe-verified**: probes the actual source/output files (resolution/fps/duration/codec/bitrate **and audio stream**); caller supplies only declared intent (`--native-height`, `--crop-width`, `--role`, `--expected-duration`, explicit `--allow-silent`/`--allow-fps-increase`/`--allow-reframe` exceptions, recorded in evidence). Master must preserve source height (downscale = review), fps must neither drop nor inflate, undeclared aspect change fails, and the output is **fully decoded** with loudness/true-peak measured (default −16±1 LUFS, ≤−1.5 dBTP; missing/silent-undeclared/truncated audio fails). Exit 1 blocks. Limits: effective cadence (unique frames) and encoder CRF are not directly ffprobe-measurable — covered only indirectly via fps + bits/pixel/frame; source is probed, not fully decoded; no CI enforcement yet. |
 | `src/package_clip.py` | Packaging step and the gate's real workflow caller: runs `quality_gate.py` on the actual files, copies the output + writes `quality-gate.json` evidence into the package dir only on PASS; on FAIL exits 1 and writes no package (blocks delivery). |
 | `src/hybrid.py` | Multimodal prefilter: 2 Hz audio/visual signals → candidate windows → arms A (transcript-first) / B (multimodal-first) / C (hybrid rerank) comparison, JSON in/out. |
 | `src/clip_studio/` | Smart Clip Studio scripts: `breakdown.py` (scene/audio/silence/chat fusion -> ranked windows), `build_edit.py` (edit.json -> reproducible render, -14 LUFS), `listen_back.py` (loudness/dead-air/black/freeze/native-fps QA gate), `live_watcher.py` (go-live poll, recording, chat-velocity triggers; watchlist via `CLIP_STUDIO_CREATORS` JSON, data dir via `CLIP_STUDIO_ROOT`). See `src/clip_studio/README.md`. |
@@ -27,9 +27,7 @@ authorised material; record source + rights status with every output.
 | `requirements.lock.txt` | Pinned *optional* ASR stack (faster-whisper). Core is stdlib-only. |
 | `tests/` | unittest suite, stdlib-only. |
 
-Known gaps (not in this package): signal *generation* for faces/speakers/
-scenes is caller-supplied; no chat-velocity, OCR/HUD, diarization runner,
-VOD ingest, production face-tracking/reframing, or automated AV QA suite.
+Known limits: upstream face/speaker signals remain caller-supplied. Clip Studio now includes an opt-in chat-velocity/live watcher and editing diagnostics, with no live run or production deployment implied by source integration. OCR/HUD, full diarization, rights-cleared VOD ingest and production face tracking remain separate gaps. [Regional temporal and audio diagnostics](../media_intelligence/README.md) are opt-in, not artistic or native-language approval. The experimental dual-ASR router remains in the private historical branch pending real Darija validation.
 Selective ASR itself lives outside this package for now — transcribe hybrid
 candidate windows with faster-whisper (pinned in `requirements.lock.txt`)
 or any ASR that emits the segments JSON below.
@@ -38,7 +36,8 @@ or any ASR that emits the segments JSON below.
 
 Core: Python 3.12+, nothing to install. `hybrid.py --source` additionally
 needs `ffmpeg`/`ffprobe` on PATH (or set `ffmpeg`/`ffprobe` in config);
-`quality_gate.py`/`package_clip.py` need `ffprobe` on PATH.
+`quality_gate.py`/`package_clip.py` need `ffmpeg`+`ffprobe` on PATH
+(decode/loudness verification fails closed without them).
 Optional: Pillow for measured rendered caption width in
 `clipmint_components.measure_text_width` (falls back to a labelled
 char-width estimate without it); the pinned ASR stack for transcription:
@@ -144,7 +143,10 @@ qa = validate_loudness({"integrated_lufs": -16.2, "true_peak_db": -1.8})
 7. **Packaging (quality gate enforced).** Package through
    `python3 src/package_clip.py --source SRC --output OUT --dest PACKAGE_DIR
    [--native-height N] [--crop-width N] [--role master|review]
-   [--expected-duration S]`. It ffprobe-verifies the actual media via
+   [--expected-duration S] [--allow-silent] [--allow-fps-increase]
+   [--allow-reframe]`. Silent/fps-inflated/reframed deliveries pass only
+   when explicitly declared; the declaration is recorded in
+   `quality-gate.json` intent alongside measured audio/decode facts. It ffprobe-verifies the actual media via
    `quality_gate.py` and blocks delivery on FAIL (exit 1, no package
    written); on PASS the package contains the output + `quality-gate.json`
    measured evidence. Delivering outside this path bypasses the gate —
@@ -152,3 +154,15 @@ qa = validate_loudness({"integrated_lufs": -16.2, "true_peak_db": -1.8})
 8. **Evidence per clip:** source + rights, timestamps, selection signals,
    why this moment, autonomous vs manual, processing time/cost, QA
    PASS/FAIL per dimension. No virality claims.
+
+### Delivery audio gate (strict, single-stream)
+
+For an ambiguous multi-video or multi-audio container, explicitly select/remux
+the intended authorized tracks before packaging. The gate probes and decodes
+the same single video/audio streams, rejects internal decoded audio timestamp
+gaps/overlaps, and checks start/end with a bounded encoder/frame-padding
+tolerance (never a percentage of runtime). `--allow-silent` permits omission of
+the audio stream only; present audio must still satisfy measured loudness and
+true-peak limits. Expected editorial duration has fixed 0.5-second slack. When video stream
+duration/start is missing, the gate uses the selected video packet PTS span
+(or fails unverified), never a potentially longer container audio duration.

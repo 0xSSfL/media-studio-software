@@ -2,6 +2,8 @@
 """Tests for the de-hardcoded hybrid prefilter core (stdlib only).
 Run: python3 -m unittest discover -s tests -v  (from package root)"""
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,6 +19,28 @@ class TestWindowsPickIou(unittest.TestCase):
                          [(0.0, 14.0), (10.0, 24.0)])
         self.assertEqual(hybrid.windows(10, win=14), [])
 
+    def test_windows_exact_size_and_final_endpoint(self):
+        # 2026-12-25 review: exactly-sized source yielded no window and
+        # the final valid grid endpoint was dropped.
+        self.assertEqual(hybrid.windows(14, win=14), [(0.0, 14.0)])
+        self.assertEqual(hybrid.windows(34, step=10, win=14),
+                         [(0.0, 14.0), (10.0, 24.0), (20.0, 34.0)])
+        self.assertEqual(
+            hybrid.windows(20, step=2, win=14, start_offset=2, end_margin=4),
+            [(2.0, 16.0)])
+
+    def test_windows_invalid_geometry_raises(self):
+        for kwargs in ({"step": 0}, {"step": -1}, {"win": 0},
+                       {"start_offset": -1}, {"end_margin": -1}):
+            with self.assertRaises(ValueError, msg=str(kwargs)):
+                hybrid.windows(30, **kwargs)
+
+    def test_nonfinite_window_input_rejected(self):
+        for kwargs in ({"step":float("nan")},{"win":float("inf")},{"duration":float("nan")}):
+            args={"duration":30,**kwargs}
+            with self.assertRaises(ValueError):
+                hybrid.windows(**args)
+
     def test_pick_min_gap_chronological(self):
         scored = [(0.9, 0, 14), (0.8, 5, 19), (0.7, 30, 44), (0.6, 60, 74)]
         self.assertEqual(hybrid.pick(scored, k=2, min_gap=10),
@@ -26,6 +50,15 @@ class TestWindowsPickIou(unittest.TestCase):
         self.assertEqual(hybrid.iou([(1, 0, 10)], [(1, 5, 15)]), 0.333)
         self.assertEqual(hybrid.iou([(1, 0, 10)], [(1, 20, 30)]), 0.0)
         self.assertEqual(hybrid.iou([], []), 0)
+
+    def test_iou_self_overlapping_picks_never_exceeds_one(self):
+        # 2026-12-25 review: pairwise-overlap sum returned 1.8 here.
+        picks = [(1, 0, 14), (0.9, 10, 24)]
+        self.assertEqual(hybrid.iou(picks, picks), 1.0)
+        # Union coverage [0,24] vs [12,36]: inter 12, union 36.
+        self.assertEqual(hybrid.iou(picks, [(1, 12, 36)]), 0.333)
+        # Degenerate intervals contribute no coverage.
+        self.assertEqual(hybrid.iou([(1, 5, 5), (1, 9, 3)], [(1, 0, 10)]), 0)
 
 
 class TestScores(unittest.TestCase):
@@ -95,6 +128,27 @@ class TestCompareArms(unittest.TestCase):
             result = json.loads(out.read_text())
             self.assertEqual(result["duration"], 120.0)
             self.assertTrue(result["arms"]["B_multimodal"]["picks"])
+
+
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),
+                     "ffmpeg/ffprobe not on PATH")
+class TestExtractSignals(unittest.TestCase):
+    def test_silent_source_yields_labelled_silent_series(self):
+        # Previously ffmpeg audio extraction failed the whole run when
+        # the source had no audio stream.
+        with tempfile.TemporaryDirectory() as d:
+            vid = Path(d) / "silent.mp4"
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                 "testsrc2=size=320x180:rate=10:duration=3", str(vid)],
+                check=True, capture_output=True, timeout=120)
+            sig = hybrid.extract_signals(vid)
+            self.assertFalse(sig["has_audio"])
+            self.assertTrue(sig["db"])
+            self.assertTrue(all(v == -90.0 for v in sig["db"]))
+            self.assertTrue(sig["motion"])
 
 
 if __name__ == "__main__":
