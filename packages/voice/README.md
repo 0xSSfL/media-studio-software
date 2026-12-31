@@ -134,3 +134,9 @@ promoted to a commercial take. Older keys need explicit provenance review
 before rekeying; no existing approved stems are overwritten.
 Measured timeline durations, pauses and cue offsets must be finite, with
 positive line durations and bounded placeholder cue counts.
+
+## Measured aperture clock and optional local audition
+
+`cue_clock.CueClock(path, sample_fps=24)` consumes existing *measured* processed-stem envelope rows with `line`, `character`, `start`, `end`, `envelope` and `processed_sha256`. It rejects forecast, duplicate or overlapping per-character rows and non-finite/invalid samples. `speech(actor, t)` returns a half-open numeric aperture; `active(t)` identifies simultaneous lines across independent actors. The hash field is a verified-input receipt requirement, not a substitute for digest verification of actual stem bytes by upstream production. This is not phonetic lip sync or native-language listening. Recover and archive exact aligned timing and accepted stems; never invent missing values. Original validated D31 implementation SHA-256 `dedd24467ec04a046b8e8a6b8d6b39b6d8c47e960bb408039b6a136e9cf7ec23`, adapted with input guards.
+
+[Optional VoxCPM2 local original-voice audition](../../docs/voxcpm2-local.md) is an independently guarded Linux-only fallback. It does not replace the chosen voice route or authorize regeneration, downloading weights, purchase or release.
