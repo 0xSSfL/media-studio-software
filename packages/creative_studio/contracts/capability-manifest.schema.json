@@ -39,7 +39,8 @@
             "type": "string"
           },
           "exists": {
-            "type": "boolean"
+            "type": ["boolean", "null"],
+            "description": "Null denotes an external dependency not verified in this checkout."
           },
           "role": {
             "type": "string"
@@ -56,7 +57,8 @@
               "reusable-evidence",
               "proposal",
               "missing-labelled",
-              "consolidation-other-team"
+              "consolidation-other-team",
+              "external"
             ]
           }
         },

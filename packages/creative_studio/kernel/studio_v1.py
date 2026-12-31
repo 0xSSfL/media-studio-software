@@ -628,6 +628,30 @@ def load_benchmarks() -> dict:
             "note": "no benchmark registry found yet (separate team deliverable)"}
 
 
+
+def _publishable_dimension_errors(dimensions, where: str) -> list[str]:
+    """A declared scene or manifest dimension must not contradict release readiness.
+
+    Old manifests may omit dimensions. This is a declaration check, not a
+    substitute for verifying an asset's rights, reviewing evidence, or obtaining
+    explicit owner publication approval.
+    """
+    if not isinstance(dimensions, dict):
+        return []  # structural errors are reported by validate_status_dimensions
+    errors = []
+    for dim in ("rights_readiness", "production_readiness"):
+        record = dimensions.get(dim)
+        if not isinstance(record, dict):
+            continue
+        level = record.get("level")
+        blocked = (level not in ("cleared", "not-applicable")
+                   if dim == "rights_readiness"
+                   else level in ("blocked", "fail", "not-ready"))
+        if blocked:
+            errors.append(f"{where}.{dim}={level} but manifest claims publishable")
+    return errors
+
+
 def validate_manifest(manifest, registries: dict | None = None) -> dict:
     """Lightweight structural validation (no external jsonschema dependency).
 
@@ -701,14 +725,30 @@ def validate_manifest(manifest, registries: dict | None = None) -> dict:
                     f"{where} capability {scene.get('capability')!r} "
                     f"production_readiness={prod} but manifest claims "
                     f"{manifest.get('status')}")
-        rights = (scene.get("rights") or {}).get("status")
-        if rights is not None and not (isinstance(rights, str)
-                                       and rights in RIGHTS_STATUSES):
-            errors.append(f"{where} unknown rights.status: {rights!r}")
-        if rights in ("unverified", "blocked") and manifest.get("status") in (
-                "publishable", "published"):
-            errors.append(f"{where} rights {rights} but manifest claims "
-                          f"{manifest.get('status')}")
+        rights_record = scene.get("rights")
+        rights = rights_record.get("status") if isinstance(rights_record, dict) else None
+        if "rights" in scene:
+            if not isinstance(rights_record, dict):
+                errors.append(f"{where}.rights must be an object")
+            elif not (isinstance(rights, str) and rights in RIGHTS_STATUSES):
+                errors.append(f"{where} unknown rights.status: {rights!r}")
+        if manifest.get("status") == "publishable":
+            # Explicit conditional or absent status in a declared rights
+            # record is not clearance; absence of the whole optional record
+            # retains backward compatibility with complete originality data.
+            if "rights" in scene and rights not in ("cleared", "not-applicable"):
+                errors.append(f"{where} rights {rights} but manifest claims publishable")
+            errors += _publishable_dimension_errors(
+                scene.get("status_dimensions"), f"{where}.status_dimensions")
+        elif manifest.get("status") == "published" and rights in ("unverified", "blocked"):
+            errors.append(f"{where} rights {rights} but manifest claims published")
+    rights_summary = manifest.get("rights_summary")
+    summary_status = rights_summary.get("status") if isinstance(rights_summary, dict) else None
+    if "rights_summary" in manifest:
+        if not isinstance(rights_summary, dict):
+            errors.append("rights_summary must be an object")
+        elif not (isinstance(summary_status, str) and summary_status in RIGHTS_STATUSES):
+            errors.append(f"unknown rights_summary.status: {summary_status!r}")
     if manifest.get("status") == "publishable":
         # Commercial gate: the manifest's own declarations must not
         # contradict readiness (worst declared status governs).
@@ -716,20 +756,10 @@ def validate_manifest(manifest, registries: dict | None = None) -> dict:
             errors.append("is_example=true but manifest claims publishable")
         if not scenes:
             errors.append("publishable manifest has no scenes")
-        rights_summary = manifest.get("rights_summary")
-        if isinstance(rights_summary, dict) and \
-                rights_summary.get("status") in ("unverified", "blocked"):
-            errors.append(f"rights_summary.status="
-                          f"{rights_summary['status']} but manifest "
-                          f"claims publishable")
-        dims = manifest.get("status_dimensions")
-        if isinstance(dims, dict):
-            for dim in ("rights_readiness", "production_readiness"):
-                level = (dims.get(dim) or {}).get("level") \
-                    if isinstance(dims.get(dim), dict) else None
-                if level in ("blocked", "fail", "not-ready"):
-                    errors.append(f"status_dimensions.{dim}={level} but "
-                                  f"manifest claims publishable")
+        if "rights_summary" in manifest and summary_status not in ("cleared", "not-applicable"):
+            errors.append(f"rights_summary.status={summary_status} but manifest claims publishable")
+        errors += _publishable_dimension_errors(
+            manifest.get("status_dimensions"), "status_dimensions")
     return {"ok": not errors, "errors": errors, "warnings": warnings,
             "id": manifest.get("id"), "scenes": len(scenes or [])}
 
