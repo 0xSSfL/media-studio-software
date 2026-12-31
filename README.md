@@ -72,3 +72,5 @@ Honest capability status: `docs/CAPABILITY-INVENTORY.md`.
 ## Licence
 
 Proprietary, all rights reserved. See `LICENSE`.
+
+Portability Phase 1: `python tools/studio.py doctor` (report-only default). See docs/install.md.

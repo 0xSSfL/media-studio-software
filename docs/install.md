@@ -25,3 +25,20 @@ downloaded by the operator into a local cache outside Git.
 Credentials, when a tool needs them, come from standard environment
 variables documented per package. Copy `config.example.json` templates to
 `config.json` (gitignored) and fill placeholders locally.
+
+## Phase 1 portable CLI (report-only default)
+```sh
+python tools/studio.py doctor
+python tools/studio.py profiles
+python tools/studio.py plan clipping
+# install --apply / rollback: DISABLED in read-only phase 1 (PR9 paused)
+python -m unittest tools.test_studio
+```
+Profiles: core, clipping, transcription, voice, animation, intelligence, full
+(union, isolated venvs, exact existing pins, no upgrades). Windows/GPU:
+supported by design, unverified until real CI/host test. fihrIA/Whisper model
+acquisition BLOCKED pending approved revision hashes/licences; Vox pins in
+docs/voxcpm2-local.md, Linux original-fiction guard preserved. Local config
+template: tools/config.example.json (copy outside repo, no IDs/secrets in Git).
+
+> Phase 1 scope: read-only doctor/profiles/plan + manifest verify. Install/rollback/restore disabled until separately validated. Windows execution unverified.
