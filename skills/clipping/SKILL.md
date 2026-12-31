@@ -89,7 +89,10 @@ never a fixed-length/fixed-face template.
 
 ## 4. Edit quality gates
 - FULL QUALITY ALWAYS: highest source resolution/bitrate master
-  (Tfue/Vodka 1920×1080 60fps Full HD, not 720, no upscale). Check
+  (Tfue/Vodka 1920×1080 60fps Full HD, not 720, no upscale).
+  Owner rule (2026-12-31): default video quality is 720p or 1080p, never
+  360p — review copies minimum 720p, masters 1080p where source allows.
+  A 360p file is internal analysis only, never the owner review copy. Check
   renditions first. No compressed upload file as public master; full
   masters go to Drive and upload via a route that accepts them.
 - Approved edit must not change in a quality rebuild: every segment
