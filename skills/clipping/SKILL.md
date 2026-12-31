@@ -49,8 +49,29 @@ streamer SAYS.
   their first bank — that context IS the story, and packaging must match
   the real house/scene in the game, never an invented nicer one); where the
   plan/intention is spoken; where the funnier payoff moment is.
+- **Prior-story context is mandatory, not optional (owner correction
+  2026-12-31).** A clip is not understood from its own range alone. Before
+  ranking/selecting, reconstruct the chain that gives the moment meaning:
+  previous streams/clips and alliances/enemies, wipe/server changes, who
+  helped or betrayed whom, what was promised/threatened earlier, and what
+  changed today. Check the minutes BEFORE the candidate range and earlier
+  in the same VOD (and prior VODs/owner context when the story continues
+  across days). If you cannot state "before this, X; then Y changed; so
+  this moment means Z" in one breath, you do not understand the clip yet —
+  do not choose the clip, opening, title or thumbnail. Garbled ASR is a
+  reason to verify with frames/chat/owner context, never a licence to
+  package only what frames show.
+  Worked example (Vodka, 2026-12-31 VOD): a Moroccan clan had HELPED Vodka
+  fight EVIL on the old server; after the wipe both landed on the SAME new
+  server and became enemies; they met (~03:24:22), talked about old-server
+  behaviour, started talking shit, Vodka killed them fast — that short
+  meet/kill is not itself a long clip, it is the fire-starting context for
+  the later clan/base war. Packaging that war as generic "base raid /
+  bodies loot" was wrong. Same VOD, bank story: wipe → new house → FIRST
+  bank after the wipe; "bank heist" alone loses the story.
 - Rank multiple story candidates from a big live — a big live yields more
   than one clip, never just one. Verify chronology of every segment.
+  Rank by story meaning with context, not by loot/fight frames alone.
 
 ## 2. Selection: one full story, insane hook
 - Long video, not fragments: ideally 15–25 min, one storyline beginning
@@ -75,6 +96,19 @@ never a fixed-length/fixed-face template.
   is good because he explains the story) → funnier payoff moment at the END
   of the opening, shown complete (die/FAIL complete, then his shocked
   reaction, e.g. hand on head) → clean switch/transition into the clip.
+- **Opening source = the streamer's own explanation BEFORE the clip
+  (owner correction 2026-12-31).** Always search the minutes before the
+  candidate range (and the stream start) for where he says the plan in his
+  own words — "we're going to raid this clan", "we're going to take the
+  bank" — and build the teaser/talking-zoom from that explanation beat.
+  That spoken intention carries the prior-story context (§1) into the
+  first seconds; a viewer must feel the war/story immediately.
+- **Never a looting/inventory teaser.** Opening on the streamer looting
+  bodies, opening inventories or sorting loot is rejected even if it is
+  the payoff — it reads as boring gameplay and hides the story (owner
+  rejected exactly this on the Vodka clan-war clip, 2026-12-31). Loot is
+  payoff inside the story, not the hook. Teaser = spoken question /
+  confrontation / threat / plan, payoff withheld.
 - Zoom with the game still showing is often better than full-screen face.
   Never a long fixed full-face hold. Opening length follows the content —
   never fixed at ~16s.
@@ -85,7 +119,10 @@ never a fixed-length/fixed-face template.
 - Zero added text. Remove only the IN THIS VIDEO card/countdown — never
   remove the opening.
 - Reviewer frame-reviews every opening second with own eyes before it
-  reaches the owner. No exceptions, no "done" without review.
+  reaches the owner. No exceptions, no "done" without review. Reviewer
+  also checks the context chain (§1) is stated in the clip report and
+  that opening/title/thumbnail tell that same story — a technically clean
+  opening that packages the wrong story FAILS review.
 
 ## 4. Edit quality gates
 - FULL QUALITY ALWAYS: highest source resolution/bitrate master
