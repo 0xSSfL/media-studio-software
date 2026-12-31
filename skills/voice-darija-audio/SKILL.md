@@ -34,3 +34,5 @@ description: Voice casting/TTS, Darija dialogue production, audio mix and lip-sy
 ## Acceptance criteria
 Ledger complete and archived; identities consistent; Darija native-ear pass;
 sync QA numbers reported; licence status per voice stated.
+
+For measured mouth-aperture timing, use `packages/voice/cue_clock.py` with hash-verified actual processed stems and the declared envelope clock; reject forecast rows. Optional local VoxCPM2 audition is documented separately, not an automatic replacement for the incumbent; no runtime/weights or private takes in Git.
