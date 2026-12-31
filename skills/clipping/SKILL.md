@@ -26,9 +26,17 @@ the story from frames alone caused repeated owner corrections (wrong house,
 wrong protagonist, silent zoom). The story context lives in what the
 streamer SAYS.
 - Scan the whole live/VOD: frames (contact sheets, ~30s), chat, and
-  **transcribe the speech** — full stream where feasible, at minimum every
-  candidate segment plus the stream start/explanation and the setup before
-  each candidate. Translate where needed (Darija → meaning).
+  **transcribe the speech**. Owner rule (2026-12-31): Studio clipping
+  normally transcribes the FULL live/VOD, not only candidate segments;
+  segment-only ASR is the exception and must be labelled as such (state
+  which ranges are missing). Translate where needed (Darija → meaning).
+- Tools live in this repo: `tools/transcription/transcribe_vod.py` (full
+  VOD, chunked/resumable, merged `[H:MM:SS]` transcript + JSON sidecar;
+  README there for install/run) and `packages/media_intelligence/asr.py`
+  (selective segment ASR). Never write one-off ASR scripts next to a VOD.
+  The merged full transcript belongs in the Drive Studio clipping folder
+  for that streamer/date (`Studio/01-Clipping/<Streamer>/...`) as an
+  individual file — never ZIP-only, never only on a local PC.
 - ASR order: TinyASR + fihrIA first for Darija, then fast-whisper verify;
   English routes to fast-whisper — state honestly which was used. ASR on
   overlapping shouting Darija is unreliable: never claim an exact spoken
