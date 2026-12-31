@@ -14,3 +14,12 @@
 - If a package test fails after restore, check Python version (3.12),
   ffmpeg presence, and that example registries/configs were copied to
   their live names where a package README requires it.
+
+## Phase 1 recovery CLI
+Assets truth is Google Drive Studio (Dropbox note above is stale). Verify and
+restore exact manifests (hash/size, safe relative paths, traversal/symlink/
+partial/overwrite rejected, staging + atomic rename, originals kept):
+```sh
+python tools/studio.py verify manifest.json /path/to/source
+python tools/studio.py restore manifest.json /path/to/source /path/to/new-workspace
+```
