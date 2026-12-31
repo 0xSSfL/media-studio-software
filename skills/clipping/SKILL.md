@@ -178,3 +178,26 @@ never a fixed-length/fixed-face template.
 - Report exact state in full plain paragraphs: what happened, what it
   means, what next, what we wait for — links included, never cryptic
   fragments. No fake activity, ever.
+
+## 11. Daily cadence system (Daily Clips Central benchmark, owner 2026-12-31)
+Benchmark: @DailyClipsCentral, 3,178 longs, ~1 long/day, recent-30 median
+52.5K views at 13.5 min. They win on cadence + anchor streamer +
+trend-jacking + packaging, with NO teaser opening (raw VOD start) — our
+opening law stays, it is our differentiator without their installed base.
+- Cadence: target 1 long clip/day per active lane when source exists
+  (Tfue = Loot Raid anchor, Vodka = L9TA anchor). A breaking trend (new
+  game/mode/map/weapon, streamer return/comeback) never waits >24h.
+- Mix: anchor streamer carries the lane; max 1 rotating viral
+  guest/emotional-wholesome story per week, only if insane (their best
+  recent video was emotional, not gameplay).
+- Selection score: breaking trend + anchor + superlative stake
+  (biggest/first/entire server/return) beats generic good gameplay.
+- Title formula: Name + extreme stake + game/trend + open loop (.../!),
+  ~60–70 chars, payoff withheld; Darija version for L9TA.
+- Thumbnail confirmed: face-left 35–40%, real scene right, 0–4 word text
+  only for a number/question, one clean scene.
+- Packaging templates: prebuilt streamer+game tag blocks (clean count,
+  no stuffing), description = credit first + CTA + 3 hashtags, every time.
+- Daily-lane duration 12–20 min story-complete; 15–25 when story earns it.
+- Shorts are discovery support, not the engine; daily long + suggested
+  traffic is. Never copy competitor assets/titles/thumbnails verbatim.
