@@ -70,3 +70,28 @@ prior REPORT.md) — build on it, never repeat completed work.
 - Report ends with adopt/adapt/reject + benchmark plan + complexity estimate.
 - No copied characters/story/assets; rights status stated.
 - Independent reviewer can re-derive the conclusion from the evidence pack.
+
+## Operational recipes (from independent-agent test, 2026-12-31)
+- Scene cuts: `ffmpeg -i in.mp4 -vf "select='gt(scene,0.08)',showinfo" -f null -`
+  — threshold 0.35 misses limited-animation scale jumps; start at 0.08.
+- Freeze/holds: `ffmpeg -i in.mp4 -vf freezedetect=n=-60dB:d=0.5 -f null -`;
+  report every hold >0.8s (non-gag) / >2s (any) with timestamps.
+- Strips: `ffmpeg -ss T -t D -i in.mp4 -vf fps=6,scale=320:-1,tile=6xN strip.jpg`;
+  contact sheet at 1–2fps for structure. Measure scale jumps by subject
+  height ratio between adjacent strips; foot-slide = stride length vs
+  ground translation per cycle.
+- Audio: volumedetect + silencedetect (`noise=-40dB:d=0.5`), waveform/
+  spectrogram images; if you cannot listen, label timbre/voice claims as
+  inference from spectrum, never fact. ASR route per voice-darija-audio skill.
+- Local-file branch: no views/comments/tags → mark N/A explicitly, state
+  rights provenance source, analyse the file only.
+- Complexity estimate basis: count poses/faces/characters/backgrounds/props
+  and finished seconds; report relative build vs marginal cost — never
+  invent hour/dollar figures without a measured reference.
+- Benchmark rubric (pass/fail): hook ≤2s (short) or ≤20s (long), no freeze
+  >0.8s non-gag, anticipation/recoil/settle on reactions, planted feet,
+  audio present every beat, ending payoff/button. Severity: blocker =
+  rights/copying/unreadable story; major = dead holds, continuity, sync;
+  minor = polish. Evidence contradicting proven examples wins — update skill.
+- Archive permission: read canonical IDs freely; uploading/moving Drive or
+  Obsidian files only within the brief's stated scope.
