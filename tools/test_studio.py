@@ -60,3 +60,5 @@ class Red2(unittest.TestCase):
             with self.assertRaises(ValueError): studio.safe_rel(bad)
 
 class Red3(unittest.TestCase):
+
+    pass
