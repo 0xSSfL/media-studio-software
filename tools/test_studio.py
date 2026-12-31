@@ -82,3 +82,21 @@ class Red2(unittest.TestCase):
             studio.install_one("core"); p2=(Path(td)/"media-studio/venvs/core/active.json").read_text()
             self.assertEqual(p1,p2)
             with self.assertRaises(SystemExit): studio.rollback("core")
+
+class Red3(unittest.TestCase):
+    def test_config_symlink_no_writes(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            real=Path(td)/"real"; real.mkdir(); link=Path(td)/"link"; link.symlink_to(real, target_is_directory=True)
+            os.environ["XDG_CONFIG_HOME"]=str(link)
+            with self.assertRaises(SystemExit): studio.install_one("core")
+            self.assertEqual(list(real.iterdir()), [])
+    def test_restore_atomic_no_partial(self):
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/"src"; src.mkdir()
+            (src/"a.txt").write_text("hello"); (src/"b.txt").write_text("world")
+            man={"files":[{"path":n,"size":5,"sha256":hashlib.sha256(v).hexdigest()} for n,v in (("a.txt",b"hello"),("b.txt",b"world"))]}
+            mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
+            studio.restore(mp, src, Path(td)/"dest")
+            self.assertEqual((Path(td)/"dest"/"b.txt").read_text(), "world")
+            with self.assertRaises((SystemExit,OSError)): studio.restore(mp, src, Path(td)/"dest")

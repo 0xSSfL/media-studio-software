@@ -2,7 +2,7 @@
 """Studio portability Phase 1 (revised): report-only doctor/plan default,
 per-profile immutable generation venvs (never relocated), atomic active
 pointer, strict recovery. Stdlib only, no provider calls/upgrades/system installs."""
-import argparse, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
+import argparse, ctypes, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROFILES = {
@@ -22,8 +22,14 @@ MODELS = {
 }
 NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 def home():
-    if os.name == "nt": return Path(os.environ.get("APPDATA", Path.home())) / "media-studio"
-    return Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "media-studio"
+    if os.name == "nt": raise SystemExit("Windows mutation unsupported/unverified; fail closed")
+    base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    cur = base.absolute()
+    while True:
+        if cur.is_symlink(): raise SystemExit(f"config ancestor symlink rejected {cur}")
+        if cur.parent == cur: break
+        cur = cur.parent
+    return base / "media-studio"
 def sha256(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -86,7 +92,7 @@ def _install_one_locked(profile):
             return {"profile": profile, "idempotent_skip": True, "generation": str(gen)}
     if gen.exists():  # partial/invalid generation: never mutate, build fresh unique
         gen = gen.with_name(gen.name + "-" + tempfile.mktemp(dir=gen.parent).split("-")[-1])
-    gen.mkdir(parents=True)  # permanent unique path, never relocated
+    gen.mkdir(parents=True); receipt_p = gen / "receipt.json"
     subprocess.run([sys.executable, "-m", "venv", str(gen / "venv")], check=True)
     py = gen / "venv" / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
     for r in PROFILES[profile]["req"]:
@@ -155,8 +161,8 @@ def _check_ancestors(root, rel=None):
         for part in rel.parts[:-1]:
             cur = cur / part
             if cur.is_symlink(): raise ValueError(f"ancestor symlink rejected {cur}")
-def verify_manifest(mp, root):
-    man = load_manifest(mp); root = Path(root); out = []
+def verify_manifest(mp, root, man=None):
+    man = man if man is not None else load_manifest(mp); root = Path(root); out = []
     for e in man["files"]:
         rel = safe_rel(e["path"]); _check_ancestors(root, rel); f = root / rel
         if f.is_symlink(): raise ValueError(f"symlink rejected {rel}")
@@ -164,22 +170,25 @@ def verify_manifest(mp, root):
             raise ValueError(f"verify failed {rel}")
         out.append({"path": str(rel), "ok": True})
     return out
+def _rename_noreplace(src, dest):
+    if platform.system() != "Linux": raise SystemExit("atomic no-replace unsupported on this platform; fail closed")
+    libc = ctypes.CDLL(None, use_errno=True)
+    SYS_renameat2 = 316; RENAME_NOREPLACE = 1; AT_FDCWD = -100
+    r = libc.syscall(SYS_renameat2, AT_FDCWD, os.fsencode(src), AT_FDCWD, os.fsencode(dest), RENAME_NOREPLACE)
+    if r != 0:
+        e = ctypes.get_errno(); raise OSError(e, os.strerror(e), str(dest))
 def restore(mp, src, dest):
     dest = Path(dest); _check_ancestors(dest.parent)
     if dest.exists() or dest.is_symlink(): raise SystemExit("dest exists; overwrite rejected")
-    man = load_manifest(mp); verify_manifest(mp, src)
+    man = load_manifest(mp); verify_manifest(mp, src, man)
     dest.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=".studio-staging-", dir=dest.parent))
     try:
         for e in man["files"]:
             rel = safe_rel(e["path"]); (staging / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(src) / rel, staging / rel)
-        verify_manifest(mp, staging)
-        dest.mkdir()  # exclusive claim; concurrent empty dest causes failure, no clobber
-        for e in man["files"]:
-            rel = safe_rel(e["path"]); (dest/rel).parent.mkdir(parents=True, exist_ok=True)
-            os.rename(staging/rel, dest/rel)
-        shutil.rmtree(staging)
+        verify_manifest(mp, staging, man)
+        _rename_noreplace(staging, dest)  # atomic, no partial dest
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True); raise
     return {"restored": str(dest), "files": len(man["files"]), "original_kept": str(src)}
