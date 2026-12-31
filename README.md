@@ -28,7 +28,10 @@ core code.
   branding config (proposed) and genuine-2.5D/parallax experiments.
   Media lives in Dropbox D18 bundles, never git; see package README.
 
-`tools/` holds repo utilities (secret scanner). `prompts/` holds versioned
+`skills/` holds modular Studio Skills (clipping, video-analysis, storytelling,
+character-animation, cinematography, voice-darija-audio, video-editing,
+thumbnail-packaging, quality-review, publication-commercial) — see
+`skills/README.md`. `tools/` holds repo utilities (secret scanner). `prompts/` holds versioned
 agent workflows. Knowledge/research/decisions live in Obsidian; private
 assets/backups in Dropbox; this repo is software only.
 
