@@ -31,7 +31,7 @@ class Red(unittest.TestCase):
             man={"files":[{"path":"parent/a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
             mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
             with self.assertRaises(ValueError): studio.verify_manifest(mp, src)
-            with self.assertRaises(ValueError): studio.restore(mp, src, Path(td)/"dest")
+            with self.assertRaises(SystemExit): studio.restore(mp, src, Path(td)/"dest")
 
     def test_manifest_strict(self):
         with tempfile.TemporaryDirectory() as td:
@@ -54,7 +54,7 @@ class Red2(unittest.TestCase):
             man={"files":[{"path":"a.txt","size":5,"sha256":hashlib.sha256(b"hello").hexdigest()}]}
             mp=Path(td)/"m.json"; mp.write_text(json.dumps(man))
             with self.assertRaises(ValueError): studio.verify_manifest(mp, link/"source")
-            with self.assertRaises(ValueError): studio.restore(mp, real/"source", link/"dest")
+            with self.assertRaises(SystemExit): studio.restore(mp, real/"source", link/"dest")
     def test_ads_and_reserved(self):
         for bad in ("folder/data:stream","CON.txt","a /b","a./b"):
             with self.assertRaises(ValueError): studio.safe_rel(bad)
