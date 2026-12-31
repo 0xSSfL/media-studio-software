@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Studio portability Phase 1 (revised): report-only doctor/plan default,
-per-profile immutable generation venvs (never relocated), atomic active
-pointer, strict recovery. Stdlib only, no provider calls/upgrades/system installs."""
+read-only doctor/profiles/plan + manifest verification; mutators disabled. Stdlib only, no provider calls/upgrades/system installs."""
 import argparse, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,7 +62,7 @@ def plan(profile):
     names = check_profile(profile)
     return {"profile": profile, "expands_to": names,
       "generations": {n: str(home()/"venvs"/n/("gen-"+fingerprint(n))) for n in names},
-      "note": "report-only plan; install requires explicit --apply; full = independent per-profile venvs"}
+      "note": "report-only plan; install --apply disabled in read-only phase 1"}
 def _pointer(*a, **k):
     raise SystemExit('disabled in read-only phase 1')
 

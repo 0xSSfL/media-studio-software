@@ -31,8 +31,7 @@ variables documented per package. Copy `config.example.json` templates to
 python tools/studio.py doctor
 python tools/studio.py profiles
 python tools/studio.py plan clipping
-python tools/studio.py install core --apply   # explicit mutation only
-python tools/studio.py rollback core
+# install --apply / rollback: DISABLED in read-only phase 1 (PR9 paused)
 python -m unittest tools.test_studio
 ```
 Profiles: core, clipping, transcription, voice, animation, intelligence, full

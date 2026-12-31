@@ -15,9 +15,8 @@
 
 ## Phase 1 recovery CLI
 Verify and
-restore exact manifests (hash/size, safe relative paths, traversal/symlink/
-partial/overwrite rejected, staging + atomic rename, originals kept):
+verify exact manifests only (hash/size, safe relative paths, traversal/symlink rejected). Actual restore is paused in PR9:
 ```sh
 python tools/studio.py verify manifest.json /path/to/source
-python tools/studio.py restore manifest.json /path/to/source /path/to/new-workspace
+python tools/studio.py verify manifest.json /path/to/source
 ```
