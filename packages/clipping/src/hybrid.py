@@ -76,12 +76,33 @@ def _pstdev(xs):
 
 
 def windows(duration, step=2.0, win=14.0, start_offset=0.0, end_margin=0.0):
-    """Candidate (start, end) windows over a source of `duration` seconds."""
+    """Candidate (start, end) windows over a source of `duration` seconds.
+
+    The final valid grid position is included: a source exactly `win`
+    long yields one window, and a window ending exactly at
+    duration - end_margin is kept (2026-12-25 review fix; the old
+    strict `<` dropped both). Invalid geometry raises instead of
+    looping forever (step <= 0) or silently returning nonsense.
+    """
+    if any(type(v) not in (int, float) or not math.isfinite(v)
+           for v in (duration, step, win, start_offset, end_margin)) or duration < 0:
+        raise ValueError("window geometry must be finite and duration non-negative")
+    if win <= 0:
+        raise ValueError(f"window length must be > 0, got {win}")
+    if step <= 0:
+        raise ValueError(f"window step must be > 0, got {step}")
+    if start_offset < 0 or end_margin < 0:
+        raise ValueError("start_offset/end_margin must be >= 0")
     out, s = [], float(start_offset)
     last = duration - end_margin - win
-    while s < last:
+    if last >= s and (last - s) / step >= 1_000_000:
+        raise ValueError("candidate window count exceeds 1,000,000; increase step")
+    while s <= last + 1e-9:
         out.append((s, s + win))
-        s += step
+        next_s = s + step
+        if next_s <= s:
+            raise ValueError("window step too small for floating-point clock")
+        s = next_s
     return out
 
 
@@ -139,13 +160,39 @@ def pick(scored, k=3, min_gap=10.0):
     return sorted(out, key=lambda x: x[1])
 
 
+def _merged_intervals(picks):
+    """Union of the (start, end) coverage of a pick list, merged so
+    overlapping picks within one arm are counted once. Zero-length or
+    inverted intervals contribute no coverage."""
+    spans = sorted((float(s), float(e)) for _, s, e in picks if e > s)
+    merged = []
+    for s, e in spans:
+        if merged and s <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    return merged
+
+
 def iou(p, q):
     """Overlap agreement (intersection/union of covered seconds) of two
-    pick lists of (score, start, end)."""
-    inter = sum(max(0.0, min(e1, e2) - max(s1, s2))
-                for _, s1, e1 in p for _, s2, e2 in q)
-    union = sum(e - s for _, s, e in p) + sum(e - s for _, s, e in q) - inter
-    return round(inter / union, 3) if union else 0
+    pick lists of (score, start, end).
+
+    Coverage is unioned within each arm first (2026-12-25 review fix):
+    summing pairwise overlaps double-counted self-overlapping picks and
+    could return IoU 1.8 for a list compared with itself. The result is
+    always in [0, 1]; it measures overlap only, never pick quality.
+    """
+    a, b = _merged_intervals(p), _merged_intervals(q)
+    inter, i, j = 0.0, 0, 0
+    while i < len(a) and j < len(b):
+        inter += max(0.0, min(a[i][1], b[j][1]) - max(a[i][0], b[j][0]))
+        if a[i][1] <= b[j][1]:
+            i += 1
+        else:
+            j += 1
+    union = (sum(e - s for s, e in a) + sum(e - s for s, e in b) - inter)
+    return round(min(1.0, inter / union), 3) if union else 0
 
 
 def _rounded(picks):
@@ -207,11 +254,22 @@ def compare_arms(duration, db, motion, cuts, segments=None, config=None):
 
 # --- Signal extraction (ffmpeg/ffprobe; paths are arguments) ----------------
 
-def _run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+def _run(cmd, timeout=1800):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True,
+                           timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise RuntimeError(f"{cmd[0]} failed to run: {exc}") from exc
     if r.returncode:
         raise RuntimeError(f"{cmd[0]} failed: {r.stderr[-800:]}")
     return r
+
+
+def _has_audio_stream(path, ffprobe="ffprobe"):
+    r = _run([ffprobe, "-v", "error", "-select_streams", "a:0",
+              "-show_entries", "stream=codec_type", "-of", "csv=p=0",
+              str(path)], timeout=120)
+    return bool(r.stdout.strip())
 
 
 def probe_duration(path, ffprobe="ffprobe"):
@@ -228,6 +286,7 @@ def extract_signals(media_path, workdir=None, ffmpeg="ffmpeg", ffprobe="ffprobe"
     Intermediate files go to `workdir` or a temporary directory.
     """
     duration = probe_duration(media_path, ffprobe)
+    has_audio = _has_audio_stream(media_path, ffprobe)
     tmp = None
     if workdir is None:
         tmp = tempfile.TemporaryDirectory(prefix="clipping-signals-")
@@ -235,34 +294,50 @@ def extract_signals(media_path, workdir=None, ffmpeg="ffmpeg", ffprobe="ffprobe"
     work = Path(workdir)
     work.mkdir(parents=True, exist_ok=True)
     try:
-        wav_path = work / "audio_16k.wav"
-        _run([ffmpeg, "-y", "-v", "error", "-i", str(media_path),
-              "-ac", "1", "-ar", "16000", str(wav_path)])
-        with wave.open(str(wav_path)) as w:
-            sr, n = w.getframerate(), w.getnframes()
-            samples = array.array("h")
-            samples.frombytes(w.readframes(n))
-        hop = int(sr * 0.5)
+        # Streamed in 0.5s hops / single frames: memory stays O(1) in
+        # source length instead of holding the whole WAV + raw frames.
+        # A source with no audio stream yields a labelled silent series
+        # (has_audio=False, db at the -90 floor) instead of an ffmpeg
+        # failure that blocks visual candidate generation entirely.
         db = []
-        for i in range(len(samples) // hop):
-            seg = samples[i * hop:(i + 1) * hop]
-            rms = math.sqrt(sum((x / 32768) ** 2 for x in seg) / len(seg) + 1e-9)
-            db.append(round(20 * math.log10(rms + 1e-9), 3))
+        if has_audio:
+            wav_path = work / "audio_16k.wav"
+            _run([ffmpeg, "-y", "-v", "error", "-i", str(media_path),
+                  "-ac", "1", "-ar", "16000", str(wav_path)])
+            with wave.open(str(wav_path)) as w:
+                sr = w.getframerate()
+                hop = int(sr * 0.5)
+                while True:
+                    seg = array.array("h")
+                    seg.frombytes(w.readframes(hop))
+                    if len(seg) < hop:
+                        break
+                    rms = math.sqrt(
+                        sum((x / 32768) ** 2 for x in seg) / len(seg) + 1e-9)
+                    db.append(round(20 * math.log10(rms + 1e-9), 3))
+        else:
+            db = [-90.0] * int(duration * 2)
 
         raw_path = work / "frames_gray.raw"
         _run([ffmpeg, "-y", "-v", "error", "-i", str(media_path),
               "-vf", "fps=2,scale=160:90,format=gray",
               "-f", "rawvideo", str(raw_path)])
-        raw = raw_path.read_bytes()
         size = 160 * 90
-        nf = len(raw) // size
-        motion = [0.0] * nf
-        for i in range(1, nf):
-            a = raw[(i - 1) * size:i * size]
-            b = raw[i * size:(i + 1) * size]
-            motion[i] = round(sum(abs(x - y) for x, y in zip(a, b)) / size, 3)
+        motion, prev = [], None
+        with open(raw_path, "rb") as fh:
+            while True:
+                frame = fh.read(size)
+                if len(frame) < size:
+                    break
+                if prev is None:
+                    motion.append(0.0)
+                else:
+                    motion.append(round(
+                        sum(abs(x - y) for x, y in zip(prev, frame)) / size, 3))
+                prev = frame
         cuts = [1 if m > 18 else 0 for m in motion]
         return {"duration": round(duration, 3), "rate_hz": 2.0,
+                "has_audio": has_audio,
                 "db": db, "motion": motion, "cuts": cuts}
     finally:
         if tmp is not None:

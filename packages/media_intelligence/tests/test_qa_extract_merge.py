@@ -40,6 +40,25 @@ class TestQaRunner(unittest.TestCase):
             self.assertIn("input_i", rep["loudnorm"])
             self.assertTrue(rep["black"], "black clip should trip blackdetect")
             self.assertIn("motion", rep)  # metrics, or numpy-missing error
+            if "frames" in rep["motion"]:
+                # fps is probed from the file (10fps fixture), not the
+                # old assumed-30 default; black frames are duplicates.
+                self.assertAlmostEqual(rep["motion"]["fps_used"], 10,
+                                       delta=0.1)
+                self.assertEqual(rep["motion"]["fps_source"], "probed")
+                self.assertGreater(rep["motion"]["dup_lt0p05_total"], 0)
+
+    def test_scan_and_loudnorm_failures_are_visible(self):
+        # 2026-12-25 review: scan() returned [] when ffmpeg failed,
+        # indistinguishable from "no detections".
+        sys.path.insert(0, str(PKG))
+        import qa_runner
+        missing = str(Path(tempfile.gettempdir()) / "qa-no-such-file.mp4")
+        hits = qa_runner.scan(missing, "null", "error")
+        self.assertTrue(hits and hits[0].startswith("ERROR:"), hits)
+        self.assertIn("error", qa_runner.loudnorm(missing))
+        with self.assertRaises(RuntimeError):
+            qa_runner.probe(missing)
 
 
 class TestExtractScenes(unittest.TestCase):

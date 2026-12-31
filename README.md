@@ -16,6 +16,7 @@ core code.
 - `packages/clipping/` — moment-selection and clip-QA primitives, hybrid
   long-form prefilter, editorial prompts. Source audio/voices/reactions are
   preserved; no generated dialogue or synthetic substitution.
+- `packages/voice/` — rights-aware provider-neutral character voice planning, timing, cache and placeholder cue validation. Actual voice generation remains opt-in.
 - `packages/channel_profiles/` — versioned channel-profile contract
   (`channel-profile/1`) + validator; channel/customer configuration
   separated from shared engine logic.
@@ -26,14 +27,14 @@ core code.
   renderer v2, 217-part character-asset pipeline, clean-plate environments,
   EP2/EP3 episode builders (development milestones, not publishable),
   branding config (proposed) and genuine-2.5D/parallax experiments.
-  Media lives in Dropbox D18 bundles, never git; see package README.
+  Media stays in authorized Google Drive archives, never Git; see package README.
 
 `skills/` holds modular Studio Skills (clipping, video-analysis, storytelling,
 character-animation, cinematography, voice-darija-audio, video-editing,
 thumbnail-packaging, quality-review, publication-commercial) — see
 `skills/README.md`. `tools/` holds repo utilities (secret scanner). `prompts/` holds versioned
 agent workflows. Knowledge/research/decisions live in Obsidian; private
-assets/backups in Dropbox; this repo is software only.
+assets in the authorized Google Drive Studio folder; historical backups remain separate. This repo is software only.
 
 ## Quick start
 
@@ -44,6 +45,7 @@ ASR/caption rendering; nothing is installed automatically.
 
 ```bash
 make test            # all package test suites, stdlib only
+make test-capabilities # offline scoring benchmark checks
 make scan-secrets    # pre-commit secret/PII scan over tracked files
 ```
 

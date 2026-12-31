@@ -22,6 +22,7 @@ necessary decision, in full plain paragraphs with links.
 - Technical: ffprobe specs, MD5 Drive=local, sync QA, rights/licence status,
   no secrets/PII, real end-to-end test in actual runtime/host conditions
   (unit/CI/mock/preview alone insufficient; label unproven honestly).
+- Validate declared durations, dimensions, loudness limits and timeouts as finite values; never allow invalid intent to bypass the media gate. Regional metrics are candidate evidence, not native listening or artistic clearance.
 - Knowledge-first receipt present; incumbent comparison if replacing a
   solution; CSI-D21 baseline preserved, revision compared side by side.
 

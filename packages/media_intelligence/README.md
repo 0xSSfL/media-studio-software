@@ -103,12 +103,17 @@ does not authorize download or republication.
 ### `qa_runner.py` — technical QA (diagnostics, not quality scores)
 
 ```bash
-python3 qa_runner.py video.mp4 [--baseline other.mp4] [--cuts 0,4.05] [--fps 30]
+python3 qa_runner.py video.mp4 [--baseline other.mp4] [--cuts 0,4.05] [--fps N]
 ```
 
 JSON: sha256, probe, decode errors, black/freeze scans, loudnorm
 (`input_i`/`input_tp`), and per-segment motion metrics (frame-diff,
 duplicate frames, phase-correlation shift) when numpy is installed.
+Motion streams adjacent frames (memory O(frames), not O(frames×pixels))
+and timestamps use the probed `avg_frame_rate` unless `--fps` is
+explicitly declared (`fps_used`/`fps_source` in the output); failed
+ffmpeg scans report an `ERROR:` entry instead of looking like
+"no detections", and truncated hit lists are marked.
 
 ### `extract-scenes.sh` — scene frames + contact sheets
 
@@ -234,3 +239,43 @@ python3 -m unittest discover -s tests
 
 Stdlib only; ffmpeg tests generate their own media and skip gracefully when
 ffmpeg/ffprobe are absent. No network, no fixtures, no model weights.
+
+### Opt-in regional audiovisual diagnostics (experimental)
+
+Existing no-option QA behavior is unchanged. These opt-in checks require only
+the already optional NumPy dependency and local FFmpeg/ffprobe, with source
+hashes and timing evidence. They are diagnostics for independent review, **not**
+native listening, word/phoneme alignment, semantic video perception,
+cinematography/acting or publication approval.
+
+```sh
+# Standard legacy QA remains a separate command.
+python3 qa_runner.py /path/to/local.mp4
+# For bounded regional analysis without legacy global frame caching/scans:
+python3 qa_runner.py /path/to/local.mp4 --regions-only \
+  --temporal-regions temporal-regions.json --audio-regions audio-regions.json
+```
+
+- [Temporal regions](TEMPORAL-REGIONS.md), [example](temporal-regions.example.json):
+  native ROI and actual presentation timestamp coverage, regional shift and
+  residual/area continuity, shot-cut reset, expected blink/hold annotation.
+  Manually/projected registered regions required; choose shot-specific regions.
+- [Audio regions](AUDIO-REGIONS.md), [example](audio-regions.example.json):
+  verify expected reference files by exact SHA-256, measure waveform match and
+  placement; low/ambiguous correlation yields no claimed offset. Optional
+  per-shot fixed native mouth ROI and concurrent audio energy correlation
+  are **coarse** timing proxies, not phonemes or voice identity. Reference
+  paths must be authorized local files within the input media directory.
+- `--regions-only` is required when either regional option is selected. It explicitly skips default global motion, black/freeze/loudnorm
+  scans and baseline comparison, and does not force a whole file frame count.
+  Its output says `regional_diagnostics_only`. Run default QA separately
+  when required; review actual full scene, voices, mixing and context.
+- The modules reject unsupported or incomplete coverage rather than invent
+  frames/lag. Return status/measurement availability and independent-review
+  limits, not weighted artistic ratings. Long VOD sources require authorized
+  local bounded chapters/candidate excerpts; retain original source timecodes. Temporal windows and cuts are absolute
+  presentation timestamps; audio windows are media-origin-relative. Normalize
+  explicitly for nonzero origins. ROI coordinates are coded pixels, not rotated display coordinates.
+- Media is local only, no new providers or paid calls. Do not install large
+  models on the strength of the examples; any future native AV model pilot
+  must be separately qualified, with privacy/cost approval as applicable.

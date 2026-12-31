@@ -1,0 +1,124 @@
+{
+  "catalogue_id": "houma-cast-example",
+  "characters": [
+    {
+      "character_id": "houma-amin",
+      "display_name": "Amin",
+      "language": "ar-MA",
+      "role_notes": "Young, expressive; lying speed.",
+      "voices": [
+        {
+          "model": "eleven_v4",
+          "provider": "elevenlabs",
+          "rights": {
+            "basis": "Plan/commercial rights to verify before publish.",
+            "commercial_use": null
+          },
+          "status": "candidate",
+          "voice_label": "Route A illustrative candidate",
+          "voice_ref": "<ELEVENLABS_VOICE_REF>"
+        },
+        {
+          "model": "fish-audio/s3-pro:free",
+          "provider": "fish-audio",
+          "rights": {
+            "basis": "Free route is non-commercial evaluation; community voice provenance unverified.",
+            "commercial_use": false
+          },
+          "status": "candidate",
+          "voice_label": "Route B illustrative candidate",
+          "voice_ref": "<FISH_REFERENCE_ID>"
+        }
+      ]
+    },
+    {
+      "character_id": "houma-souad",
+      "display_name": "Souad",
+      "language": "ar-MA",
+      "role_notes": "Distinctive Moroccan female, deadpan warm authority.",
+      "voices": [
+        {
+          "model": "eleven_v4",
+          "provider": "elevenlabs",
+          "rights": {
+            "basis": "Plan/commercial rights to verify before publish.",
+            "commercial_use": null
+          },
+          "status": "candidate",
+          "voice_label": "Route A illustrative candidate",
+          "voice_ref": "<ELEVENLABS_VOICE_REF>"
+        },
+        {
+          "model": "fish-audio/s3-pro:free",
+          "provider": "fish-audio",
+          "rights": {
+            "basis": "Free route is non-commercial evaluation; community voice provenance unverified.",
+            "commercial_use": false
+          },
+          "status": "candidate",
+          "voice_label": "Route B illustrative candidate",
+          "voice_ref": "<FISH_REFERENCE_ID>"
+        }
+      ]
+    },
+    {
+      "character_id": "houma-hassan",
+      "display_name": "Hassan",
+      "language": "ar-MA",
+      "role_notes": "Vendor, warm.",
+      "voices": [
+        {
+          "model": "eleven_v4",
+          "provider": "elevenlabs",
+          "rights": {
+            "basis": "Plan/commercial rights to verify before publish.",
+            "commercial_use": null
+          },
+          "status": "candidate",
+          "voice_label": "Route A illustrative candidate",
+          "voice_ref": "<ELEVENLABS_VOICE_REF>"
+        }
+      ]
+    },
+    {
+      "character_id": "houma-taher",
+      "display_name": "Taher",
+      "language": "ar-MA",
+      "role_notes": "Dry, precise.",
+      "voices": [
+        {
+          "model": "eleven_v4",
+          "provider": "elevenlabs",
+          "rights": {
+            "basis": "Plan/commercial rights to verify before publish.",
+            "commercial_use": null
+          },
+          "status": "candidate",
+          "voice_label": "Route A illustrative candidate",
+          "voice_ref": "<ELEVENLABS_VOICE_REF>"
+        }
+      ]
+    },
+    {
+      "character_id": "doc-narrator",
+      "display_name": "Example narrator",
+      "language": "ar-MA",
+      "role_notes": "Narrator example; actual approved references live outside Git.",
+      "voices": [
+        {
+          "model": "eleven_v4",
+          "provider": "elevenlabs",
+          "rights": {
+            "basis": "Plan-at-generation rights to verify before publish.",
+            "commercial_use": null
+          },
+          "status": "candidate",
+          "voice_label": "Route A illustrative candidate",
+          "voice_ref": "<ELEVENLABS_VOICE_REF>"
+        }
+      ]
+    }
+  ],
+  "notes": "Illustrative placeholders, not actual provider identities or owner approvals. Consult the canonical character-voice knowledge and rights register before generation.",
+  "schema_version": "character-voice-catalogue/1"
+}
