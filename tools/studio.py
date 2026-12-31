@@ -2,7 +2,7 @@
 """Studio portability Phase 1 (revised): report-only doctor/plan default,
 per-profile immutable generation venvs (never relocated), atomic active
 pointer, strict recovery. Stdlib only, no provider calls/upgrades/system installs."""
-import argparse, ctypes, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
+import argparse, hashlib, json, os, platform, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROFILES = {
@@ -64,68 +64,18 @@ def plan(profile):
     return {"profile": profile, "expands_to": names,
       "generations": {n: str(home()/"venvs"/n/("gen-"+fingerprint(n))) for n in names},
       "note": "report-only plan; install requires explicit --apply; full = independent per-profile venvs"}
-def _pointer(profile, gen_name):
-    d = home() / "venvs" / profile; d.mkdir(parents=True, exist_ok=True)
-    ptr = d / "active.json"
-    prev = json.loads(ptr.read_text())["generation"] if ptr.exists() else None
-    if ptr.is_symlink(): raise SystemExit("pointer symlink rejected")
-    fd, tmp = tempfile.mkstemp(dir=d, prefix=".active-")
-    with os.fdopen(fd, "w") as f: f.write(json.dumps({"generation": gen_name, "previous": prev}))
-    os.replace(tmp, ptr)
-    return prev
-def install_one(profile):
-    lockdir = home()/"venvs"/profile; lockdir.mkdir(parents=True, exist_ok=True)
-    lock = lockdir/".install.lock"
-    try: fd = os.open(lock, os.O_CREAT|os.O_EXCL|os.O_WRONLY)
-    except FileExistsError: raise SystemExit("install lock held; concurrent install refused")
-    try: return _install_one_locked(profile)
-    finally: os.close(fd); lock.unlink(missing_ok=True)
-def _install_one_locked(profile):
-    fp = fingerprint(profile); gen = home() / "venvs" / profile / ("gen-" + fp)
-    receipt_p = gen / "receipt.json"
-    if receipt_p.exists():
-        r = json.loads(receipt_p.read_text())
-        if r.get("fingerprint") == fp and (gen / "venv").exists():
-            ptr = home()/"venvs"/profile/"active.json"
-            cur = json.loads(ptr.read_text()) if ptr.exists() and not ptr.is_symlink() else {}
-            if cur.get("generation") != gen.name: _pointer(profile, gen.name)
-            return {"profile": profile, "idempotent_skip": True, "generation": str(gen)}
-    if gen.exists():  # partial/invalid generation: never mutate, build fresh unique
-        gen = gen.with_name(gen.name + "-" + tempfile.mktemp(dir=gen.parent).split("-")[-1])
-    gen.mkdir(parents=True); receipt_p = gen / "receipt.json"
-    subprocess.run([sys.executable, "-m", "venv", str(gen / "venv")], check=True)
-    py = gen / "venv" / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
-    for r in PROFILES[profile]["req"]:
-        subprocess.run([str(py), "-m", "pip", "install", "-r", str(ROOT / r)], check=True)
-    receipt = {"profile": profile, "fingerprint": fp,
-               "requirements": {r: sha256(ROOT / r) for r in PROFILES[profile]["req"]},
-               "python": platform.python_version()}
-    receipt_p.write_text(json.dumps(receipt, indent=2))
-    prev = _pointer(profile, gen.name)
-    return {"profile": profile, "generation": str(gen), "previous": prev, "receipt": receipt}
-def rollback(profile):
-    check_profile(profile)
-    if profile == "full": raise SystemExit("rollback per profile, not full")
-    ptr = home() / "venvs" / profile / "active.json"
-    if not ptr.exists(): raise SystemExit("no active pointer")
-    if ptr.is_symlink(): raise SystemExit("pointer symlink rejected")
-    try: cur = json.loads(ptr.read_text())
-    except Exception: raise SystemExit("malformed pointer")
-    prev = cur.get("previous")
-    if not prev or prev == cur.get("generation"): raise SystemExit("no genuine previous generation")
-    if not prev or not NAME.match(prev.replace("gen-", "g")): raise SystemExit("no valid previous generation")
-    gen = home() / "venvs" / profile / prev
-    try: rec = json.loads((gen / "receipt.json").read_text())
-    except Exception: raise SystemExit("previous receipt invalid; active unchanged")
-    py = gen/"venv"/("Scripts" if os.name=="nt" else "bin")/("python.exe" if os.name=="nt" else "python")
-    if rec.get("profile") != profile or not rec.get("fingerprint") or not py.exists():
-        raise SystemExit("previous generation not usable; active unchanged")
-    if subprocess.run([str(py), "-m", "pip", "--version"], capture_output=True).returncode != 0:
-        raise SystemExit("previous pip check failed; active unchanged")
-    fd, tmp = tempfile.mkstemp(dir=ptr.parent, prefix=".active-")
-    with os.fdopen(fd, "w") as f: f.write(json.dumps({"generation": prev, "previous": cur["generation"]}))
-    os.replace(tmp, ptr)
-    return {"rolled_back": profile, "active": prev}
+def _pointer(*a, **k):
+    raise SystemExit('disabled in read-only phase 1')
+
+def install_one(*a, **k):
+    raise SystemExit('disabled in read-only phase 1')
+
+def _install_one_locked(*a, **k):
+    raise SystemExit('disabled in read-only phase 1')
+
+def rollback(*a, **k):
+    raise SystemExit('disabled in read-only phase 1')
+
 def safe_rel(rel):
     if not isinstance(rel, str) or not rel or "\\" in rel or ":" in rel:
         raise ValueError(f"unsafe path {rel!r}")
@@ -170,28 +120,12 @@ def verify_manifest(mp, root, man=None):
             raise ValueError(f"verify failed {rel}")
         out.append({"path": str(rel), "ok": True})
     return out
-def _rename_noreplace(src, dest):
-    if platform.system() != "Linux": raise SystemExit("atomic no-replace unsupported on this platform; fail closed")
-    libc = ctypes.CDLL(None, use_errno=True)
-    SYS_renameat2 = 316; RENAME_NOREPLACE = 1; AT_FDCWD = -100
-    r = libc.syscall(SYS_renameat2, AT_FDCWD, os.fsencode(src), AT_FDCWD, os.fsencode(dest), RENAME_NOREPLACE)
-    if r != 0:
-        e = ctypes.get_errno(); raise OSError(e, os.strerror(e), str(dest))
-def restore(mp, src, dest):
-    dest = Path(dest); _check_ancestors(dest.parent)
-    if dest.exists() or dest.is_symlink(): raise SystemExit("dest exists; overwrite rejected")
-    man = load_manifest(mp); verify_manifest(mp, src, man)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=".studio-staging-", dir=dest.parent))
-    try:
-        for e in man["files"]:
-            rel = safe_rel(e["path"]); (staging / rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(Path(src) / rel, staging / rel)
-        verify_manifest(mp, staging, man)
-        _rename_noreplace(staging, dest)  # atomic, no partial dest
-    except BaseException:
-        shutil.rmtree(staging, ignore_errors=True); raise
-    return {"restored": str(dest), "files": len(man["files"]), "original_kept": str(src)}
+def _rename_noreplace(*a, **k):
+    raise SystemExit('disabled in read-only phase 1')
+
+def restore(*a, **k):
+    raise SystemExit('disabled in read-only phase 1')
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv: argv = ["doctor"]  # report-only default
